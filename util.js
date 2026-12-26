@@ -56,3 +56,9 @@ export class Hash{constructor(s){this.s=s;this.m=new Map()}
   k(a,b){return a*4096+b}
   add(o,x,z,r){const s=this.s;for(let i=Math.floor((x-r)/s);i<=Math.floor((x+r)/s);i++)for(let j=Math.floor((z-r)/s);j<=Math.floor((z+r)/s);j++){const k=this.k(i,j);let l=this.m.get(k);if(!l)this.m.set(k,l=[]);l.push(o)}}
   at(x,z){return this.m.get(this.k(Math.floor(x/this.s),Math.floor(z/this.s)))||[]}}
+
+// Sparmodus für schwache Grafikchips: dieselben Formen mit weniger Ecken
+export const spar={an:false};const sq=(n,m=5)=>spar.an?Math.max(m,Math.ceil(n*.5)):n;
+export const formen=T=>({...T,SphereGeometry:class extends T.SphereGeometry{constructor(r,a=32,b=16,...k){super(r,sq(a,8),sq(b,5),...k)}},CapsuleGeometry:class extends T.CapsuleGeometry{constructor(r,l,a=4,b=8){super(r,l,spar.an?Math.min(2,a):a,sq(b,6))}},TorusGeometry:class extends T.TorusGeometry{constructor(r,t,a=12,b=48,k){super(r,t,sq(a,4),sq(b,8),k)}},LatheGeometry:class extends T.LatheGeometry{constructor(p,a=12,...k){super(p,sq(a,8),...k)}},CylinderGeometry:class extends T.CylinderGeometry{constructor(a,b,h,n=32,...k){super(a,b,h,sq(n,6),...k)}},ExtrudeGeometry:class extends T.ExtrudeGeometry{constructor(s,o){super(s,spar.an?{...o,bevelSegments:1,curveSegments:5}:o)}}});
+// nur den benutzten Teil der Instanzdaten hochladen
+export const hoch=m=>{for(const a of[m.instanceMatrix,m.instanceColor])if(a&&m.count){a.clearUpdateRanges();a.addUpdateRange(0,m.count*a.itemSize);a.needsUpdate=true}};

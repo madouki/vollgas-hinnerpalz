@@ -1,5 +1,5 @@
 // Fahrzeugmodelle und Fahrphysik
-import * as THREE from 'three';
+import * as T3 from 'three';import {formen,spar} from './util.js';const THREE=formen(T3);
 import {clamp,lerp,hyp,Geo,canvas,tex} from './util.js';
 import {bust} from './bot.js';
 import {H,roadDist,collide,solids,inSolid} from './map.js';
@@ -22,7 +22,7 @@ const PAINT=[0xc22a22,0xf3efe6,0x23282e,0x1f5fa8,0xaab4ba,0x2f7355,0xeaa820,0x7a
 const M={};const geos={};
 // Karosserie aus Querschnitten: Stationen [z, unten, oben, halbe Breite], n = Eckigkeit
 const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
-function loft(st,n,tum,pick,N=34,K=18,rad=null){const rows=[];for(let i=0;i<=N;i++){const u=i/N*(st.length-1),k=Math.min(st.length-2,u|0),t=u-k,g=q=>st[clamp(q,0,st.length-1)],v=[0,1,2,3].map(m=>cr(g(k-1)[m],g(k)[m],g(k+1)[m],g(k+2)[m],t));const r=[];for(let j=0;j<=K;j++){let q,x;if(n>5){const e=.09,t=j/K,A=t<.5?t*2:2-t*2,sg=t<.5?-1:1;if(A<.62){q=A/.62*(1-e);x=1}else if(A<.76){const w=(A-.62)/.14*Math.PI/2;q=1-e+Math.sin(w)*e;x=1-e*1.6*(1-Math.cos(w))}else{q=1;x=(1-e*1.6)*(1-(A-.76)/.24)}x*=sg*v[3]*(1-tum*q)}else{const a=j/K*Math.PI,c=Math.cos(a),s=Math.sin(a);q=Math.pow(s,2/n);x=-Math.sign(c)*Math.pow(Math.abs(c),2/n)*v[3]*(1-tum*q)}r.push([x,v[1]+(v[2]-v[1])*q,v[0]])}rows.push(r)}
+function loft(st,n,tum,pick,N=34,K=18,rad=null){if(spar.an){N=Math.max(10,Math.ceil(N*.5));K=Math.max(8,Math.ceil(K*.5));K+=K%2}const rows=[];for(let i=0;i<=N;i++){const u=i/N*(st.length-1),k=Math.min(st.length-2,u|0),t=u-k,g=q=>st[clamp(q,0,st.length-1)],v=[0,1,2,3].map(m=>cr(g(k-1)[m],g(k)[m],g(k+1)[m],g(k+2)[m],t));const r=[];for(let j=0;j<=K;j++){let q,x;if(n>5){const e=.09,t=j/K,A=t<.5?t*2:2-t*2,sg=t<.5?-1:1;if(A<.62){q=A/.62*(1-e);x=1}else if(A<.76){const w=(A-.62)/.14*Math.PI/2;q=1-e+Math.sin(w)*e;x=1-e*1.6*(1-Math.cos(w))}else{q=1;x=(1-e*1.6)*(1-(A-.76)/.24)}x*=sg*v[3]*(1-tum*q)}else{const a=j/K*Math.PI,c=Math.cos(a),s=Math.sin(a);q=Math.pow(s,2/n);x=-Math.sign(c)*Math.pow(Math.abs(c),2/n)*v[3]*(1-tum*q)}r.push([x,v[1]+(v[2]-v[1])*q,v[0]])}rows.push(r)}
   if(rad)for(const p of rows.flat()){if(Math.abs(p[0])<rad.x)continue;for(const z of rad.z){const dz=p[2]-z,dy=p[1]-rad.y,d=hyp(dz,dy)||.01;if(Math.abs(d-rad.r)<rad.e&&p[1]>rad.y-.12){p[2]=z+dz/d*rad.r;p[1]=rad.y+dy/d*rad.r}}}
   const inR=q=>rad&&Math.abs(q[0])>rad.x&&rad.z.some(z=>hyp(q[2]-z,q[1]-rad.y)<rad.r-.004);
   const pos=[],idx=[[],[]],W=K+1;rows.forEach(r=>r.forEach(p=>pos.push(...p)));for(let i=0;i<N;i++)for(let j=0;j<K;j++){const a=i*W+j,b=a+1,c=a+W,d=c+1,m=pick?pick(rows[i][j],(i+.5)/N,(j+.5)/K):0,A=rows[i][j],Bq=rows[i][j+1],Cq=rows[i+1][j],Dq=rows[i+1][j+1],mid=(...l)=>[0,1,2].map(k=>l.reduce((s,q)=>s+q[k],0)/l.length);if(!inR(mid(A,Cq,Bq)))idx[m].push(a,c,b);if(!inR(mid(Bq,Cq,Dq)))idx[m].push(b,c,d)}

@@ -1,6 +1,6 @@
 // Freies Fahren: Turbo, Trick-Kombos, Rampen, Dubbegläser, Fische-Jagd und spontane Ereignisse
 import * as THREE from 'three';
-import {Geo,rng,hyp,lerp,clamp,angd,pick,Hash} from './util.js';
+import {hoch,Geo,rng,hyp,lerp,clamp,angd,pick,Hash} from './util.js';
 import * as M from './map.js';
 import {fische,world} from './world.js';
 import {SPASS} from './missions.js';
@@ -35,7 +35,7 @@ export function spassStep(dt,I,keys){const P=X.P(),c=P.car,v=c?hyp(c.vx,c.vz):0;
     if(v>12)for(const o of G.cars){if(o===c||o.mode!=='traffic'||o.nm>G.t)continue;const dx=o.x-c.x,dz=o.z-c.z,s=Math.sin(c.yaw),k=Math.cos(c.yaw),f=dx*s+dz*k,l=Math.abs(dx*k-dz*s);if(Math.abs(f)<2.4&&l>(c.s.w+o.s.w)/2&&l<(c.s.w+o.s.w)/2+1.15&&hyp(o.vx-c.vx,o.vz-c.vz)>8){o.nm=G.t+4;trick(pick(['Haarscharf!','Do hot net viel gfehlt','Millimeterarbeit']),25)}}
     for(const R of rH.at(c.x,c.z)){const dx=c.x-R.x,dz=c.z-R.z,o=dx*R.s+dz*R.c,a=dx*R.c-dz*R.s,fw=c.vx*R.s+c.vz*R.c;if(Math.abs(a)>1.9||o<-c.s.l/2||o>5||c.y>R.y+2)continue;const u=clamp((o+c.s.l*.3)/4.6,0,1);if(fw>5&&!c.air){c.y=Math.max(c.y,R.y+u*1.25);c.g.position.y=c.y;if(o>3.2){c.air=1;c.y+=.12;c.vy=3.6+fw*.27;X.sfx.hop();if(c===P.car)trick('Abflug!',15)}}else if(fw<-2&&o>2.5&&!c.air){c.vx*=-.3;c.vz*=-.3}}}
   // Gläser drehen und einsammeln
-  let nn=0;for(const q of coins){const d=Math.abs(q.x-P.x)+Math.abs(q.z-P.z);if(q.t){if((q.t-=dt)<=0)q.t=0}if(q.t||d>[170,120,90,65][G.q])continue;const on=1;O.position.set(q.x,q.y+(on?Math.sin(G.t*3+q.i)*.09:0),q.z);O.rotation.y=G.t*2.4+q.i*.7;O.scale.setScalar(on?1:0);O.updateMatrix();cm.setMatrixAt(nn++,O.matrix);if(on&&d<4){const rr=c?c.s.w/2+1.1:1.1;if(hyp(q.x-P.x,q.z-P.z)<rr+(c?.5:0)&&Math.abs(q.y-P.y-.7)<2.1)nimm(q,P)}}cm.count=nn;cm.instanceMatrix.needsUpdate=true;
+  let nn=0;for(const q of coins){const d=Math.abs(q.x-P.x)+Math.abs(q.z-P.z);if(q.t){if((q.t-=dt)<=0)q.t=0}if(q.t||d>[170,120,90,65][G.q])continue;const on=1;O.position.set(q.x,q.y+(on?Math.sin(G.t*3+q.i)*.09:0),q.z);O.rotation.y=G.t*2.4+q.i*.7;O.scale.setScalar(on?1:0);O.updateMatrix();cm.setMatrixAt(nn++,O.matrix);if(on&&d<4){const rr=c?c.s.w/2+1.1:1.1;if(hyp(q.x-P.x,q.z-P.z)<rr+(c?.5:0)&&Math.abs(q.y-P.y-.7)<2.1)nimm(q,P)}}cm.count=nn;hoch(cm);
   for(const f of fische)if(!G.fische.includes(f.n)&&hyp(f.x-P.x,f.z-P.z)<(c?5.5:3.4)&&v<14){G.fische.push(f.n);const n=G.fische.length,all=n===fische.length;X.pay(all?1500:80);X.sfx.good();X.big(all?'Alle Fische gfunne!':'Fisch gfunne',all?'Ehrennadel vom Fischerring und 1500 €':`„${f.n}“ · ${n} von ${fische.length} · +80 €`,3000);for(let i=0;i<26;i++)X.puff(f.x,f.y||H(f.x,f.z)+2,f.z,(Math.random()-.5)*8,3+Math.random()*4,(Math.random()-.5)*8,1.1,.22,.12,pick([0x2f7fb8,0xf7c600,0xe0452a]),1,9);X.save()}
   ereignis(dt,P)}
 function nimm(q,P){q.t=80;G.glas=(G.glas||0)+1;G.money+=2;G.turbo=Math.min(1,G.turbo+.07);X.sfx.glas((G.gk=G.t-(G.gt||-9)<1.6?Math.min(12,(G.gk||0)+1):0));G.gt=G.t;for(let i=0;i<5;i++)X.puff(q.x,q.y+.3,q.z,(Math.random()-.5)*3,2+Math.random()*2,(Math.random()-.5)*3,.5,.14,.05,0xffd75a,1,6);if(T.p)trick('Dubbeglas',5);if(G.glas%50===0){X.pay(100);X.big(G.glas+' Dubbegläser','Der Schorsch spendiert 100 €',2200)}}

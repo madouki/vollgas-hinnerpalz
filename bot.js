@@ -1,5 +1,5 @@
 // Dabbes: eigener Aushilfs-Roboter, rund, petrol und orange, mit Kappe
-import * as THREE from 'three';
+import * as T3 from 'three';import {hoch,formen,spar} from './util.js';const THREE=formen(T3);
 import {Geo,lerp,clamp} from './util.js';
 const PET=0x2a7f86,ORA=0xe8752e,CRE=0xf3ead6,DRK=0x23292d,GELB=0xf7c600;let G=null;const Q=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0),D=new THREE.Vector3();
 export function bust(){const g=new Geo();head(g,0,0,0,1);return g.build()}
@@ -40,4 +40,4 @@ export function initWorkers(scene,mat){const inst=f=>{const g=new Geo();f(g);con
   roll:inst(g=>{rbox(g,0,.46,0,.56,.44,.82,.09,0xffffff);g.box(0,.69,0,.5,.03,.72,0,0x59636a);rbox(g,0,.5,.39,.4,.18,.06,.05,DRK);for(const q of[-1,1])g.ball(q*.09,.51,.435,.026,0x9fe8ff,1.3,1);g.beam([.22,.68,-.32],[.22,1.35,-.36],.01,DRK);g.quad([.22,1.32,-.36],[.22,1.18,-.36],[.22,1.18,-.58],[.22,1.32,-.58],0xe8752e);g.quad([.22,1.32,-.58],[.22,1.18,-.58],[.22,1.18,-.36],[.22,1.32,-.36],0xe8752e);for(const q of[-1,1])for(const z of[-.28,0,.28]){const w=new THREE.CylinderGeometry(.115,.115,.09,14);w.rotateZ(Math.PI/2);w.translate(q*.29,.125,z);g.add(w,DRK)}})}}
 export function drawWorkers(list,t){if(!W)return;for(const k in W)W[k].count=0;const put=(k,x,y,z,yaw,rx,c)=>{const m=W[k];if(m.count>=(k==='bein'?N:N))return;O.position.set(x,y,z);O.rotation.set(rx||0,yaw,0,'YXZ');O.updateMatrix();m.setMatrixAt(m.count,O.matrix);m.setColorAt(m.count++,C.set(c||0xffffff))};
   for(const p of list){if(!p.bot)continue;if(p.bot==='roll'){put('roll',p.x,p.y+(p.hop>0?0:Math.abs(Math.sin(p.ph*2))*.012),p.z,p.yaw,p.hop>0?p.fall:0,p.col);continue}if(W.bein.count>N-2)continue;const S=Math.sin(p.ph)*Math.min(1,p.v)*.5,b=Math.abs(Math.cos(p.ph))*.03*Math.min(1,p.v),fx=p.hop>0?p.fall:0;put('rumpf',p.x,p.y+b,p.z,p.yaw,fx,p.col);put('teile',p.x,p.y+b,p.z,p.yaw,fx);put(p.bot==='kehr'?'kehren':'tragen',p.x,p.y+b,p.z,p.yaw+(p.bot==='kehr'?Math.sin(t*3)*.18:0),fx);for(const q of[-1,1])put('bein',p.x+Math.cos(p.yaw)*q*.12,p.y+.74+b,p.z-Math.sin(p.yaw)*q*.12,p.yaw,q*S+fx)}
-  for(const k in W){W[k].instanceMatrix.needsUpdate=true;W[k].instanceColor.needsUpdate=true}}
+  for(const k in W)hoch(W[k])}

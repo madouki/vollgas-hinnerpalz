@@ -18,8 +18,8 @@ export const sfx={crash:v=>{if(A){burst(420+v*30,.25+v*.015,clamp(v*.035,.08,.7)
   bird:()=>{if(A)for(let i=0;i<4;i++)note(900+i%2*420,A.currentTime+i*.09,.08,.11,'sine',out,5000,1500-i%2*600)},step:()=>A&&burst(1500,.035,.035,'bandpass'),flash:()=>A&&burst(5000,.09,.3,'highpass'),blip:p=>A&&note(p*(1+Math.random()*.3),A.currentTime,.05,.035,'triangle',out),boom:()=>A&&burst(180,.8,.45),door:()=>A&&burst(320,.1,.35)};
 // Musik: fünf eigene Stücke, weich überblendet
 export const STATIONS=['Radio Westpfalz: passend zur Fahrt','Antenne Elwetritsch: Worschtbud-Polka','Schoppe-Radio: Betzebuckel-Funk','Westrich Wave: Blaue Stunde','Radio aus'];
-const T={};let st='title';
-function track(n){if(T[n]||!A)return T[n];const g=A.createGain();g.gain.value=0;g.connect(mus);const t=T[n]={g,v:0,src:null,buf:null,off:0,at:0};fetch('musik/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>{t.buf=b;if(t.v>0)begin(t)}).catch(()=>{setTimeout(()=>delete T[n],8000)});return t}
+const MP=window.MUSIKPFAD||'musik/',T={};let st='title';
+function track(n){if(T[n]||!A)return T[n];const g=A.createGain();g.gain.value=0;g.connect(mus);const t=T[n]={g,v:0,src:null,buf:null,off:0,at:0};fetch(MP+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>{t.buf=b;if(t.v>0)begin(t)}).catch(()=>{setTimeout(()=>delete T[n],8000)});return t}
 function begin(t){if(!t.buf||t.src)return;const s=t.src=A.createBufferSource();s.buffer=t.buf;s.loop=true;s.connect(t.g);t.at=A.currentTime-t.off;s.start(0,t.off%t.buf.duration)}
 function play(n,v){if(!A)return;if(n&&!T[n])track(n);for(const k in T){const t=T[k],w=k===n?v:0;if(w>0){t.quiet=0;begin(t)}if(Math.abs(w-t.v)>.004){t.v=w;t.g.gain.setTargetAtTime(w,A.currentTime,w?.35:.5)}if(!w&&t.src){t.quiet||=A.currentTime;if(A.currentTime-t.quiet>3){t.off=A.currentTime-t.at;t.src.stop();t.src=null}}}}
 export const musicState=()=>Object.entries(T).map(([k,t])=>[k,!!t.buf,!!t.src,+t.g.gain.value.toFixed(2)]);
@@ -28,7 +28,7 @@ let cur0='swing',M1=1;export const naechstes=()=>M1++;export const tempo=q=>{con
 
 // Sprachausgabe: ein Paket mit allen Sätzen, jeder Satz wird erst beim Sprechen entpackt
 let SI,SB,vo,akt=[],vAn=true;export const setStimme=v=>{vAn=v;if(!v)still()};
-export async function ladeStimmen(){try{[SI,SB]=await Promise.all([fetch('stimmen.json').then(r=>r.json()),fetch('musik/stimmen.mp3').then(r=>r.arrayBuffer())])}catch{SI=null}}
+export async function ladeStimmen(){try{[SI,SB]=await Promise.all([fetch('stimmen.json').then(r=>r.json()),fetch(MP+'stimmen.mp3').then(r=>r.arrayBuffer())])}catch{SI=null}}
 export function still(){for(const s of akt)try{s.stop()}catch{}akt=[]}
 export const spricht=()=>akt.some(s=>s.haupt);
 export function sag(w,t,vol=1,haupt=true){const e=SI?.[w+'|'+t];if(!A||!SB||!e||!vAn)return 0;if(haupt)still();else if(akt.length>1)return 0;const h={stop(){this.aus=1},haupt};akt.push(h);A.decodeAudioData(SB.slice(e[0],e[0]+e[1])).then(b=>{if(h.aus)return;if(!vo){vo=A.createGain();vo.gain.value=1.5;vo.connect(out)}const s=A.createBufferSource(),g=A.createGain();s.buffer=b;g.gain.value=vol;s.connect(g);g.connect(vo);s.start();h.stop=()=>s.stop();s.onended=()=>akt=akt.filter(q=>q!==h)}).catch(()=>akt=akt.filter(q=>q!==h));return e[2]}

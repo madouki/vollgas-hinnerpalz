@@ -75,3 +75,7 @@ outgoingLight+=directionalLights[0].color*${art==='trim'?'.12*(.3+ch+du)':'.22'}
 #endif
 ${art==='glas'?'diffuseColor.a=max(diffuseColor.a,kk);':''}}
 #include <opaque_fragment>`)};const id='b'+art+(vor?Math.random():'');l.customProgramCacheKey=()=>id;return l};
+
+// Verdichtete Karte: Innenstadt auf 78 %, Umland auf 55 %. Alle Lagen stehen im Quelltext im alten Maßstab und laufen hier durch
+export const KC=.78,KO=.55;const sg=(v,a,b,c)=>v<a?c+(a-c)*KC+(v-a)*KO:v>b?c+(b-c)*KC+(v-b)*KO:c+(v-c)*KC,ig=(w,a,b,c)=>{const A=c+(a-c)*KC,B=c+(b-c)*KC;return w<A?a+(w-A)/KO:w>B?b+(w-B)/KO:c+(w-c)/KC};
+export const kx=x=>sg(x,-745,485,-130),kz=z=>sg(z,-230,840,270),ikx=x=>ig(x,-745,485,-130),ikz=z=>ig(z,-230,840,270),kp=a=>[kx(a[0]),kz(a[1]),...a.slice(2)];

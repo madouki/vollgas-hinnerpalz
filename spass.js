@@ -18,7 +18,7 @@ export function initSpass(x){X=x;G=x.G;G.turbo=.5;G.fische??=[];const r=rng(909)
   for(const q of(world.daecher||[]).filter((_,i)=>i%5===0).slice(0,24))for(let i=0;i<4;i++)C(q[0]+(i%2?1.6:-1.6),q[1]+(i>1?1.6:-1.6),.6,q[2]);
   cm=new THREE.InstancedMesh(g.build(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.5,emissive:0xffa800,emissiveIntensity:.28,envMapIntensity:1.6}),coins.length);cm.frustumCulled=false;O.scale.setScalar(0);O.updateMatrix();for(const c of coins)cm.setMatrixAt(c.i,O.matrix);X.scene.add(cm);sp.initSpiele({...X,trick})}
 export const fischListe=()=>fische;export const rampe=()=>rampen;export const glaeser=()=>coins;
-export function trick(n,p){T.p+=p;T.n++;T.t=2.6;T.l=n;G.turbo=Math.min(1,G.turbo+p/520);zeig()}
+export function trick(n,p){if(G.taxi?.on)G.taxi.bon=(G.taxi.bon||0)+p*.12;T.p+=p;T.n++;T.t=2.6;T.l=n;G.turbo=Math.min(1,G.turbo+p/520);zeig()}
 const mal=()=>Math.min(10,1+Math.floor(T.n/2));
 function zeig(){const e=$('trick');e.children[0].textContent=T.l;e.children[1].textContent=T.p+(mal()>1?' × '+mal():'');e.classList.add('an');e.classList.remove('hopp');void e.offsetWidth;e.classList.add('hopp')}
 export function kracht(){if(T.p>40){T.p=T.n=0;T.l='Kombo futsch!';$('trick').children[0].textContent=T.l;$('trick').children[1].textContent='';T.t=.9}}

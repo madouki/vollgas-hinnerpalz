@@ -1,6 +1,6 @@
 // Belebte Stadt: Cafégäste, Hunde, Tauben, Vogelschwärme, Ballons, Schornsteinrauch
 import * as THREE from 'three';
-import {Geo,hyp,rng,lerp,pick} from './util.js';
+import {Geo,hyp,rng,lerp,pick,kx,kz} from './util.js';
 import {H,roadDist,inSolid,CITY,LM} from './map.js';
 import {look} from './people.js';
 const O=new THREE.Object3D(),C=new THREE.Color();let dogs,pig,sky,ball=[],flocks=[],bikes,seats=[],mus=[],pt=0;
@@ -14,7 +14,7 @@ export function initLife(scene,world){const mat=world.mats.flat,r=rng(99);
   [[0xc8443a,0xf2ead8,-300,170,-60],[0x2f6fa8,0xf0c23a,120,210,420],[0x3f8a5a,0xf2ead8,-560,190,430]].forEach(([a,b,x,y,z],i)=>{const q=new Geo();for(let k=0;k<16;k++){const col=k%2?a:b,p=(j,l)=>{const t=l/8,rr=Math.sin(Math.min(1,t*1.04)*Math.PI*.92+.12)*8.5*(t<.25?.35+t*2.6:1),an=j/16*6.283;return[Math.sin(an)*rr,t*19,Math.cos(an)*rr]};for(let l=0;l<8;l++)q.quad(p(k,l),p(k+1,l),p(k+1,l+1),p(k,l+1),col)}q.box(0,-5.2,0,2,1.6,2,0,0x8a5f3c);for(const u of[-1,1])for(const v of[-1,1])q.beam([u,-3.6,v],[u*2.4,.4,v*2.4],.05,0x3a3a3a);const m=new THREE.Mesh(q.build(),mat);m.position.set(x,y,z);scene.add(m);ball.push({m,x,y,z,p:i*2})});
   g=new Geo();for(const z of[-.52,.52]){const t=new THREE.TorusGeometry(.33,.025,6,20);t.rotateY(Math.PI/2);t.translate(0,.35,z);g.add(t,0x1b1c1e);for(let i=0;i<6;i++){const a=i*.524;g.beam([0,.35+Math.sin(a)*.32,z+Math.cos(a)*.32],[0,.35-Math.sin(a)*.32,z-Math.cos(a)*.32],.006,0xb8bec2)}}const fr=0xffffff;g.beam([0,.35,-.52],[0,.82,-.18],.022,fr);g.beam([0,.35,-.52],[0,.36,-.05],.022,fr);g.beam([0,.36,-.05],[0,.92,-.22],.024,fr);g.beam([0,.36,-.05],[0,.8,.36],.026,fr);g.beam([0,.82,-.18],[0,.86,.35],.024,fr);g.beam([0,.35,.52],[0,1.0,.33],.022,fr);g.beam([-.26,1.02,.3],[.26,1.02,.3],.018,0x222222);g.box(0,.94,-.24,.14,.06,.24,0,0x222222);bikes=inst(scene,g.build(),mat,14);
   for(const[x,z]of world.cafes||[]){const n=2+(r()*2|0);for(let i=0;i<n;i++){const a=i*1.57+.5,X=x+Math.cos(a)*1.02,Z=z+Math.sin(a)*1.02;seats.push({x:X,z:Z,y:H(X,Z)-.32,yaw:Math.atan2(x-X,z-Z),v:0,ph:r()*6,pose:'stuhl',look:look(),r:r()*9})}}
-  for(const[x,z,col]of[[LM.bud[0]+4,LM.bud[1]+8,0xc8443a],[-190,130,0x2f6fa8],[66,-122,0xc99a3e]]){if(inSolid(x,z,H(x,z)+1))continue;mus.push({x,z,y:H(x,z)+.12,yaw:Math.PI*.2,v:0,ph:0,pose:'akk',look:look({hat:0x2a2a2e,quetsch:col,wide:1.2}),r:0})}
+  for(const[x,z,col]of[[LM.bud[0]+4,LM.bud[1]+8,0xc8443a],[kx(-190),kz(130),0x2f6fa8],[kx(66),kz(-122),0xc99a3e]]){if(inSolid(x,z,H(x,z)+1))continue;mus.push({x,z,y:H(x,z)+.12,yaw:Math.PI*.2,v:0,ph:0,pose:'akk',look:look({hat:0x2a2a2e,quetsch:col,wide:1.2}),r:0})}
 }
 // liefert zusätzliche Figuren für das Zeichnen zurück
 export function life(dt,t,G,P,world,puff,cam,q,peds){const out=[],far=q>1?38:75;if(world.lifeT)world.lifeT.value=t;

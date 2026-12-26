@@ -4,7 +4,7 @@ Ein humorvolles Open-World-Spiel in Kaiserslautern und der Westpfalz. Dabbes, ei
 
 **Spielen:** https://madouki.github.io/vollgas-westpfalz/
 
-Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
+Neun Aufträge, fünf Straßenrennen auf echten Straßen der Stadt und viel freies Rumfahren. Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
 
 ## Steuerung
 
@@ -14,7 +14,7 @@ Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, To
 | E | Ein- und aussteigen, Auftrag annehmen |
 | Umschalt | Rennen, im Auto Turbo |
 | Leertaste | Springen und Doppelsprung, im Auto driften |
-| Q | Lewwerknepp werfen, in der Rakete springen |
+| Q | Lewwerknepp werfen, in der Rakete springen, im Rennen Fundstück einsetzen |
 | B | Autoruf |
 | M | Karte |
 | R | Musik wechseln |

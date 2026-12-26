@@ -82,11 +82,12 @@ export const forest=(x,z)=>{let f=sstep(862,930,z+40*noise(x/90,z/90))*.95;f=Mat
   f*=sstep(8,60,cityD(x,z));for(const t of TOWNS)if(t[4]<700)f*=sstep(t[4]*.75,t[4]*1.15,hyp(x-t[2],z-t[3]));for(const q of reserved)if(hyp(x-q[0],z-q[1])<q[2])f=0;if(inRect(x,z))f=0;return f};
 export const inRect=(x,z,m=0)=>rects.some(r=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m);
 export const TS=8,TX=Math.round(WW/TS)+1,TZ=Math.round(WH/TS)+1,HM=new Float32Array(TX*TZ);
+export const HUEGEL=(x,z)=>{const l=(a,b,v)=>clamp((v-a)/(b-a),0,1);return 4.4*Math.min(l(-288,-280,x),l(-176,-184,x),l(-252,-244,z),x<-252?l(-116,-132,z):l(-140,-148,z))};
 export function buildHeights(){for(let j=0;j<TZ;j++)for(let i=0;i<TX;i++){const x=X0+i*TS,z=Z0+j*TS;let h=smooth(x,z);
   const m=sstep(9,62,anyDist(x,z));let flat=1;for(const f of FL)flat*=sstep(f[2]*.9,f[3],hyp(x-f[0],z-f[1]));
   const city=sstep(20,150,cityD(x,z));h+=m*flat*city*(26*(noise(x/120,z/120)-.32)*(.3+.7*sstep(800,950,z))+5*(noise(x/42,z/42)-.5));
   const dl=hyp((x-LAKE.x)*.8,z-LAKE.z)+9*noise(x/25,z/25);h-=9*sstep(LAKE.r+6,LAKE.r-18,dl)*sstep(2,14,anyDist(x,z));
-  const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));HM[j*TX+i]=h}}
+  const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));HM[j*TX+i]=h+HUEGEL(x,z)}}
 export function H(x,z){const u=clamp((x-X0)/TS,0,TX-1.001),v=clamp((z-Z0)/TS,0,TZ-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*TX+i;
   const h00=HM[k],h10=HM[k+1],h01=HM[k+TX],h11=HM[k+TX+1];return a+b<1?h00+(h10-h00)*a+(h01-h00)*b:h11+(h01-h11)*(1-a)+(h10-h11)*(1-b)}
 export function along(e,s,off=0,dir=1){s=clamp(s,0,e.len);let i=1;while(i<e.cum.length-1&&e.cum[i]<s)i++;const a=e.pts[i-1],b=e.pts[i],L=e.cum[i]-e.cum[i-1]||1,t=(s-e.cum[i-1])/L;

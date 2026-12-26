@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {hoch,Geo,rng,hyp,lerp,clamp,angd,pick,Hash} from './util.js';
 import * as M from './map.js';
 import {fische,world} from './world.js';
-import {SPASS} from './missions.js';
+import {SPASS} from './missions.js';import * as sp from './spiele.js';
 const {H}=M,$=i=>document.getElementById(i);let X,G,coins=[],cm,rampen=[],T={p:0,n:0,t:0,l:''},O=new THREE.Object3D(),dr=0,air=0,cHash=new Hash(24),rH=new Hash(24);
 const farbe=new THREE.Color();
 export function initSpass(x){X=x;G=x.G;G.turbo=.5;G.fische??=[];const r=rng(909),g=new Geo(); // goldenes Dubbeglas
@@ -16,7 +16,7 @@ export function initSpass(x){X=x;G=x.G;G.turbo=.5;G.fische??=[];const r=rng(909)
     for(let i=0;i<6;i++){const o=l+2+i*3.1,u=i/5;C(p.x+s*o,p.z+c*o,1.5+Math.sin(u*Math.PI*.8+.35)*1.9)}});
   const rm=new THREE.Mesh(w.build(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,side:2}));rm.castShadow=rm.receiveShadow=true;X.scene.add(rm);
   for(const q of(world.daecher||[]).filter((_,i)=>i%5===0).slice(0,24))for(let i=0;i<4;i++)C(q[0]+(i%2?1.6:-1.6),q[1]+(i>1?1.6:-1.6),.6,q[2]);
-  cm=new THREE.InstancedMesh(g.build(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.5,emissive:0xffa800,emissiveIntensity:.28,envMapIntensity:1.6}),coins.length);cm.frustumCulled=false;O.scale.setScalar(0);O.updateMatrix();for(const c of coins)cm.setMatrixAt(c.i,O.matrix);X.scene.add(cm)}
+  cm=new THREE.InstancedMesh(g.build(),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.5,emissive:0xffa800,emissiveIntensity:.28,envMapIntensity:1.6}),coins.length);cm.frustumCulled=false;O.scale.setScalar(0);O.updateMatrix();for(const c of coins)cm.setMatrixAt(c.i,O.matrix);X.scene.add(cm);sp.initSpiele({...X,trick})}
 export const fischListe=()=>fische;export const rampe=()=>rampen;export const glaeser=()=>coins;
 export function trick(n,p){T.p+=p;T.n++;T.t=2.6;T.l=n;G.turbo=Math.min(1,G.turbo+p/520);zeig()}
 const mal=()=>Math.min(10,1+Math.floor(T.n/2));
@@ -40,14 +40,16 @@ export function spassStep(dt,I,keys){const P=X.P(),c=P.car,v=c?hyp(c.vx,c.vz):0;
   ereignis(dt,P)}
 function nimm(q,P){q.t=80;G.glas=(G.glas||0)+1;G.money+=2;G.turbo=Math.min(1,G.turbo+.07);X.sfx.glas((G.gk=G.t-(G.gt||-9)<1.6?Math.min(12,(G.gk||0)+1):0));G.gt=G.t;for(let i=0;i<5;i++)X.puff(q.x,q.y+.3,q.z,(Math.random()-.5)*3,2+Math.random()*2,(Math.random()-.5)*3,.5,.14,.05,0xffd75a,1,6);if(T.p)trick('Dubbeglas',5);if(G.glas%50===0){X.pay(100);X.big(G.glas+' Dubbegläser','Der Schorsch spendiert 100 €',2200)}}
 // Ereignisse: kommen von allein, dürfen ignoriert werden
-let nx=15;export const evTxt=()=>G.ev;
-export function evEnde(ok,why){const e=G.ev;if(!e)return;G.ev=null;nx=14+Math.random()*16;X.ziel(null);if(e.car&&G.cars.includes(e.car))e.car.mode='wreck';if(ok){X.pay(e.lohn);X.sfx.good();X.big(e.gut,`+${e.lohn} €`,2400);G.turbo=1;G.joy=G.t+3;if(e.dank)X.funk(e.dank)}else if(why){X.sfx.bad();X.toast(why)}}
+let nx=9;export const evTxt=()=>G.ev;
+export function evEnde(ok,why){const e=G.ev;if(!e)return;G.ev=null;nx=7+Math.random()*9;X.ziel(null);sp.zu();if(e.car&&G.cars.includes(e.car))e.car.mode='wreck';if(ok){const n=G.lauf=(G.lauf||0)+1,m=1+Math.min(6,n-1)*.25,b=Math.round(e.lohn*m);X.pay(b);X.sfx.good();X.big(e.gut,n>1?`+${b} € · Glückslauf ${n}, Lohn ×${String(m).replace('.',',')}`:`+${b} €`,2600);if(n===7){X.pay(300);X.toast('Siwwe am Stick! Ganz Lautre redd vun dir: +300 €')}G.turbo=1;G.joy=G.t+3;if(e.dank)X.funk(e.dank)}else if(why){X.sfx.bad();X.toast(why+(G.lauf>1?` Glückslauf vorbei nach ${G.lauf}.`:''));G.lauf=0}}
 function ereignis(dt,P){const e=G.ev,stoer=G.mis||G.taxi||G.race||G.gp;if(e&&stoer)return evEnde(0);if(!e){if(stoer||G.heat>0||!P.car||P.car.s.fly||P.car.k==='robbi'||M.cityD(P.x,P.z)>60)return;if((nx-=dt)<0)starte(P);return}
-  e.t-=dt;if(e.art==='eil'){if(hyp(P.x-e.x,P.z-e.z)<9)return evEnde(1)}
+  e.t-=dt;if(sp.ARTEN.includes(e.art)){const q=sp.lauf(e,P,dt);if(q===1)return evEnde(1);if(q===0)return evEnde(0,e.zu)}
+  else if(e.art==='eil'){if(hyp(P.x-e.x,P.z-e.z)<9)return evEnde(1)}
   else if(e.art==='sau'){const c=e.car;if(!G.cars.includes(c))return evEnde(0,'Der Saumagen hat sich verdünnisiert.');c.ball.rotation.x+=c.vf*dt/1.75;X.fahr(c,e.x,e.z,dt,hyp(c.x-P.x,c.z-P.z)>70?7:13);if(c.hits>(e.h||0)){e.h=c.hits;X.sag(c,pick(['Blobb!','Boing!','Der federt!']));trick('Saumagen-Schubser',30)}if(c.hits>=3)return evEnde(1)}
   else if(e.art==='duell'){const c=e.car;if(!G.cars.includes(c))return evEnde(0,'De Schorsch is ausgstiege.');X.fahr(c,e.x,e.z,dt,clamp(P.car?.s.max*.62||20,17,25)*(hyp(c.x-e.x,c.z-e.z)<hyp(P.x-e.x,P.z-e.z)-30?.75:1.05));if(hyp(P.x-e.x,P.z-e.z)<11)return evEnde(1);if(hyp(c.x-e.x,c.z-e.z)<12)return evEnde(0,'De Schorsch war schneller. Er hupt. Lang.')}
   if(e.t<=0)evEnde(0,e.zu)}
-export function starte(P,art){art??=pick(['eil','eil','sau','duell'].filter(a=>a!==G.lev));G.lev=art;let q=null;for(let i=0;i<40&&!q;i++){const a=Math.random()*6.283,d=260+Math.random()*190,x=P.x+Math.sin(a)*d,z=P.z+Math.cos(a)*d;if(M.cityD(x,z)>0)continue;const e=M.nearEdge(x,z,'city');if(e.e.osm&&hyp(e.x-P.x,e.z-P.z)>200)q=e}if(!q)return nx=10;const d=hyp(q.x-P.x,q.z-P.z),e=G.ev={art,x:q.x,z:q.z};
-  if(art==='eil')Object.assign(e,{n:'Eilbestellung',txt:'Bring die heiße Ladung ans Ziel',t:18+d/9.5,lohn:70+Math.round(d/8),gut:'Noch heiß!',zu:'Kalt geworden. De Hund hot sich gfreut.'});
+export function starte(P,art){art??=pick(['ball','kegel','ballon','ball','kegel','ballon','eil','sau','duell'].filter(a=>a!==G.lev));G.lev=art;let q=null;for(let i=0;i<40&&!q;i++){const a=Math.random()*6.283,d=260+Math.random()*190,x=P.x+Math.sin(a)*d,z=P.z+Math.cos(a)*d;if(M.cityD(x,z)>0)continue;const e=M.nearEdge(x,z,'city');if(e.e.osm&&hyp(e.x-P.x,e.z-P.z)>200)q=e}if(!q)return nx=10;const d=hyp(q.x-P.x,q.z-P.z),e=G.ev={art,x:q.x,z:q.z};
+  if(sp.ARTEN.includes(art)&&!sp.auf(e,P)){art=e.art='eil'}
+  if(sp.ARTEN.includes(art));else if(art==='eil')Object.assign(e,{n:'Eilbestellung',txt:'Bring die heiße Ladung ans Ziel',t:18+d/9.5,lohn:70+Math.round(d/8),gut:'Noch heiß!',zu:'Kalt geworden. De Hund hot sich gfreut.'});
   else{const s=Math.sin(P.yaw),k=Math.cos(P.yaw),n=M.nearEdge(P.x+s*26,P.z+k*26,'city'),c=X.spawn(art==='sau'?'suv':'van',n.x,n.z,art==='sau'?0:undefined);c.yaw=Math.atan2(q.x-c.x,q.z-c.z);c.hits=0;c.need=99;c.mode='target';e.car=c;if(art==='sau'){c.hp=9999;X.saumagen(c);Object.assign(e,{n:'Saumagen-Alarm',txt:'Schubs den ausgebüxten Saumagen dreimal an',t:70,lohn:150,gut:'Saumage gstoppt!',zu:'Der Saumagen macht jetzt Urlaub in Frankreich.'})}else Object.assign(e,{n:'Duell mit Schorsch',txt:'Sei vor dem Schorle-Express am Ziel',t:22+d/7,lohn:160,gut:'Gewunne!',zu:'Zu lang gebraucht. Schorle is schal.'})}
   X.ziel(e.car&&art==='sau'?e.car:e);const l=SPASS[art];if(l)X.funk(pick(l.an));e.dank=l&&pick(l.gut);X.big(e.n,e.txt,2200)}

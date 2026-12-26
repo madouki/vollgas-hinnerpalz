@@ -1,0 +1,37 @@
+# Vollgas Westpfalz
+
+Ein humorvolles Open-World-Spiel in Kaiserslautern und der Westpfalz. Helfried, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
+
+**Spielen:** https://madouki.github.io/vollgas-westpfalz/
+
+Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
+
+## Steuerung
+
+| Taste | Wirkung |
+| --- | --- |
+| W A S D | Laufen, lenken, Gas und Bremse |
+| E | Ein- und aussteigen, Auftrag annehmen |
+| Umschalt | Rennen, im Auto Turbo |
+| Leertaste | Springen und Doppelsprung, im Auto driften |
+| Q | Lewwerknepp werfen, in der Rakete springen |
+| B | Autoruf |
+| M | Karte |
+| R | Musik wechseln |
+
+## Lokal starten
+
+```
+python3 -m http.server
+```
+
+Dann `http://localhost:8000` öffnen.
+
+## Quellen und Lizenzen
+
+- **Stadtplan:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Lizenz ODbL 1.0. `stadt.json` ist daraus abgeleitet und steht ebenfalls unter der ODbL.
+- **3D-Bibliothek:** [three.js](https://threejs.org), MIT-Lizenz, wird über jsDelivr geladen.
+- **Musik:** eigene Kompositionen. Klänge aus MuseScore General (MIT) sowie Swirly Drums, Meatbass und Black And Green Guitars von Karoryfer Samples (CC0).
+- **Stimmen:** erzeugt mit [Piper](https://github.com/rhasspy/piper). Stimmen Thorsten und Kerstin (CC0), Eva, Karlsson und Ramona aus dem M-AILABS Speech Dataset.
+
+Code, Figuren, Texte und Musik: alle Rechte vorbehalten, soweit oben nichts anderes steht. Figuren und Handlung sind frei erfunden. Kein offizielles Projekt der Stadt Kaiserslautern.

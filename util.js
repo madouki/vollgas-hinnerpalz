@@ -8,7 +8,7 @@ const h2=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.im
 export function noise(x,y){const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);
   return lerp(lerp(h2(a,b),h2(a+1,b),u),lerp(h2(a,b+1),h2(a+1,b+1),u),v)}
 export const pick=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
-export function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:false})]}
+export function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]}
 export function tex(c,rep=true,srgb=true){const t=new THREE.CanvasTexture(c);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 // Verschiebt, dreht und skaliert ein Bauwerk vom Entwurf an seinen echten Platz
 export const XF={on:false,set(dx,dz,x,z,a=0,sx=1,sz=sx,sy=1){Object.assign(XF,{on:true,dx,dz,x,z,a,sx,sz,sy,c:Math.cos(a),s:Math.sin(a)})},p(x,z){const u=(x-XF.dx)*XF.sx,v=(z-XF.dz)*XF.sz;return[XF.x+u*XF.c+v*XF.s,XF.z-u*XF.s+v*XF.c]}};

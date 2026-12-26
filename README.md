@@ -1,6 +1,6 @@
 # Vollgas Westpfalz
 
-Ein humorvolles Open-World-Spiel in Kaiserslautern und der Westpfalz. Helfried, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
+Ein humorvolles Open-World-Spiel in Kaiserslautern und der Westpfalz. Dabbes, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
 
 **Spielen:** https://madouki.github.io/vollgas-westpfalz/
 

@@ -38,7 +38,7 @@ function hits(x,z,w,d,ang){const c=Math.cos(ang),s=Math.sin(ang),q=hyp(w,d)/2,ax
   for(const[i,j]of[[0,0],[-1,-1],[1,-1],[-1,1],[1,1]])for(const o of boxes.at(x+i*q*.7,z+j*q*.7)){if(seen.has(o))continue;seen.add(o);let sep=false;for(const[ux,uz]of[...ax,[o.c,-o.s],[o.s,o.c]]){
     const D=Math.abs((o.x-x)*ux+(o.z-z)*uz),r1=w/2*Math.abs(ux*c-uz*s)+d/2*Math.abs(ux*s+uz*c),r2=o.w/2*Math.abs(ux*o.c-uz*o.s)+o.d/2*Math.abs(ux*o.s+uz*o.c);if(D>r1+r2-.05){sep=true;break}}if(!sep)return true}return false}
 const claim=(x,z,w,d,ang)=>XF.on?(([X,Z])=>boxes.add({x:X,z:Z,w:w*XF.sx,d:d*XF.sz,c:Math.cos(ang+XF.a),s:Math.sin(ang+XF.a)},X,Z,hyp(w*XF.sx,d*XF.sz)/2))(XF.p(x,z)):boxes.add({x,z,w,d,c:Math.cos(ang),s:Math.sin(ang)},x,z,hyp(w,d)/2);
-function solidBox(mat,x,z,w,h,d,ang,col,o={}){const y=o.y??Math.min(H(x,z),H(x+w/2,z+d/2),H(x-w/2,z-d/2),H(x+w/2,z-d/2),H(x-w/2,z+d/2))-.4;B(mat,x,z).box(x,y,z,w,h,d,ang,col,US[mat]||0,VS[mat]||1,o.top??true,o.taper||1);
+const HX=(x,z)=>XF.on?H(...XF.p(x,z))/XF.sy:H(x,z);function solidBox(mat,x,z,w,h,d,ang,col,o={}){const y=o.y??Math.min(HX(x,z),HX(x+w/2,z+d/2),HX(x-w/2,z-d/2),HX(x+w/2,z-d/2),HX(x-w/2,z+d/2))-.4;B(mat,x,z).box(x,y,z,w,h,d,ang,col,US[mat]||0,VS[mat]||1,o.top??true,o.taper||1);
   if(!o.ghost){M.addSolid(x,z,w,d,ang,h);claim(x,z,w,d,ang)}return y}
 const PL=[0xf7e3a4,0xf6efdf,0xf2c79c,0xbfdccf,0xf3b59a,0xc4d8ea,0xf0d679,0xe9c2cc,0xf8f1da,0xe5ad7d,0xc9d79a,0xf6e9c8,0xdfd0ee],satt=c=>{const r=c>>16,g=c>>8&255,b=c&255,l=r*.3+g*.59+b*.11,f=v=>clamp(Math.round(l+(v-l)*1.55+6),0,255);return f(r)<<16|f(g)<<8|f(b)},RO=[0xc4523a,0xa84431,0xd2643f,0x66707f,0x8c4636,0xb94c35,0xcc6044,0x7f4035];
 function house(x,z,w,d,ang,kind){ // kind: city | town | farm

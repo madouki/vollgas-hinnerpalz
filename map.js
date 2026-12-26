@@ -109,11 +109,11 @@ export function route(ax,az,bx,bz){const A=nearEdge(ax,az),B=nearEdge(bx,bz),pts
 export const solids=new Hash(24),treeHash=new Hash(12);
 export function addPoly(p,y1){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i]);c=Math.min(c,p[i+1]);d=Math.max(d,p[i+1])}const o={p,y1};for(let i=Math.floor((a-3)/24);i<=Math.floor((b+3)/24);i++)for(let j=Math.floor((c-3)/24);j<=Math.floor((d+3)/24);j++){const k=solids.k(i,j);let l=solids.m.get(k);if(!l)solids.m.set(k,l=[]);l.push(o)}return o}
 const inP=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c};
-export function addSolid(x,z,w,d,ang,y1=99){if(XF.on){[x,z]=XF.p(x,z);w*=XF.sx;d*=XF.sz;ang+=XF.a;y1*=XF.sy}const o={x,z,a:w/2,b:d/2,s:Math.sin(ang),c:Math.cos(ang),y1:H(x,z)+y1};solids.add(o,x,z,hyp(w,d)/2);return o}
+export function addSolid(x,z,w,d,ang,y1=16){if(XF.on){[x,z]=XF.p(x,z);w*=XF.sx;d*=XF.sz;ang+=XF.a;y1*=XF.sy}const o={x,z,a:w/2,b:d/2,s:Math.sin(ang),c:Math.cos(ang),y1:H(x,z)+y1};solids.add(o,x,z,hyp(w,d)/2);return o}
 // Kreis gegen Rechtecke und Bäume; ruft cb(nx,nz,tiefe,objekt)
 export function collide(x,z,rad,y,cb){for(const o of solids.at(x,z)){if(y>o.y1-.3)continue;if(o.p){const p=o.p;let bd=1e9,bx=0,bz=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const ax=p[j],az=p[j+1],ex=p[i]-ax,ez=p[i+1]-az,t=clamp(((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1),0,1),qx=ax+ex*t,qz=az+ez*t,d=(x-qx)**2+(z-qz)**2;if(d<bd){bd=d;bx=qx;bz=qz}}const d=Math.sqrt(bd),ins=inP(p,x,z);if(ins){if(d>1e-3)cb((bx-x)/d,(bz-z)/d,d+rad,o)}else if(d<rad&&d>1e-3)cb((x-bx)/d,(z-bz)/d,rad-d,o);continue}const dx=x-o.x,dz=z-o.z,u=dx*o.c-dz*o.s,v=dx*o.s+dz*o.c,cu=clamp(u,-o.a,o.a),cv=clamp(v,-o.b,o.b);let nu=u-cu,nv=v-cv,d=hyp(nu,nv);
     if(d<rad){let dep;if(d<1e-4){const pu=o.a-Math.abs(u),pv=o.b-Math.abs(v);if(pu<pv){nu=Math.sign(u)||1;nv=0;dep=pu+rad}else{nu=0;nv=Math.sign(v)||1;dep=pv+rad}}else{nu/=d;nv/=d;dep=rad-d}cb(nu*o.c+nv*o.s,-nu*o.s+nv*o.c,dep,o)}}
-  for(const t of treeHash.at(x,z)){const dx=x-t.x,dz=z-t.z,d=hyp(dx,dz),R=rad+t.r;if(d<R&&d>1e-4)cb(dx/d,dz/d,R-d,t)}}
+  for(const t of treeHash.at(x,z)){const dx=x-t.x,dz=z-t.z,d=hyp(dx,dz),R=rad+t.r;if(d<R&&d>1e-4&&y<H(t.x,t.z)+t.r*16)cb(dx/d,dz/d,R-d,t)}}
 export const inSolid=(x,z,y)=>solids.at(x,z).some(o=>{if(o.p)return y<o.y1&&inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return y<o.y1&&Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b});
 
 // Grünflächen aus dem Plan (für Gras in der Stadt)

@@ -22,7 +22,7 @@ export function trick(n,p){if(G.taxi?.on)G.taxi.bon=(G.taxi.bon||0)+p*.12;T.p+=p
 const mal=()=>Math.min(10,1+Math.floor(T.n/2));
 function zeig(){const e=$('trick');e.children[0].textContent=T.l;e.children[1].textContent=T.p+(mal()>1?' × '+mal():'');e.classList.add('an');e.classList.remove('hopp');void e.offsetWidth;e.classList.add('hopp')}
 export function kracht(){if(T.p>40){T.p=T.n=0;T.l='Kombo futsch!';$('trick').children[0].textContent=T.l;$('trick').children[1].textContent='';T.t=.9}}
-function ende(){const s=T.p*mal();if(s>=60){const e=Math.max(1,Math.round(s/25));X.pay(e);const b=G.best.Kombo||0;if(s>b){G.best.Kombo=s;if(b)X.toast(`Neuer Kombo-Rekord: ${s} Punkte, +${e} €`);else X.toast(`Kombo ${s} Punkte, +${e} €`)}else X.toast(`Kombo ${s} Punkte, +${e} €`)}T.p=T.n=0;$('trick').classList.remove('an')}
+function ende(){const s=T.p*mal();if(s>=60){const e=Math.max(1,Math.round(s/45));X.pay(e);const b=G.best.Kombo||0;if(s>b){G.best.Kombo=s;if(b)X.toast(`Neuer Kombo-Rekord: ${s} Punkte, +${e} €`);else X.toast(`Kombo ${s} Punkte, +${e} €`)}else X.toast(`Kombo ${s} Punkte, +${e} €`)}T.p=T.n=0;$('trick').classList.remove('an')}
 export function spassStep(dt,I,keys){const P=X.P(),c=P.car,v=c?hyp(c.vx,c.vz):0;
   if(T.t>0&&(T.t-=dt)<=0)ende();
   // Turbo in jedem Auto

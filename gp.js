@@ -59,9 +59,11 @@ export function einsatz(F=R?.me){if(!R||!F||R.t<0||F.sp>0||!F.ding||F.z)return;c
   else if(d==='magen'){const g=new Geo();g.ball(0,0,0,1.35,0xd9a06a,1,2);g.cyl(0,-1.4,0,.5,.5,.1,10,0xf0e0c0);g.cyl(0,1.3,0,.5,.5,.1,10,0xf0e0c0);const m=new THREE.Mesh(g.build(),X.mat);m.rotation.order='YXZ';m.castShadow=true;X.scene.add(m);R.ro.push({m,i:F.i+1.6,von:F,l:9,o:0});X.sfx.boom()}
   else if(d==='kees'){for(const o of A.slice(0,p))if(!o.z&&o.sch<=0&&o.ro<=0){o.ks=3.4}X.sfx.bad();if(F.me)X.toast('Handkees! Vorne kurbeln se all die Fenster runner.')}
   if(!F.me&&hyp(c.x-X.P().x,c.z-X.P().z)<40&&Math.random()<.35)X.sag(c,pick(['Aus de Bahn!','Do! Vesper!','Mahlzeit!']))}
-let hT=0,fT=0;
+let hT=0,fT=0,fuT=0;
 export function gpStep(dt,input){if(!R)return;const P=X.P(),s=R.s,n=s.p.length,me=R.me,t0=R.t;R.t+=dt;if(P.car!==me.c){ende();X.toast('Rennen abgebrochen');return}
   G.peds.forEach(p=>{if(p.fare==='gp'){p.pose='up';p.ph+=dt*5;p.y=H(p.x,p.z)+.14+Math.abs(Math.sin(p.ph+p.x))*.18}});
+  // Fußgänger halten die Strecke frei
+  if((fuT-=dt)<0){fuT=.4;for(const p of[...G.peds]){if(p.fare==='gp'||p.hop>0)continue;let b=null,d=1e9;for(let i=0;i<n;i+=2){const q=s.p[i],e=(q.x-p.x)**2+(q.z-p.z)**2;if(e<d){d=e;b=q}}const W=b.b/2+1;if(d>W*W)continue;const cx=-Math.cos(b.yaw),cz=Math.sin(b.yaw),e=((p.x-b.x)*cx+(p.z-b.z)*cz)<0?-1:1;if(hyp(p.x-P.x,p.z-P.z)>45||R.t<-2.500){p.x=b.x+cx*e*(W+1.6);p.z=b.z+cz*e*(W+1.6);p.dir*=-1}else X.dodge(p,Math.atan2(cx*e,cz*e))}}
   if(R.t<0){const z=Math.ceil(-R.t);if(z<R.led&&z<4){R.led=z;X.big(String(z),'',700);X.sfx.coin()}for(const F of R.F){const c=F.c;c.vx=c.vz=c.vf=0;const q=at(s,F.i,F.o);c.x=q.x;c.z=q.z;c.yaw=q.yaw;if(!F.me){c.inp={t:0,s:0,hb:0};stepCar(c,dt,X.ev)}else{c.steer=0;P.x=c.x;P.z=c.z}c.vx=c.vz=0}if(input.y>0){if(!R.gas)R.gas=R.t}else R.gas=0}
   else if(t0<0){X.big('Los!','',900);X.sfx.good();if(R.gas&&R.gas>-.75){me.b=1.6;X.toast('Blitzstart!')}else if(R.gas){me.sp=0}for(const F of R.F)if(!F.me&&Math.random()<.35)F.b=.8}
   neon.uniforms.t.value=G.t;neon.uniforms.P.value.set(P.x,0,P.z);neon.uniforms.hit.value*=Math.exp(-5*dt);const A=platz();

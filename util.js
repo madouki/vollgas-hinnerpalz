@@ -65,3 +65,13 @@ export const hoch=m=>{for(const a of[m.instanceMatrix,m.instanceColor])if(a&&m.c
 // Chrom, Glas und Gummi aus der Farbe ableiten: hellgrau glänzt metallisch, schwarz wird Glas
 export const glanz=(m,glas=.5)=>{m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
 {float mx=max(vColor.r,max(vColor.g,vColor.b)),mn=min(vColor.r,min(vColor.g,vColor.b)),sa=(mx-mn)/(mx+.001);float ch=smoothstep(.28,.5,mx)*(1.-smoothstep(.07,.17,sa)),du=1.-smoothstep(.012,.05,mx);metalnessFactor=mix(metalnessFactor,.92,ch);roughnessFactor=mix(mix(roughnessFactor,.13,ch),${glas.toFixed(2)},du);}`)};m.customProgramCacheKey=()=>'glanz'+glas;return m};
+
+// Billiger Spiegelglanz für schwache Grafikchips: erfundener Himmel, Horizont und Sonnenpunkt statt Umgebungsbild
+export const licht={value:1};
+export const billig=(l,art,vor)=>{l.onBeforeCompile=q=>{vor?.(q);q.uniforms.hl=licht;const K={lack:'.12+.6*fr',glas:'.24+.6*fr',trim:'mix(mix(.04+.3*fr,.74,ch),.24+.55*fr,du)',robo:'mix(.08+.4*fr,.12+.5*fr,du)',fern:'mix(.12+.5*fr,.34+.5*fr,du)'}[art],vc=art!=='lack'&&art!=='glas';q.fragmentShader='uniform float hl;\n'+q.fragmentShader.replace('#include <opaque_fragment>',`{vec3 nV=normalize(normal),vV=normalize(vViewPosition),rV=reflect(-vV,nV),rW=normalize((vec4(rV,0.)*viewMatrix).xyz);float fr=pow(1.-saturate(dot(nV,vV)),3.5);${vc?'float mx=max(vColor.r,max(vColor.g,vColor.b)),mn=min(vColor.r,min(vColor.g,vColor.b)),sa=(mx-mn)/(mx+.001),ch=smoothstep(.28,.5,mx)*(1.-smoothstep(.07,.17,sa)),du=1.-smoothstep(.012,.06,mx);':''}
+float hz=.05+.05*sin(atan(rW.x,rW.z)*7.)+.03*sin(atan(rW.x,rW.z)*17.);vec3 en=mix(mix(vec3(.40,.39,.38),vec3(.10,.105,.115),smoothstep(0.,-.45,rW.y)),mix(vec3(.98,.98,.96),vec3(.28,.50,.85),smoothstep(.05,.7,rW.y)),smoothstep(-.015,.03,rW.y-hz))*hl;float kk=${K};outgoingLight=mix(outgoingLight,en,kk);
+#if NUM_DIR_LIGHTS > 0
+outgoingLight+=directionalLights[0].color*${art==='trim'?'.12*(.3+ch+du)':'.22'}*pow(saturate(dot(rV,directionalLights[0].direction)),140.);
+#endif
+${art==='glas'?'diffuseColor.a=max(diffuseColor.a,kk);':''}}
+#include <opaque_fragment>`)};const id='b'+art+(vor?Math.random():'');l.customProgramCacheKey=()=>id;return l};

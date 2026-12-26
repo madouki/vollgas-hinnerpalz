@@ -23,7 +23,7 @@ function bau(){const[sx,sz]=START(),W=[[sx,sz],[LM.theater[0]+4,LM.theater[1]+34
 export function los(){if(K)ende();raeum();X.spassAus();const[sx,sz]=START();let c=X.P().car;if(!c?.s.fly||hyp(c.x-sx,c.z-sz)>14)c=X.schnook(sx,sz);const b=bau();G.hits=0;K=G.fp={n:N,i:0,t:0,st:0,an:0,c,...b,f:0,gold:Math.round(b.L/25),sil:Math.round(b.L/19),bro:Math.round(b.L/14)};c.yaw=Math.atan2(b.q[0].x-sx,b.q[0].z-sz);X.kamera(c.yaw);weiter();X.big('Drohne-Parcours',`${b.q.length} Tore, dann Punktlandung. Gold unter ${K.gold} s`,3200);X.toast('Leertaste: hoch. Umschalt: runter. Die Uhr läuft ab em Abhebe',4600)}
 const weiter=()=>{const q=K.q[K.i];K.q.forEach((o,j)=>{o.m.material=j===K.i?fg:wm;o.g.visible=j>=K.i&&j<K.i+5});if(q){X.weg(q.x,q.z);if(K.i&&TXT[q.a])X.toast(TXT[q.a],1300)}else{const[x,z]=START();X.weg(x,z,1);X.toast('Un jetz: Punktlandung uff em Startplatz!',3000)}};
 export function ende(t){if(!K)return;for(const o of K.q)X.scene.remove(o.g);raeum();K=G.fp=null;X.weg();if(t)X.toast(t)}
-export function text(){const s=K.st>0?` · Strafe +${K.st} s`:K.st<0?` · Bonus −${-K.st} s`:'';return K.i<K.q.length?`Tor ${K.i+1} von ${K.q.length}${s}. Gold unter ${K.gold} s (X: Schluss)`:`Punktlandung uff em Startplatz!${s}`}
+export function text(){const s=K.st>0?` · Strafe +${K.st} s`:K.st<0?` · Bonus −${-K.st} s`:'';return K.i<K.q.length?`Tor ${K.i+1}/${K.q.length}${s} · Gold: ${K.gold} s`:`Punktlandung uff em Startplatz!${s}`}
 export const zeit=()=>K.t+K.st;
 export function kursStep(dt){if(!K)return;const c=X.P().car;if(c!==K.c){ende('Parcours abgebrochen');return}if(c.hp<=30)c.hp=60;if(!K.an){if(c.up>1){K.an=1;X.sfx.good()}}else K.t+=dt;
   if(G.hits){K.st+=3*G.hits;G.hits=0;X.toast('Drohn gstreift: +3 Sekunde')}

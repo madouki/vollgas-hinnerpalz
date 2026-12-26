@@ -82,5 +82,11 @@ export const kx=x=>sg(x,-745,485,-130),kz=z=>sg(z,-230,840,270),ikx=x=>ig(x,-745
 
 // Tuschekontur: Rückseiten entlang der Normalen aufgeblasen, Breite bleibt am Bildschirm etwa gleich
 export const tusche=new THREE.MeshBasicMaterial({color:0x14100e,side:THREE.BackSide,fog:true});export const tuscheW={value:75};tusche.onBeforeCompile=q=>{q.uniforms.tw=tuscheW;q.vertexShader='uniform float tw;\n'+q.vertexShader;q.vertexShader=q.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
-{vec3 nn=normalize(normalMatrix*normal);float dd=-mvPosition.z;mvPosition.xyz+=nn*min(.0024*dd,.05)*(1.-smoothstep(tw*.62,tw,dd));gl_Position=projectionMatrix*mvPosition;}`)};
+{vec3 n0=normal;float gr=1.;
+#ifdef USE_INSTANCING
+mat3 im=mat3(instanceMatrix);n0=im*(n0/vec3(dot(im[0],im[0]),dot(im[1],im[1]),dot(im[2],im[2])));gr=smoothstep(.03,.045,length(im[0]));
+#endif
+vec3 nn=normalize(normalMatrix*n0);float dd=-mvPosition.z;mvPosition.xyz+=nn*gr*min(.0024*dd,.05)*(1.-smoothstep(tw*.62,tw,dd));gl_Position=projectionMatrix*mvPosition;}`)};
 export const kontur=m=>{const o=new THREE.Mesh(m.geometry,tusche);o.castShadow=false;o.userData.um=1;m.add(o);return m};
+
+export const konturen=i=>{const o=new THREE.InstancedMesh(i.geometry,tusche,i.instanceMatrix.count);o.instanceMatrix=i.instanceMatrix;o.frustumCulled=false;o.castShadow=false;o.count=0;return o};

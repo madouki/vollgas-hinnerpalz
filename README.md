@@ -4,7 +4,7 @@ Ein humorvolles Open-World-Spiel in Kaiserslautern und der Westpfalz. Dabbes, ei
 
 **Spielen:** https://madouki.github.io/vollgas-westpfalz/
 
-Zehn Aufträge, fünf Straßenrennen, Flugtaxi mit Zeppelin-Finale, Fallschirmsprung und 29 Wahrzeichen zum Abstempeln. Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
+Zehn Aufträge, fünf Straßenrennen, Flugtaxi mit Zeppelin-Finale, Fallschirmsprung und 34 Wahrzeichen zum Abstempeln und 16 Wahrzeichen-Aufgaben. Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
 
 ## Steuerung
 

@@ -68,7 +68,7 @@ export const glanz=(m,glas=.5)=>{m.onBeforeCompile=q=>{q.fragmentShader=q.fragme
 
 // Billiger Spiegelglanz für schwache Grafikchips: erfundener Himmel, Horizont und Sonnenpunkt statt Umgebungsbild
 export const licht={value:1};
-export const billig=(l,art,vor)=>{l.onBeforeCompile=q=>{vor?.(q);q.uniforms.hl=licht;const K={lack:'.12+.6*fr',glas:'.24+.6*fr',trim:'mix(mix(.04+.3*fr,.74,ch),.24+.55*fr,du)',robo:'mix(.08+.4*fr,.12+.5*fr,du)',fern:'mix(.12+.5*fr,.34+.5*fr,du)'}[art],vc=art!=='lack'&&art!=='glas';q.fragmentShader='uniform float hl;\n'+q.fragmentShader.replace('#include <opaque_fragment>',`{vec3 nV=normalize(normal),vV=normalize(vViewPosition),rV=reflect(-vV,nV),rW=normalize((vec4(rV,0.)*viewMatrix).xyz);float fr=pow(1.-saturate(dot(nV,vV)),3.5);${vc?'float mx=max(vColor.r,max(vColor.g,vColor.b)),mn=min(vColor.r,min(vColor.g,vColor.b)),sa=(mx-mn)/(mx+.001),ch=smoothstep(.28,.5,mx)*(1.-smoothstep(.07,.17,sa)),du=1.-smoothstep(.012,.06,mx);':''}
+export const billig=(l,art,vor)=>{l.onBeforeCompile=q=>{vor?.(q);q.uniforms.hl=licht;const K={lack:'.12+.6*fr',glas:'.24+.6*fr',trim:'mix(mix(.04+.3*fr,.74,ch),.24+.55*fr,du)',robo:'mix(.08+.4*fr,.12+.5*fr,du)',fern:'mix(.1+.5*fr,.14+.5*fr,du)'}[art],vc=art!=='lack'&&art!=='glas';q.fragmentShader='uniform float hl;\n'+q.fragmentShader.replace('#include <opaque_fragment>',`{vec3 nV=normalize(normal),vV=normalize(vViewPosition),rV=reflect(-vV,nV),rW=normalize((vec4(rV,0.)*viewMatrix).xyz);float fr=pow(1.-saturate(dot(nV,vV)),3.5);${vc?'float mx=max(vColor.r,max(vColor.g,vColor.b)),mn=min(vColor.r,min(vColor.g,vColor.b)),sa=(mx-mn)/(mx+.001),ch=smoothstep(.28,.5,mx)*(1.-smoothstep(.07,.17,sa)),du=1.-smoothstep(.012,.06,mx);':''}
 float hz=.05+.05*sin(atan(rW.x,rW.z)*7.)+.03*sin(atan(rW.x,rW.z)*17.);vec3 en=mix(mix(vec3(.40,.39,.38),vec3(.10,.105,.115),smoothstep(0.,-.45,rW.y)),mix(vec3(.98,.98,.96),vec3(.28,.50,.85),smoothstep(.05,.7,rW.y)),smoothstep(-.015,.03,rW.y-hz))*hl;float kk=${K};outgoingLight=mix(outgoingLight,en,kk);
 #if NUM_DIR_LIGHTS > 0
 outgoingLight+=directionalLights[0].color*${art==='trim'?'.12*(.3+ch+du)':'.22'}*pow(saturate(dot(rV,directionalLights[0].direction)),140.);
@@ -79,3 +79,8 @@ ${art==='glas'?'diffuseColor.a=max(diffuseColor.a,kk);':''}}
 // Verdichtete Karte: Innenstadt auf 78 %, Umland auf 55 %. Alle Lagen stehen im Quelltext im alten Maßstab und laufen hier durch
 export const KC=.78,KO=.55;const sg=(v,a,b,c)=>v<a?c+(a-c)*KC+(v-a)*KO:v>b?c+(b-c)*KC+(v-b)*KO:c+(v-c)*KC,ig=(w,a,b,c)=>{const A=c+(a-c)*KC,B=c+(b-c)*KC;return w<A?a+(w-A)/KO:w>B?b+(w-B)/KO:c+(w-c)/KC};
 export const kx=x=>sg(x,-745,485,-130),kz=z=>sg(z,-230,840,270),ikx=x=>ig(x,-745,485,-130),ikz=z=>ig(z,-230,840,270),kp=a=>[kx(a[0]),kz(a[1]),...a.slice(2)];
+
+// Tuschekontur: Rückseiten entlang der Normalen aufgeblasen, Breite bleibt am Bildschirm etwa gleich
+export const tusche=new THREE.MeshBasicMaterial({color:0x14100e,side:THREE.BackSide,fog:true});export const tuscheW={value:75};tusche.onBeforeCompile=q=>{q.uniforms.tw=tuscheW;q.vertexShader='uniform float tw;\n'+q.vertexShader;q.vertexShader=q.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+{vec3 nn=normalize(normalMatrix*normal);float dd=-mvPosition.z;mvPosition.xyz+=nn*min(.0024*dd,.05)*(1.-smoothstep(tw*.62,tw,dd));gl_Position=projectionMatrix*mvPosition;}`)};
+export const kontur=m=>{const o=new THREE.Mesh(m.geometry,tusche);o.castShadow=false;o.userData.um=1;m.add(o);return m};

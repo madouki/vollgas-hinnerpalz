@@ -77,27 +77,27 @@ const samp=(A,x,z)=>{const u=clamp((x-X0)/RS,0,RX-1.01),v=clamp((z-Z0)/RS,0,RZ-1
 export const roadDist=(x,z)=>samp(RD,x,z),anyDist=(x,z)=>samp(RR,x,z);
 // Gelände
 const base=(x,z)=>30*sstep(870,1230,ikz(z))+16*sstep(-400,-660,ikz(z))+14*(noise(x/330+9,z/330+4)-.4)*sstep(20,260,cityD(x,z));
-export const LAKE={x:kx(-838),z:kz(968),r:33};LAKE.y=base(LAKE.x,LAKE.z)-1;
+export const LAKE={x:-760,z:785,r:46,a:88,b:41};export const imWoog=(x,z,m=0)=>hyp((x-LAKE.x)/(LAKE.a+m),(z-LAKE.z)/(LAKE.b+m));LAKE.y=base(LAKE.x,LAKE.z)-1;
 export const STAD={x:kx(292),z:kz(982)};
 const FL=TOWNS.filter(t=>t[0]!=='Kaiserslautern').map(t=>[t[2],t[3],t[4]*.8,t[4]*1.7,base(t[2],t[3])]);
-export const BASE=[kx(-1020),kz(-450)-46],FUNK=kp([-430,1135]),TISCH=kp([-900,1430]),LICHT=kp([-1700,-330]);FL.push([-735,575,15,50,19],[-344,776,36,60,base(-344,776)],[-605,-262,32,48,base(-605,-262)],[-650,-128,32,50,base(-650,-128)],[-764,-76,40,60,base(-764,-76)],[474,92,56,92,base(474,92)],[386,185,34,58,base(386,185)],[STAD.x,STAD.z,98,150,17],[324,768,38,66,16.5],[...kp([-1198,118]),18,52,30],[...kp([472,1140]),14,56,46],[LAKE.x,LAKE.z,54,94,LAKE.y+1],[BASE[0],BASE[1]+30,196,236,4],[...FUNK,14,50,38],[...TISCH,18,50,26],[...LICHT,30,70,24]);
+export const BASE=[kx(-1020),kz(-450)-46],FUNK=kp([-430,1135]),TISCH=kp([-900,1430]),LICHT=kp([-1700,-330]);FL.push([-735,575,15,50,19],[-344,776,36,60,base(-344,776)],[-605,-262,32,48,base(-605,-262)],[-650,-128,32,50,base(-650,-128)],[-764,-76,40,60,base(-764,-76)],[474,92,56,92,base(474,92)],[386,185,34,58,base(386,185)],[STAD.x,STAD.z,98,150,17],[324,768,38,66,16.5],[...kp([-1198,118]),18,52,30],[...kp([472,1140]),14,56,46],[LAKE.x,LAKE.z,112,152,LAKE.y+1],[-668,285,42,66,base(-668,285)],[-660,425,40,62,base(-660,425)],[-664,356,30,48,base(-664,356)],[146,-284,44,70,base(146,-284)],[BASE[0],BASE[1]+30,196,236,4],[...FUNK,14,50,38],[...TISCH,18,50,26],[...LICHT,30,70,24]);
 LM.castle=kp([-1198,118]);LM.hum=kp([472,1150]);LM.funk=FUNK;LM.tisch=TISCH;LM.licht=LICHT;
 const smooth=(x,z)=>{let h=base(x,z);for(const f of FL){const d=hyp(x-f[0],z-f[1]);if(d<f[3])h=lerp(f[4],h,sstep(f[2],f[3],d))}return h};
-export const forest=(x,z)=>{let f=sstep(862,930,ikz(z)+40*noise(x/90,z/90))*.95;f=Math.max(f,sstep(.52,.6,noise(x/210+30,z/210+11))*(cityD(x,z)>45?1:0));
-  f*=sstep(8,60,cityD(x,z));for(const t of TOWNS)if(t[4]<700)f*=sstep(t[4]*.75,t[4]*1.15,hyp(x-t[2],z-t[3]));for(const q of reserved)if(hyp(x-q[0],z-q[1])<q[2])f=0;if(inRect(x,z))f=0;return f};
+export const forest=(x,z)=>{const cd=cityD(x,z);if(cd<=8)return 0;let f=sstep(862,930,ikz(z)+40*noise(x/90,z/90))*.95;f=Math.max(f,sstep(.52,.6,noise(x/210+30,z/210+11))*(cd>45?1:0));if(f<=0)return 0;
+  f*=sstep(8,60,cd);for(const t of TOWNS)if(t[4]<700)f*=sstep(t[4]*.75,t[4]*1.15,hyp(x-t[2],z-t[3]));if(f<=0)return 0;for(const q of reserved){const a=x-q[0],b=z-q[1];if(a*a+b*b<q[2]*q[2])return 0}if(inRect(x,z))f=0;return f};
 export const inRect=(x,z,m=0)=>rects.some(r=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m);
 export const TS=8,TX=Math.round(WW/TS)+1,TZ=Math.round(WH/TS)+1,HM=new Float32Array(TX*TZ);
 export const HUEGEL=(x1,z1)=>{const x=ikx(x1),z=ikz(z1);const l=(a,b,v)=>clamp((v-a)/(b-a),0,1);return 4.4*Math.min(l(-288,-280,x),l(-176,-184,x),l(-252,-244,z),x<-252?l(-116,-132,z):l(-140,-148,z))};
 export function buildHeights(){for(let j=0;j<TZ;j++)for(let i=0;i<TX;i++){const x=X0+i*TS,z=Z0+j*TS;let h=smooth(x,z);
   const m=sstep(9,62,anyDist(x,z));let flat=1;for(const f of FL)flat*=sstep(f[2]*.9,f[3],hyp(x-f[0],z-f[1]));
   const city=sstep(20,150,cityD(x,z));h+=m*flat*city*(26*(noise(x/120,z/120)-.32)*(.3+.7*sstep(800,950,ikz(z)))+5*(noise(x/42,z/42)-.5));
-  const dl=hyp((x-LAKE.x)*.8,z-LAKE.z)+9*noise(x/25,z/25);h-=9*sstep(LAKE.r+6,LAKE.r-18,dl)*sstep(2,14,anyDist(x,z));
+  const dl=hyp((x-LAKE.x)*.46,z-LAKE.z)+6*noise(x/25,z/25);h-=9*sstep(LAKE.r+6,LAKE.r-18,dl)*sstep(2,14,anyDist(x,z));
   const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));HM[j*TX+i]=h+HUEGEL(x,z)}}
 export function H(x,z){const u=clamp((x-X0)/TS,0,TX-1.001),v=clamp((z-Z0)/TS,0,TZ-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*TX+i;
   const h00=HM[k],h10=HM[k+1],h01=HM[k+TX],h11=HM[k+TX+1];return a+b<1?h00+(h10-h00)*a+(h01-h00)*b:h11+(h01-h11)*(1-a)+(h10-h11)*(1-b)}
 export function along(e,s,off=0,dir=1){s=clamp(s,0,e.len);let i=1;while(i<e.cum.length-1&&e.cum[i]<s)i++;const a=e.pts[i-1],b=e.pts[i],L=e.cum[i]-e.cum[i-1]||1,t=(s-e.cum[i-1])/L;
   let dx=(b.x-a.x)/L*dir,dz=(b.z-a.z)/L*dir;return{x:lerp(a.x,b.x,t)-dz*off,z:lerp(a.z,b.z,t)+dx*off,yaw:Math.atan2(dx,dz)}}
-export function nearEdge(x,z,type,nof){let best=null,bd=1e9;for(const e of edges){if(type&&e.type!==type||nof&&e.type==='fuzo')continue;for(let i=0;i<e.pts.length;i++){const p=e.pts[i],d=(p.x-x)**2+(p.z-z)**2;if(d<bd){bd=d;best={e,s:e.cum[i],x:p.x,z:p.z}}}}best.d=Math.sqrt(bd);return best}
+export function nearEdge(x,z,type,nof){let best=null,bd=1e9;for(const e of edges){if(type&&e.type!==type||nof&&e.type==='fuzo')continue;const q=e.bb??=e.pts.reduce((b,p)=>[Math.min(b[0],p.x),Math.max(b[1],p.x),Math.min(b[2],p.z),Math.max(b[3],p.z)],[1e9,-1e9,1e9,-1e9]),u=Math.max(q[0]-x,0,x-q[1]),v=Math.max(q[2]-z,0,z-q[3]);if(u*u+v*v>=bd)continue;for(let i=0;i<e.pts.length;i++){const p=e.pts[i],d=(p.x-x)**2+(p.z-z)**2;if(d<bd){bd=d;best={e,s:e.cum[i],x:p.x,z:p.z}}}}best.d=Math.sqrt(bd);return best}
 // Kürzester Weg (Dijkstra) zwischen zwei Punkten, Ergebnis als Punktliste
 export function route(ax,az,bx,bz){const A=nearEdge(ax,az),B=nearEdge(bx,bz),pts=[];const seg=(e,s0,s1)=>{const n=Math.max(1,Math.ceil(Math.abs(s1-s0)/12));for(let i=0;i<=n;i++)pts.push(along(e,lerp(s0,s1,i/n)))};
   if(A.e===B.e){seg(A.e,A.s,B.s);return pts}

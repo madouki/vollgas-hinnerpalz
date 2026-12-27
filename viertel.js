@@ -1,10 +1,10 @@
 // Neue Ecken: Maria Schutz, Messeplatz mit Kerwe, Uni-Turm 47, Villenviertel hinter der Pfalzgalerie. Frei nachempfunden.
 import * as THREE from 'three';
-import {Geo,rng} from './util.js';
+import {Geo,rng} from './util.js';import {reserviere2} from './orte2.js';
 import {LM,H,roadDist,addSolid,reserved,inSolid} from './map.js';
 const RS=0xb9705c,RS2=0x96503f,ST=0xd2b49c,SLATE=0x4d5563;
 export const ORT={schutz:[372,185],messe:[474,92]};let VI=[];
-export function reservieren(){LM.schutz=ORT.schutz;LM.messe=ORT.messe;reserved.push([-735,575,24]);for(const k in TEILE){const t=TEILE[k];LM[k]=t.slice(0,2);reserved.push([t[0],t[1],t[2]+3])}reserved.push([ORT.schutz[0]+14,ORT.schutz[1],36],[ORT.messe[0],ORT.messe[1],56]);
+export function reservieren(){LM.schutz=ORT.schutz;LM.messe=ORT.messe;reserved.push([-735,575,24]);reserviere2();for(const k in TEILE){const t=TEILE[k];LM[k]=t.slice(0,2);reserved.push([t[0],t[1],t[2]+3])}reserved.push([ORT.schutz[0]+14,ORT.schutz[1],36],[ORT.messe[0],ORT.messe[1],56]);
   // Villen: Plätze hinter und neben der Pfalzgalerie, zur nächsten Straße hin
   const m=LM.museum,r=rng(47);VI=[];for(const w of[6,14])for(let x=m[0]-64;x<m[0]+190;x+=3)for(let z=m[1]-44;z<m[1]+46;z+=3){if(Math.abs(x-m[0])<33&&z>m[1]-18)continue;const d=roadDist(x,z);if(d<13||d>13+w||VI.some(v=>Math.hypot(v[0]-x,v[1]-z)<21))continue;let a=0,b=1e9;for(let i=0;i<16;i++){const q=i/16*6.283,e=roadDist(x+Math.sin(q)*9,z+Math.cos(q)*9);if(e<b){b=e;a=q}}VI.push([x,z,a,VI.length])}
   VI=VI.slice(0,13);LM.villen=[m[0]+4,m[1]-34];if(VI.length){const c=VI.reduce((p,v)=>[p[0]+v[0]/VI.length,p[1]+v[1]/VI.length],[0,0]);LM.villen=VI.reduce((p,v)=>Math.hypot(v[0]-c[0],v[1]-c[1])<Math.hypot(p[0]-c[0],p[1]-c[1])?v:p).slice(0,2)}for(const v of VI)reserved.push([v[0],v[1],11])}

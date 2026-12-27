@@ -77,3 +77,5 @@ export function wahrStep(dt){const P=X.P();for(const a of AUFG)if(a.m){const d=h
     if(d<(K.a.art==='lauf'?2.9:1.9)&&P.y<H(o.x,o.z)+4&&(K.a.art!=='lauf'||o.i===K.n0)){o.da=0;X.scene.remove(o.g);K.n0++;X.sfx.coin();G.joy=G.t+.4;if(K.a.k==='achs')G3.wd=(G3.wd||0)+1.4;for(let i=0;i<14;i++)X.puff(o.x,H(o.x,o.z)+1,o.z,(Math.random()-.5)*7,2+Math.random()*4,(Math.random()-.5)*7,.7,.3,.05,pick([0xffe352,0xff4f8b,0xffffff,0x3fe0d0]),1,8);if(K.n0>=K.L.length){fertig();return}ziel()}}}
 function fertig(){const a=K.a,t=+(a.s-K.t).toFixed(1),neu=!gold(a.k),b=G.best['W:'+a.k];if(neu||t<b)G.best['W:'+a.k]=t;const n=AUFG.filter(q=>q.p&&gold(q.k)).length,all=AUFG.filter(q=>q.p).length;ende();X.sfx.good();G.joy=G.t+4;X.pay(neu?180:40);if(a.k==='achs')G3.tag=3.4;if(neu&&n===all){X.pay(2500);X.big('Ehrebürger vun Lautre!','Alle goldene Stempel. Die Stadt gheert dir. Fascht',5200)}else X.big(neu?'Goldner Stempel!':'Widder gschafft!',`${a.n} · ${String(t).replace('.',',')} s · ${n} vun ${all}`,3600);X.save()}
 export function nah(P){if(K||P.car)return null;return AUFG.find(a=>a.p&&hyp(a.p[0]-P.x,a.p[1]-P.z)<2.8)}
+
+export const liste=()=>AUFG.filter(a=>a.p).map(a=>[a.k,a.n]);

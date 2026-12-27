@@ -199,7 +199,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0
 [data-mo=auto] #touch [data-k=Gas]{width:calc(var(--t)*1.5)!important;height:calc(var(--t)*1.55)!important;border-radius:34px}[data-mo=auto] #touch [data-k=Gas] span,[data-mo=gp] #touch button span{font-size:19px}
 [data-mo=auto] #touch :is([data-k=Bremse],[data-k=Space]){right:calc(var(--r) + var(--t)*1.5 + var(--l))}[data-mo=auto] #touch [data-k=Turbo]{bottom:calc(var(--u) + var(--t)*1.55 + var(--l));right:calc(var(--r) + var(--t)*.25)}
 [data-mo=auto] #touch :is([data-k=KeyQ],[data-k=KeyE]){right:calc(var(--r) + var(--t)*2.5 + var(--l)*2)}
-@media(orientation:portrait){.finger{--t:clamp(76px,20.5vmin,112px);--l:10px;--r:12px}[data-mo=auto] #touch [data-k=KeyQ]{right:calc(var(--r) + var(--t)*1.5 + var(--l));bottom:calc(var(--u) + var(--t)*2 + var(--l)*2)}[data-mo=auto] #touch [data-k=KeyE]{right:var(--r);bottom:calc(var(--u) + var(--t)*2.55 + var(--l)*2)}[data-mo=auto] #stick:not(.da){left:78px}}
+@media(orientation:portrait){.finger{--t:clamp(76px,20.5vmin,112px);--l:10px;--r:12px}[data-mo=auto] #touch [data-k=KeyQ]{right:calc(var(--r) + var(--t)*1.5 + var(--l));bottom:calc(var(--u) + var(--t)*2 + var(--l)*2)}[data-mo=auto] #touch [data-k=KeyE]{right:var(--r);bottom:calc(var(--u) + var(--t)*2.55 + var(--l)*2)}}
 /* Rennen am Handy: freie Sicht, nur lenken, driften, Item */
 [data-mo=gp] #touch :is([data-k=Space],[data-k=KeyQ],[data-k=Bremse]){display:flex!important}
 [data-mo=gp] #touch [data-k=Space]{right:var(--r);bottom:var(--u);width:calc(var(--t)*1.45)!important;height:calc(var(--t)*1.3)!important;border-radius:34px;background:#1f7f9ab8}
@@ -214,3 +214,30 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0
 .finger #hud.gp #big{top:13%}.finger #hud.gp #big b{font-size:26px;-webkit-text-stroke:5px #14181a}.finger #hud.gp #big span{font-size:15px}.finger #hud.gp #trick{top:22%;font-size:15px}.finger #hud.gp #trick b{font-size:19px}
 .finger #hud.gp :is(#toast,#funk){top:calc(56px + env(safe-area-inset-top));bottom:auto;left:50%;max-width:min(52vw,300px);font-size:14px;line-height:1.2;padding:4px 11px!important;opacity:0}.finger #hud.gp :is(#toast,#funk).an{opacity:.85}.finger #hud.gp:has(#funk.an) #toast{display:none}
 [data-mo=gp] #touch [data-k=Bremse] span{font-size:13px!important}.finger #hud.gp #blasen{display:none}
+
+/* größerer Stick */
+.finger{--s:clamp(158px,41.5vmin,220px)}[data-mo=gp],[data-mo=fuss]{--s:clamp(172px,47vmin,240px)}
+#stick{width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);left:calc(var(--s)/2 + 8px + env(safe-area-inset-left));top:calc(100% - var(--s)/2 - 14px - env(safe-area-inset-bottom))}#stick i{width:46%;height:46%;left:27%;top:27%}
+
+/* Bestzeiten */
+#gpl .bz{font:700 19px "Barlow Condensed",sans-serif;color:#8a4b00}#gpz2{margin:0 0 6px;font:700 24px "Barlow Condensed",sans-serif}#gpz2.neu{color:#14181a;background:var(--gelb);border-radius:10px;padding:6px 14px;width:max-content;max-width:100%;box-sizing:border-box}
+#bz{z-index:7}#bzl h3{margin:14px 0 4px;font:700 20px "Barlow Condensed",sans-serif}#bzl ul{list-style:none;margin:0;padding:0}#bzl li{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:6px 10px;border-radius:7px;align-items:baseline}#bzl li:nth-child(odd){background:#efe8da}#bzl b{font-weight:600}#bzl strong{font:700 21px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}#bzl span{grid-column:1/-1;font-size:14px;opacity:.75}#bzl span:empty{display:none}#bzl .leer{opacity:.6}#bz .opt{position:sticky;bottom:0;background:var(--weiss);padding-top:10px}
+.fh{display:none}.finger .fh{display:block}.finger #pause dl{display:none}.finger .blatt{padding:18px 16px}.finger .blatt .opt button{min-height:50px}
+/* große Überspringen-Taste */
+.finger #auftrag #skip{display:block;width:100%;min-height:50px;margin:8px 0 0!important;background:#ffd83a!important;color:#14181a!important;font:700 18px "Barlow Condensed",sans-serif;border-radius:12px;pointer-events:auto}.finger #auftrag #skip[hidden]{display:none}.finger #auftrag #knk{display:block;width:100%;min-height:50px;margin:8px 0 0!important}.finger #auftrag #knk[hidden]{display:none}
+/* Handygrößen: alles passt ohne Überlappung */
+.finger #prompt kbd{display:none}
+@media(orientation:portrait){.finger{--t:clamp(56px,19vw,112px);--s:clamp(126px,40vw,220px)}.finger [data-mo],.finger[data-mo=gp],.finger[data-mo=fuss]{--s:clamp(140px,45vw,240px)}}
+@media(orientation:landscape){.finger{--t:clamp(56px,21vh,108px);--s:clamp(124px,42vh,220px)}.finger[data-mo=gp],.finger[data-mo=fuss]{--s:clamp(132px,45vh,240px)}
+.finger #navi{width:clamp(64px,25vh,136px)!important;height:clamp(64px,25vh,136px)!important;top:12px}
+.finger #tacho{left:calc(50% + 66px);top:calc(6px + env(safe-area-inset-top))}
+.finger #toast,.finger #prompt,.finger #funk{left:50%;top:calc(66px + env(safe-area-inset-top));bottom:auto;max-width:30vw;font-size:15px}.finger:has(#prompt.an) #toast{top:calc(112px + env(safe-area-inset-top))}
+.finger #auftrag{width:min(250px,30vw)!important}}
+@media(orientation:portrait) and (min-width:641px){.finger [data-k=KeyP]{left:176px!important;top:20px!important}}
+@media(max-height:420px) and (orientation:landscape){.finger #geld{left:12px;top:10px;height:32px}.finger #auftrag{left:12px;top:48px;padding:7px 10px}.finger #auftrag #skip,.finger #auftrag #knk{min-height:44px;margin-top:5px!important}}
+.finger #hud.gp #funk{padding-left:46px!important}@media(orientation:portrait){.finger #toast{top:34%}}
+/* Fliegen: Steigen und Sinken als große Wippe am rechten Rand */
+.finger[data-mo=flug] #touch :is([data-k=Space],[data-k=ShiftLeft]){width:calc(var(--t)*1.6)!important;height:calc(var(--t)*1.42)!important;right:var(--r);border-radius:32px;background:#1f7f9ad0}
+.finger[data-mo=flug] #touch [data-k=Space]{border-radius:40px 40px 14px 14px;bottom:calc(var(--u) + var(--t)*1.42 + 5px)}.finger[data-mo=flug] #touch [data-k=ShiftLeft]{border-radius:14px 14px 40px 40px;background:#2b5fa8d0}
+.finger[data-mo=flug] #touch :is([data-k=Space],[data-k=ShiftLeft]) svg{width:52%;height:52%}.finger[data-mo=flug] #touch :is([data-k=Space],[data-k=ShiftLeft]) span{font-size:18px}
+.finger[data-mo=flug] #touch [data-k=KeyQ],.finger[data-mo=flug] #touch [data-k=KeyE]{right:calc(var(--r) + var(--t)*1.6 + var(--l))}.finger[data-mo=flug] #touch [data-k=KeyQ]{bottom:calc(var(--u) + var(--t) + var(--l))}

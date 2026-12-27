@@ -241,3 +241,8 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0
 .finger[data-mo=flug] #touch [data-k=Space]{border-radius:40px 40px 14px 14px;bottom:calc(var(--u) + var(--t)*1.42 + 5px)}.finger[data-mo=flug] #touch [data-k=ShiftLeft]{border-radius:14px 14px 40px 40px;background:#2b5fa8d0}
 .finger[data-mo=flug] #touch :is([data-k=Space],[data-k=ShiftLeft]) svg{width:52%;height:52%}.finger[data-mo=flug] #touch :is([data-k=Space],[data-k=ShiftLeft]) span{font-size:18px}
 .finger[data-mo=flug] #touch [data-k=KeyQ],.finger[data-mo=flug] #touch [data-k=KeyE]{right:calc(var(--r) + var(--t)*1.6 + var(--l))}.finger[data-mo=flug] #touch [data-k=KeyQ]{bottom:calc(var(--u) + var(--t) + var(--l))}
+
+/* Siegerehrung */
+#hud.pod{opacity:0;transition:opacity .25s}#gpe{background:linear-gradient(90deg,#1a0f0a00 35%,#1a0f0acc);place-items:center end;padding-right:4vw}#gpe .blatt{width:min(430px,100%);animation:reinr .35s cubic-bezier(.2,.9,.3,1.15)}@keyframes reinr{from{transform:translateX(60px);opacity:0}}
+@media(orientation:portrait){#gpe{background:linear-gradient(#1a0f0a00 30%,#1a0f0acc);place-items:end center;padding:10px}#gpe .blatt{padding:14px;max-height:66vh;overflow:auto}#gpr{margin-bottom:10px}#gpr li{font-size:16px;padding:2px 10px}#gpe .opt button{padding:10px 14px}#gpe h2{margin:0 0 4px}}
+#gpe .blatt{max-height:calc(100vh - 32px);overflow:auto}@media(max-height:620px) and (orientation:landscape){#gpe .blatt{padding:12px 16px}#gpr li{font-size:16px;padding:1px 10px}#gpe h2,#gpe p{margin:0 0 5px}#gpr{margin-bottom:8px}#gpe .opt button{padding:9px 13px}}

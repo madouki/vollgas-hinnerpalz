@@ -25,6 +25,7 @@ const weiter=()=>{const q=K.q[K.i];K.q.forEach((o,j)=>{o.m.material=j===K.i?fg:w
 export function ende(t){if(!K)return;for(const o of K.q)X.scene.remove(o.g);raeum();K=G.fp=null;X.weg();if(t)X.toast(t)}
 export function text(){const s=K.st>0?` · Strafe +${K.st} s`:K.st<0?` · Bonus −${-K.st} s`:'';return K.i<K.q.length?`Tor ${K.i+1}/${K.q.length}${s} · Gold: ${K.gold} s`:`Punktlandung uff em Startplatz!${s}`}
 export const zeit=()=>K.t+K.st;
+export const naechst=()=>{if(!K)return null;const q=K.q[K.i],[x,z]=START();return q?{x:q.x,y:q.y-1.2,z:q.z,n:`Tor ${K.i+1}`}:{x,y:H(x,z),z,n:'Lande'}};
 export function kursStep(dt){if(!K)return;const c=X.P().car;if(c!==K.c){ende('Parcours abgebrochen');return}if(c.hp<=30)c.hp=60;if(!K.an){if(c.up>1){K.an=1;X.sfx.good()}}else K.t+=dt;
   if(G.hits){K.st+=3*G.hits;G.hits=0;X.toast('Drohn gstreift: +3 Sekunde')}
   for(const o of K.q){if(!o.g.visible)continue;const s=G.t*1.5+o.i,nx=Math.cos(o.r),nz=-Math.sin(o.r);let k=1,sw=0,y=o.y0;if(o.a==='hub')y+=Math.sin(s)*6;if(o.a==='schwenk')sw=Math.sin(s*.8)*8;if(o.a==='puls')k=.9+Math.sin(s*1.2)*.24;if(o.w)o.w.rotation.z=Math.sin(s*1.15)*.95;o.x=o.x0+nx*sw;o.z=o.z0+nz*sw;o.y=y;o.k=k;o.g.position.set(o.x,y,o.z);const p=o.i-1===K.i?1+Math.sin(G.t*8)*.03:1;o.g.scale.setScalar(k*p);if(o.a==='ring')o.m.rotation.z+=dt*.7}

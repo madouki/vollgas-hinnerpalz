@@ -30,3 +30,5 @@ export function gagNah(P){for(const g of gags)if(hyp(g.x-P.x,g.z-P.z)<4.6)return
 // Autoruf: gekaufte Autos kommen überall hin
 const PREIS={hutzel:0,kombi:250,cabrio:450,van:500,traktor:600,suv:750,robbi:900,sport:1200,bus:1600,rakete:3500,flieger:4500};
 export function autoruf(bau){const l=$('autol');l.replaceChildren();$('autog').textContent=`Du hast ${G.money.toLocaleString('de-DE')} €`;for(const k in PREIS){const h=G.autos.includes(k)||k==='rakete'&&G.prog>9,b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('span'),s=SPEC[k];n.textContent=s.n;t.textContent=h?'Herbestellen':`Kaufen für ${PREIS[k]} €`;b.className=h?'':'zwei';b.disabled=!h&&G.money<PREIS[k];b.append(n,t);b.onclick=()=>{if(!h){X.pay(-PREIS[k]);G.autos.push(k);X.sfx.good();X.save();autoruf(bau);return}bau(k)};l.append(b)}}
+
+export const KAN=[['Dabbes','Ich bin jetzt mein eigenes Paket.'],['Dabbes','Landen ist auch nur Laufen von oben.'],['Oma Gerlinde','Kopp eiziehe, Bub! Un net trääme!'],['Schorle-Schorsch','Schneller wie die Bahn! Des is awwer aach kää Kunscht!']];

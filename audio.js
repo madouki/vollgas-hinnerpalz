@@ -37,7 +37,7 @@ let cur0='swing',M1=1;export const naechstes=()=>M1++;export const tempo=q=>{con
 
 // Sprachausgabe: ein Paket mit allen Sätzen, jeder Satz wird erst beim Sprechen entpackt
 let SI,SB,vo,akt=[],vAn=true;export const setStimme=v=>{vAn=v;if(!v)still()};
-export async function ladeStimmen(){try{[SI,SB]=await Promise.all([fetch('stimmen.json').then(r=>r.json()),fetch(MP+'stimmen.mp3').then(r=>r.arrayBuffer())])}catch{SI=null}}
+export async function ladeStimmen(){try{[SI,SB]=await Promise.all([fetch('stimmen.json').then(r=>r.json()),fetch(MP+'stimmen-v4.mp3').then(r=>r.arrayBuffer())])}catch{SI=null}}
 export function still(){for(const s of akt)try{s.stop()}catch{}akt=[]}
 export const spricht=()=>akt.some(s=>s.haupt);
 export function sag(w,t,vol=1,haupt=true){const e=SI?.[w+'|'+t];if(!A||!SB||!e||!vAn)return 0;if(haupt)still();else if(akt.length>1)return 0;const h={stop(){this.aus=1},haupt};akt.push(h);A.decodeAudioData(SB.slice(e[0],e[0]+e[1])).then(b=>{if(h.aus)return;if(!vo){vo=A.createGain();vo.gain.value=1.5;vo.connect(out)}const s=A.createBufferSource(),g=A.createGain();s.buffer=b;g.gain.value=vol;s.connect(g);g.connect(vo);s.start();h.stop=()=>s.stop();s.onended=()=>akt=akt.filter(q=>q!==h)}).catch(()=>akt=akt.filter(q=>q!==h));return e[2]}

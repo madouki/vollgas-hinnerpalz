@@ -32,6 +32,7 @@ Dann `http://localhost:8000` öffnen.
 - **Stadtplan:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Lizenz ODbL 1.0. `stadt.json` ist daraus abgeleitet und steht ebenfalls unter der ODbL.
 - **3D-Bibliothek:** [three.js](https://threejs.org), MIT-Lizenz, wird über jsDelivr geladen.
 - **Musik:** eigene Kompositionen. Klänge aus MuseScore General (MIT) sowie Swirly Drums, Meatbass und Black And Green Guitars von Karoryfer Samples (CC0), außerdem Growlybass und Weresax (Karoryfer, CC0), Virtuosity Drums (Versilian Studios, CC0) und VSCO 2 Community Edition (CC0).
+- **Straßenrequisiten:** City Kit Roads von Kenney und City Builder Bits von Kay Lousberg (beide CC0).
 - **Stimmen:** künstlich erzeugt mit Supertonic 3 (Supertone Inc.; Code MIT, Modell OpenRAIL-M).
 
 Code, Figuren, Texte und Musik: alle Rechte vorbehalten, soweit oben nichts anderes steht. Figuren und Handlung sind frei erfunden. Kein offizielles Projekt der Stadt Kaiserslautern.

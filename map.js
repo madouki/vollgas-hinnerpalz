@@ -92,13 +92,21 @@ const smooth=(x,z)=>{let h=base(x,z);for(const f of FL){const d=hyp(x-f[0],z-f[1
 export const forest=(x,z)=>{const cd=cityD(x,z);if(cd<=8)return 0;let f=sstep(862,930,ikz(z)+40*noise(x/90,z/90))*.95;f=Math.max(f,sstep(.52,.6,noise(x/210+30,z/210+11))*(cd>45?1:0));if(f<=0)return 0;
   f*=sstep(8,60,cd);for(const t of TOWNS)if(t[4]<700)f*=sstep(t[4]*.75,t[4]*1.15,hyp(x-t[2],z-t[3]));if(f<=0)return 0;for(const q of reserved){const a=x-q[0],b=z-q[1];if(a*a+b*b<q[2]*q[2])return 0}if(inRect(x,z))f=0;return f};
 export const inRect=(x,z,m=0)=>rects.some(r=>x>r[0]-m&&x<r[1]+m&&z>r[2]-m&&z<r[3]+m);
+// Karlstalschlucht südwestlich von Trippstadt: Talachse vom Oberhammer nach Nordwesten, KT.a(s,quer) liefert Punkte, ktD(x,z) Abstand und Weg
+const tal=(C,rand,frei,o)=>{const P=[];const g=i=>C[clamp(i,0,C.length-1)];for(let i=0;i<C.length-1;i++)for(let k=0;k<14;k++){const t=k/14,a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),f=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);P.push({x:f(0),z:f(1),s:0})}P.push({x:C.at(-1)[0],z:C.at(-1)[1],s:0});let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<P.length;i++){const p=P[i];if(i)p.s=P[i-1].s+hyp(p.x-P[i-1].x,p.z-P[i-1].z);x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z)}const L=P.at(-1).s;
+  for(let i=0;i<P.length;i+=3)reserved.push([P[i].x,P[i].z,frei]);
+  return{P,L,...o,a(s,off=0){s=clamp(s,0,L);let i=1;while(i<P.length-1&&P[i].s<s)i++;const a=P[i-1],b=P[i],l=b.s-a.s||1,t=(s-a.s)/l,dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;return{x:lerp(a.x,b.x,t)+dz*off,z:lerp(a.z,b.z,t)-dx*off,yaw:Math.atan2(dx,dz)}},
+    d(x,z){if(x<x0-rand||x>x1+rand||z<z0-rand||z>z1+rand)return null;let b=1e9,s=0;for(let i=1;i<P.length;i++){const a=P[i-1],c=P[i],dx=c.x-a.x,dz=c.z-a.z,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1),d=(x-a.x-dx*t)**2+(z-a.z-dz*t)**2;if(d<b){b=d;s=lerp(a.s,c.s,t)}}return[Math.sqrt(b),s]}}};
+export const KT=tal([[-58,1006],[-100,1034],[-146,1024],[-186,1048],[-232,1060],[-272,1036],[-312,1032],[-350,1000]],82,15,{oben:29,unten:19}),ktD=KT.d;
+// Hagelgrund (Eselsbachtal) zwischen Waschmühle und Eselsfürth: breiter Schilfgrund, bewaldete Hänge
+export const HG=tal([[-334,-262],[-296,-272],[-256,-266],[-214,-276],[-172,-280],[-134,-270],[-96,-274]],60,21,{oben:4.2,unten:7.4}),hgD=HG.d;
 export const TS=8,TX=Math.round(WW/TS)+1,TZ=Math.round(WH/TS)+1,HM=new Float32Array(TX*TZ);
 export const HUEGEL=(x1,z1)=>{const x=ikx(x1),z=ikz(z1);const l=(a,b,v)=>clamp((v-a)/(b-a),0,1);return 4.4*Math.min(l(-288,-280,x),l(-176,-184,x),l(-252,-244,z),x<-252?l(-116,-132,z):l(-140,-148,z))};
 export function buildHeights(){for(let j=0;j<TZ;j++)for(let i=0;i<TX;i++){const x=X0+i*TS,z=Z0+j*TS;let h=smooth(x,z);
   const m=sstep(9,62,anyDist(x,z));let flat=1;for(const f of FL)flat*=sstep(f[2]*.9,f[3],hyp(x-f[0],z-f[1]));
   const city=sstep(20,150,cityD(x,z));h+=m*flat*city*(26*(noise(x/120,z/120)-.32)*(.3+.7*sstep(800,950,ikz(z)))+5*(noise(x/42,z/42)-.5));
   const dl=hyp((x-LAKE.x)*.46,z-LAKE.z)+6*noise(x/25,z/25);h-=9*sstep(LAKE.r+6,LAKE.r-18,dl)*sstep(2,14,anyDist(x,z));
-  const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*sstep(52,72,hyp(x+1141,z+74))*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));HM[j*TX+i]=h+HUEGEL(x,z)}}
+  const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*sstep(52,72,hyp(x+1141,z+74))*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));{const k=ktD(x,z);if(k&&k[0]<80){const f=lerp(KT.oben,KT.unten,k[1]/KT.L),w=sstep(38,80,k[0]),v=sstep(6,34,k[0])*(1+.25*Math.sin(k[1]*.07)),z1=Math.max(h,f+15+5*noise(x/30,z/30));h=lerp(h,lerp(lerp(f,z1,Math.min(1,v)),h,w),sstep(8,30,anyDist(x,z)))}}{const k=hgD(x,z);if(k&&k[0]<58){const f=lerp(HG.oben,HG.unten,k[1]/HG.L),w=sstep(38,58,k[0]),z1=Math.max(h,f+9+4*noise(x/26,z/26));h=lerp(h,lerp(lerp(f,z1,sstep(17,37,k[0])),h,w),sstep(6,24,anyDist(x,z)))}}HM[j*TX+i]=h+HUEGEL(x,z)}}
 export function H(x,z){const u=clamp((x-X0)/TS,0,TX-1.001),v=clamp((z-Z0)/TS,0,TZ-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*TX+i;
   const h00=HM[k],h10=HM[k+1],h01=HM[k+TX],h11=HM[k+TX+1];return a+b<1?h00+(h10-h00)*a+(h01-h00)*b:h11+(h01-h11)*(1-a)+(h10-h11)*(1-b)}
 export function along(e,s,off=0,dir=1){s=clamp(s,0,e.len);let i=1;while(i<e.cum.length-1&&e.cum[i]<s)i++;const a=e.pts[i-1],b=e.pts[i],L=e.cum[i]-e.cum[i-1]||1,t=(s-e.cum[i-1])/L;

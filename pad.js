@@ -10,7 +10,7 @@ const sicht=e=>!e.disabled&&e.getClientRects().length>0;
 function klick(e){const o={bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse'};e.dispatchEvent(new PointerEvent('pointerdown',o));e.click();e.dispatchEvent(new PointerEvent('pointerup',o))}
 function weiter(K,dx,dy){const l=[...K.querySelectorAll('button,summary')].filter(sicht);if(!l.length)return;const a=document.activeElement;if(!l.includes(a)){l[0].focus();return}
   const m=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},[x,y]=m(a);let b=null,q=1e9;for(const e of l){if(e===a)continue;const[u,v]=m(e),l1=(u-x)*dx+(v-y)*dy,s=Math.abs((u-x)*dy)+Math.abs((v-y)*dx);if(l1<4)continue;const w=l1+s*2.2;if(w<q){q=w;b=e}}if(!b&&!dx){const i=l.indexOf(a)+dy;b=l[(i+l.length)%l.length]}b?.focus();b?.scrollIntoView({block:'nearest'})}
-export function schritt(dt){const p=erster();if(!p){if(halt.size)for(const w of[...halt.keys()])druck('',false,w);return}
+export function schritt(dt){if(!G)return;const p=erster();if(!p){if(halt.size)for(const w of[...halt.keys()])druck('',false,w);return}
   const B=p.buttons.map(b=>b.pressed||b.value>.5),neu=i=>B[i]&&!alt[i],ax=p.axes[0]||0,ay=p.axes[1]||0;if(!aktiv&&(B.some(Boolean)||hyp(ax,ay)>.5)){aktiv=true;document.body.classList.add('pad')}
   const K=MENUE.map($).find(e=>e&&!e.hidden&&sicht(e));
   if(G.state==='band'){if(neu(14)||neu(2))X.act('Digit1');if(neu(12)||neu(13)||neu(3)||neu(0))X.act('Digit2');if(neu(15)||neu(1))X.act('Digit3')}

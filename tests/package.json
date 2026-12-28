@@ -1,0 +1,7 @@
+{
+  "name": "vollgas-westpfalz-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0", "three": "0.170.0" }
+}

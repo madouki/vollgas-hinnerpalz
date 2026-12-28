@@ -30,7 +30,7 @@ function kurs(n,t,start,yaw){const c={n,t,start,yaw,p:[]};KU.push(c);return c}
 // Kette aus Schritten rund um etwas herum: pos(s) liefert die Stelle auf der Bahn
 function kette(c,pos,s,y,L){for(const[a,ds,dh,o]of L){s+=ds;y+=dh;const[x,z,yaw]=pos(s),k={...o,yaw:o?.yaw??yaw};if(o?.quer){k.mx=Math.sin(yaw)*o.quer;k.mz=Math.cos(yaw)*o.quer}const p=P1(c,a,x,y,z,k);if(a==='riw'&&!o?.leer)protz(x,y,z,1.9,p);if(o?.b)c.beer=beer(x,y+1.5,z,o.b,{c:o.ziel?c:null})}return[s,y]}
 export function initHupf(x){X=x;G=x.G;formen();
-  for(const[a,b,r]of[[LM.rathaus[0],LM.rathaus[1],12]])for(const o of M.solids.at(a,b))if(!o.p&&hyp(o.x-a,o.z-b)<r)o.fl=1;for(const o of M.solids.at(-117,-61))if(!o.p&&hyp(o.x+117,o.z+61)<2)o.fl=1;for(const o of M.solids.at(LM.kamm[0]-12,LM.kamm[1]-11.2))if(!o.p&&o.a<2)o.fl=1;
+  for(const[a,b,r]of[[LM.rathaus[0],LM.rathaus[1],12]])for(const o of M.solids.at(a,b))if(!o.p&&hyp(o.x-a,o.z-b)<r)o.fl=1;for(const o of M.solids.at(LM.kamm[0]-12,LM.kamm[1]-11.2))if(!o.p&&o.a<2)o.fl=1;
   // 1 Volkspark: über den Weiher, zum Üben
   {const[X0,Z0]=[446,198],y=H(X0-21,Z0),c=kurs('Weck-Weg','Volkspark: gemütlich üwwer de Weiher',[X0-24.5,Z0],1.571),pos=s=>[X0-21+s,Z0,1.571];kette(c,pos,0,y+.7,[['weck',1.5,0],['weck',4.6,.4],['weck',4.6,.5],['keks',4.3,.3],['keks',4.1,.3],['sau',4.1,-.4],['fahn',3.2,5.2],['tab',6.6,.6,{mz:2.6,mx:0}],['weck',5.6,1.4],['riw',6,.8],['fahn',6.4,1.8,{b:'Weck-Weg',ziel:1}]])}
   // 2 Kammgarn: rund um den Schornstein
@@ -50,15 +50,15 @@ export function initHupf(x){X=x;G=x.G;formen();
      ok=1;W.push(d);nd++;const b=at(-1),y0=H(...b);P1(null,'sau',b[0],y0+.95,b[1]);let y=y0+6.1,k=1;while(y<d.top-.2){const a=at(k);P1(null,'kist',a[0],y,a[1]);y+=1.8;k=-k}beer(d.x+2.6,d.top+1.5,d.z,'Üwwer de Dächer '+nd,{hint:[mx+nx*4,mz+nz*4]});protz(d.x,d.top,d.z,2.6);break}}}
   // 6 Versteckte
   const such=(x,z,h)=>{for(let r=0;r<26;r+=2)for(let i=0;i<(r?12:1);i++){const X1=x+Math.cos(i*.524)*r,Z1=z+Math.sin(i*.524)*r;if(M.anyDist(X1,Z1)>1.5&&frei(X1,H(X1,Z1),Z1,1.2))return[X1,H(X1,Z1)+h,Z1]}return null};
-  beer(-117,H(-117,-61)+6.7,-61,'Schuppedach');for(const[k,dx,dz,n]of[['wesch',0,30,'Waschmühl'],['japan',14,16,'Japanischer Garte'],['uni',10,-20,'Uni-Wiss'],['messe',-30,34,'Kerwe-Eck'],['stadtpark',6,10,'Stadtpark'],['museum',18,20,'Galerie-Wiss'],['schulsued',26,30,'Schulhof']]){const L=LM[k];if(!L)continue;const q=such(L[0]+dx,L[1]+dz,3.6);if(q)beer(...q,n)}
+  beer(LM.tgpt[0]-13,H(...LM.tgpt)+3.6,LM.tgpt[1]+11,'Garagedach');for(const[k,dx,dz,n]of[['wesch',0,30,'Waschmühl'],['japan',14,16,'Japanischer Garte'],['uni',10,-20,'Uni-Wiss'],['messe',-30,34,'Kerwe-Eck'],['stadtpark',6,10,'Stadtpark'],['museum',18,20,'Galerie-Wiss'],['schulsued',26,30,'Schulhof']]){const L=LM[k];if(!L)continue;const q=such(L[0]+dx,L[1]+dz,3.6);if(q)beer(...q,n)}
   for(const c of KU){c.y=H(...c.start);c.yaw=Math.atan2(c.p[0].x-c.start[0],c.p[0].z-c.start[1])}}
 // Boden unter den Füßen: Gelände, niedrige Sachen, Flachdächer
-function boden(P,y0=P.y){const yy=Math.max(P.y,y0);let h=H(P.x,P.z)+(M.roadDist(P.x,P.z)<.5?.13:.02),steil=null;for(const o of M.solids.at(P.x,P.z)){if(o.y1>yy+.4||o.y1<h||!M.drin(o,P.x,P.z))continue;if(o.fl||o.y1-H(P.x,P.z)<3.4){h=o.y1+.02}else if(P.y>o.y1-.3){h=Math.max(h,Math.min(o.y1+1.2,P.y));steil=o}}return[h,steil]}
+function boden(P,y0=P.y){const yy=Math.max(P.y,y0);let h=H(P.x,P.z)+(M.roadDist(P.x,P.z)<.5?.13:.02),steil=null;for(const o of M.solids.at(P.x,P.z)){if(o.y1>yy+.4||o.y1<h||!M.drin(o,P.x,P.z))continue;if(o.fl||o.y1-H(P.x,P.z)<3.4){h=o.y1+.02}else if(P.y>o.y1-.3){h=Math.max(h,Math.min(o.y1+1.2,P.y));steil=o}}for(const t of M.treppen)if(hyp(P.x-t.x,P.z-t.z)<t.r){const q=t.hoehe(P.x,P.z,yy+.5);if(q>h){h=q;steil=null}}return[h,steil]}
 const MOV=['Hopp!','Hopp-hopp!','Purzelbaam!'];
 const staub=(P,n=8,v=3,c=0xf4ead6)=>{for(let i=0;i<n;i++){const a=i/n*6.283;X.puff(P.x+Math.cos(a)*.3,P.y+.12,P.z+Math.sin(a)*.3,Math.cos(a)*v,.6,Math.sin(a)*v,.45,.28,1,c,.6)}};
 export const fest=P=>P.wl>0;
 export function tempo(P,w,dt){if(P.wl>0){P.wl-=dt;return P.wv}return P.gr||P.hechtet?w:Math.max(w,Math.min(P.v,w+3))}
-export function wand(P){wn=null;M.collide(P.x,P.z,.42,P.y,(a,b,d,o)=>{P.x+=a*d;P.z+=b*d;if(!P.gr&&o.y1>P.y+1)wn=[a,b]})}
+export function wand(P){wn=null;if(P.gr)for(const t of M.treppen)if(hyp(P.x-t.x,P.z-t.z)<t.r)t.halt(P);M.collide(P.x,P.z,.42,P.y,(a,b,d,o)=>{P.x+=a*d;P.z+=b*d;if(!P.gr&&o.y1>P.y+1)wn=[a,b]})}
 export function sprung(P,I,dt,keys,finger){
   if(P.auf&&P.gr){const p=P.auf;P.x+=p.dx;P.z+=p.dz;P.y+=p.dy;if(p.a==='riw'){const w=.5*dt,x=P.x-p.x,z=P.z-p.z;P.x=p.x+x*Math.cos(w)+z*Math.sin(w);P.z=p.z-x*Math.sin(w)+z*Math.cos(w);P.yaw+=w}}
   const tr=G.carry,f=!!(keys.KeyF||keys.ControlLeft||finger&&keys.ShiftLeft),fe=f&&!P.f0;P.f0=f;if(I.hb&&!P.h0)P.jb=.14;P.h0=I.hb?1:0;P.jb=(P.jb||0)-dt;P.ct=P.gr?.12:(P.ct||0)-dt;P.stz=(P.stz||0)-dt;P.hupf=null;const y0=P.y,len=hyp(I.x,I.y);
@@ -103,3 +103,4 @@ export function hupfStep(dt){const P=X.P(),q=G.q,R0=[190,150,110,85][q];if((nt-=
     if(!P.car&&d<1.25&&Math.abs(P.y+.8-y)<1.7)nimm(b,hat,P)}gm.count=i;gm.visible=i>0;hoch(gm)}
 function nimm(b,hat,P){b.w=6;let z='';if(b.c&&akt?.c===b.c){const s=Math.round(akt.t*10)/10,k='HUPF:'+b.c.n,a=G.best[k];if(!a||s<a)G.best[k]=s;z=` · ${String(s).replace('.',',')} s${!a||s<a?' neie Bestzeit':''}`;akt=null}
   if(hat&&!z){X.sfx.coin();return}if(!hat){G.grumb.push(b.id);const n=G.grumb.length,all=n>=GB.length;X.pay(all?2000:100);X.sfx.fanfare?.();X.big(all?'Alle Goldgrumbeere!':'Goldgrumbeer!',(all?'Die Oma macht Grumbeersupp. +2000 €':`„${b.n}“ · ${n} von ${GB.length} · +100 €`)+z,3000);X.save()}else{X.sfx.good();X.pay(40);X.big(b.c.n+' gschafft!','+40 €'+z,2600);X.save()}G.joy=G.t+2.4;for(let i=0;i<30;i++)X.puff(b.x,b.y,b.z,(Math.random()-.5)*8,2+Math.random()*4,(Math.random()-.5)*8,1,.2,.1,pick([0xffd83a,0xfff3dc,0xffa200]),1,9)}
+export const laeuft=()=>!!akt;

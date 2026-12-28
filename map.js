@@ -133,6 +133,9 @@ export const treppen=[];
 export const flach=[],drin=(o,x,z)=>{if(o.p)return inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b};
 // Oberkante von allem, was an dieser Stelle steht
 export const dachY=(x,z)=>{let h=H(x,z);for(const o of solids.at(x,z))if(o.y1>h&&o.y1<h+140&&inSolid(x,z,o.y1-.05))h=Math.max(h,o.y1);return h};
+// Schwebende Balken (umgestürzte Bäume): drunter und drüber frei, dagegen fliegt man
+export const BALKEN=[];
+export const amBalken=(x,y,z,rad)=>{for(const o of BALKEN){const[a,b,r]=o;const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];if(Math.abs(x-(a[0]+b[0])/2)>Math.abs(dx)/2+4||Math.abs(z-(a[2]+b[2])/2)>Math.abs(dz)/2+4)continue;const t=clamp(((x-a[0])*dx+(y-a[1])*dy+(z-a[2])*dz)/(dx*dx+dy*dy+dz*dz),0,1),u=x-a[0]-dx*t,v=y-a[1]-dy*t,w=z-a[2]-dz*t,d=Math.sqrt(u*u+v*v+w*w);if(d<r+rad)return{nx:u/(d||1),ny:v/(d||1),nz:w/(d||1),t:r+rad-d,y:a[1]+dy*t}}return null};
 export const inSolid=(x,z,y)=>solids.at(x,z).some(o=>{if(o.p)return y<o.y1&&inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return y<o.y1&&Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b});
 
 // Grünflächen aus dem Plan (für Gras in der Stadt)

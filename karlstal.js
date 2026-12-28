@@ -1,7 +1,7 @@
 // Karlstalschlucht bei Trippstadt: Moosalb mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
 import * as THREE from 'three';
 import {Geo,rng,clamp,lerp,noise} from './util.js';
-import {KT,ktD,LM,H,addSolid} from './map.js';import {wu} from './look.js';import {karg} from './speicher.js';
+import {BALKEN,KT,ktD,LM,H,addSolid} from './map.js';import {wu} from './look.js';import {karg} from './speicher.js';
 const HOLZ=0x7d6146,HOLZ2=0x5f4a36,MOOS=[.10,.18,.025],MOOS2=[.24,.35,.05],STEIN=[.15,.13,.10],STEIN2=[.31,.26,.19],LAUB=[.42,.17,.05];
 import {imEsel} from './hagelgrund.js';
 const mitte=s=>2.1*Math.sin(s*.085)+.8*Math.sin(s*.21),STUFE=21;
@@ -27,7 +27,7 @@ export function karlstal({B,sign,world}){const r=rng(1787),f=(x,z)=>B('flat',x,z
     f(x,z).dazu(p,N,C,U);if(fest&&R>.85)addSolid(x,z,sx*1.45,sz*1.45,a,sy*1.28);return[x,y+sy*1.25,z]};
   // ---------- Moosalb: flache Becken, kleine Wehre aus Steinen und Holz ----------
   const wy=bach(world,KT,mitte,STUFE,1);
-  {const e=P(KT.L-2,0),y=wy(KT.L-10)-.12;world.ponds.push([e[0],e[2],10,8,Math.max(e[1]+.18,y-.3)]);for(let i=0;i<15;i++){const a=i/15*6.283,R=.5+r()*.8,x=e[0]+Math.cos(a)*10.4,z=e[2]+Math.sin(a)*8.4;f(x,z).ball(x,H(x,z)+.1,z,R,i%3?0x5f7a26:0x8a7560,.7,1)}}
+  {const e=P(KT.L-2,0),y=wy(KT.L-10)-.12;world.ponds.push([e[0],e[2],10,8,Math.max(e[1]+.18,y-.3),0,0,0x3f6a4a]);for(let i=0;i<15;i++){const a=i/15*6.283,R=.5+r()*.8,x=e[0]+Math.cos(a)*10.4,z=e[2]+Math.sin(a)*8.4;f(x,z).ball(x,H(x,z)+.1,z,R,i%3?0x5f7a26:0x8a7560,.7,1)}}
   for(let s=STUFE;s<KT.L-8;s+=STUFE){const o=mitte(s);for(let i=-3;i<=3;i++)fels(s+(r()-.5)*1.2,o+i*1.05+(r()-.5)*.4,.42+r()*.34,.75,0);if((s/STUFE|0)%2){const a=P(s-.8,o-4.6,.5),b=P(s+.9,o+4.4,.62);f(a[0],a[2]).beam(a.slice(0,3),b.slice(0,3),.3,HOLZ2,.22)}}
   // ---------- Felsenmeer: große Blöcke wechselnd links und rechts, kleine dazwischen ----------
   const frei=(s,o)=>!(Math.abs(s-122)<9&&o>3&&o<17)&&!(Math.abs(s-90)<4&&Math.abs(o)<9);
@@ -36,8 +36,14 @@ export function karlstal({B,sign,world}){const r=rng(1787),f=(x,z)=>B('flat',x,z
   fels(186,-6.6,3.7,1.15);fels(187,6.8,3.4,1.05);fels(192,8.6,2.6,1.1);fels(181,-9,2.7,1);
   for(let i=0;i<(karg.stufe>1?60:150);i++){const s=6+r()*(KT.L-14),o=(r()<.5?-1:1)*(3.6+r()*r()*20);if(frei(s,o))fels(s,o,.3+r()*.6,.7,0)}
   // ---------- Querliegende Stämme hoch über dem Bach, dazu Treibholz ----------
-  for(const[s,h,d]of[[58,6.2,3],[154,7,-4],[250,6.4,4]]){const a=P(s-d,-13),b=P(s+d,13),y=Math.max(P(s,0)[1]+h,0);a[1]=Math.max(a[1]+.3,y-.5);b[1]=Math.max(b[1]+.3,y+.6);const g=f(a[0],a[2]);g.beam(a.slice(0,3),b.slice(0,3),.55,0x6a5a44,.36);for(let i=0;i<7;i++){const t=.12+i*.12,m=[0,1,2].map(j=>lerp(a[j],b[j],t));g.ball(m[0],m[1]+.32,m[2],.42,0x5d7a22,.55,1);if(i%2)g.beam(m,[m[0]+(r()-.5)*2.4,m[1]+1.2+r(),m[2]+(r()-.5)*2.4],.1,0x6a5a44,.03)}}
+  for(const[s,h,d]of[[58,6.2,3],[154,7,-4],[250,6.4,4]]){const a=P(s-d,-13),b=P(s+d,13),y=Math.max(P(s,0)[1]+h,0);a[1]=Math.max(a[1]+.3,y-.5);b[1]=Math.max(b[1]+.3,y+.6);const g=f(a[0],a[2]);BALKEN.push([a.slice(0,3),b.slice(0,3),.5]);g.beam(a.slice(0,3),b.slice(0,3),.55,0x6a5a44,.36);for(let i=0;i<7;i++){const t=.12+i*.12,m=[0,1,2].map(j=>lerp(a[j],b[j],t));g.ball(m[0],m[1]+.32,m[2],.42,0x5d7a22,.55,1);if(i%2)g.beam(m,[m[0]+(r()-.5)*2.4,m[1]+1.2+r(),m[2]+(r()-.5)*2.4],.1,0x6a5a44,.03)}}
   for(let i=0;i<34;i++){const s=10+r()*(KT.L-22),o=mitte(s)+(r()<.5?-1:1)*(2+r()*2.4),a=P(s,o,.25),b=P(s+1+r()*3,o+(r()-.5)*3,.3+r()*.4);if(frei(s,o))f(a[0],a[2]).beam(a.slice(0,3),b.slice(0,3),.12+r()*.14,r()<.5?HOLZ2:0x4a3b2c,.08)}
+  // ---------- Buchenblätter rieseln, Lichtstrahlen fallen schräg durchs Kronendach ----------
+  {const n=karg.stufe>1?90:karg.an?160:340,g=new THREE.PlaneGeometry(.2,.15),m=new THREE.MeshBasicMaterial({side:2,color:0xffffff});m.onBeforeCompile=s=>{s.uniforms.t=wu;s.vertexShader='uniform float t;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+vec3 ip=instanceMatrix[3].xyz;float s0=fract(ip.x*.37+ip.z*.73),fa=fract(s0-t*(.045+s0*.03));float w=t*(1.6+s0)+s0*40.;float ca=cos(w),sa=sin(w);transformed.yz=mat2(ca,-sa,sa,ca)*transformed.yz;transformed.xz=mat2(cos(w*.6),-sin(w*.6),sin(w*.6),cos(w*.6))*transformed.xz;transformed+=vec3(sin(t*.9+s0*30.)*1.1,fa*11.,cos(t*.7+s0*50.)*1.1);`)};m.customProgramCacheKey=()=>'blatt';
+    const im=new THREE.InstancedMesh(g,m,n),M=new THREE.Matrix4(),c=new THREE.Color();for(let i=0;i<n;i++){const[x,y,z]=P(4+r()*(KT.L-8),(r()-.5)*26,.1);im.setMatrixAt(i,M.makeTranslation(x,y,z));im.setColorAt(i,c.setHex([0xd98a2b,0xc4602a,0xe3b63c,0x9fb43a][i%4]))}im.computeBoundingSphere();im.boundingSphere.radius+=12;world.scene.add(im);(world.dreh??=[]).push(()=>{const h=1-world.night*.8;if(Math.abs((m.h??0)-h)>.02){m.h=h;m.color.setScalar(h)}});
+    const p=[],C=[],sx=.42,sz=.3;for(let i=0;i<(karg.stufe>1?8:22);i++){const[x,y,z]=P(10+i*(KT.L-24)/(karg.stufe>1?8:22)+r()*8,(r()-.5)*15),H1=12+r()*3,b=1.3+r()*1.5,k=.05+r()*.04,E=[0,.3,.72,1],G=[0,.7,1,0];for(const a of[0,1.05,2.1])for(let e=0;e<3;e++)for(const q of[-1,1]){const V=(t,w)=>{const m=b*(1-.35*t)*w;return[x+Math.cos(a)*m+H1*t*sx,y+H1*t,z+Math.sin(a)*m+H1*t*sz]},lo=E[e],hi=E[e+1];for(const[t,w,l]of[[lo,0,G[e]],[lo,q,0],[hi,0,G[e+1]],[lo,q,0],[hi,q,0],[hi,0,G[e+1]]]){p.push(...V(t,w));C.push(k*l,k*l*.93,k*l*.66)}}}
+    const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(p,3));lg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));const lm=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:2,fog:false}),L=new THREE.Mesh(lg,lm);L.renderOrder=5;world.scene.add(L);world.dreh.push(()=>{const w=Math.max(0,1-world.night*1.6)*(1-Math.min(1,(world.wet||0)*1.6));lm.opacity=w;L.visible=w>.02&&!!world.nah?.(LM.karlstal,330)})}
   // ---------- Holzsteg mit Geländer ----------
   for(const s of[90,206]){const p=KT.a(s,0),a=p.yaw,y=P(s,0)[1]+1.15,g=f(p.x,p.z),at=(u,v,h)=>[p.x+Math.cos(a)*u+Math.sin(a)*v,y+h,p.z-Math.sin(a)*u+Math.cos(a)*v];for(const q of[-1,1]){g.beam(at(-6.4,q*.75,-.18),at(6.4,q*.75,-.18),.17,HOLZ2);for(const h of[.55,1])g.beam(at(-6.2,q*.85,h),at(6.2,q*.85,h),.07,0x8f7552);for(let i=-3;i<=3;i++)g.beam(at(i*2,q*.85,-.2),at(i*2,q*.85,1.08),.09,HOLZ)}for(let i=0;i<32;i++){const c=at(-6.2+i*.4,0,-.05);g.box(...c,.34,.09,1.8,a,i%3?0x8a7050:0x788040)}for(const q of[-1,1]){const c=at(q*6.1,0,-1.5);B('quader',c[0],c[2]).box(...c,1.5,1.4,2.4,a,0x7f7a58)}addSolid(p.x,p.z,12.6,1.9,a,2.1)}
   // ---------- Pavillon: acht Rundpfosten, umlaufende Bank, dickes Moosdach auf gemauertem Sockel ----------

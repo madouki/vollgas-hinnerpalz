@@ -53,4 +53,6 @@ export function sag(w,t,vol=1,haupt=true){const e=SI?.[w+'|'+t];if(!A||!SB||!e||
 
 // Ortsgeräusche: Glocken, Rummel, Weiher, je näher desto lauter, aus der richtigen Richtung
 const orte=[];export const ort=(x,z,r,n,v,min,max,nacht=1)=>orte.push({x,z,r,n,v,min,max,nacht,t:Math.random()*max});
+// Bachrauschen: leises Gluckern, das mit der Entfernung verschwindet
+let bg,bf,b0=-1;export function bach(v,wild){if(!A||!noiseB)return;if(!bg){if(v<=0)return;const s=A.createBufferSource();s.buffer=noiseB;s.loop=true;s.playbackRate.value=.8;bf=A.createBiquadFilter();bf.type='bandpass';bf.Q.value=.55;bf.frequency.value=900;bg=A.createGain();bg.gain.value=0;s.connect(bf);bf.connect(bg);bg.connect(out);s.start()}const t=A.currentTime;if(v<=0&&b0<=0)return;b0=v;bg.gain.setTargetAtTime(v*v*.075,t,.4);bf.frequency.setTargetAtTime((wild?950:620)+Math.random()*260,t,.12);if(v>.45&&Math.random()<.05){const f=380+Math.random()*420;note(f,t,.07,.012*v,'sine',out,4000,f*1.7)}}
 export function umgebung(x,z,yaw,dt,night,talk){if(!A||!KB)return;for(const o of orte){o.t-=dt;if(o.t>0)continue;o.t=o.min+Math.random()*(o.max-o.min);const dx=o.x-x,dz=o.z-z,d=Math.hypot(dx,dz);if(d>o.r||night&&!o.nacht)continue;klang(o.n,o.v*(1-d/o.r)**1.5*(talk?.4:1),1,.07,d<4?0:-(dx*Math.cos(yaw)-dz*Math.sin(yaw))/d*.8)}}

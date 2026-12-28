@@ -114,6 +114,7 @@ export function addSolid(x,z,w,d,ang,y1=16){if(XF.on){[x,z]=XF.p(x,z);w*=XF.sx;d
 export function collide(x,z,rad,y,cb){for(const o of solids.at(x,z)){if(y>o.y1-.3)continue;if(o.p){const p=o.p;let bd=1e9,bx=0,bz=0;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){const ax=p[j],az=p[j+1],ex=p[i]-ax,ez=p[i+1]-az,t=clamp(((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1),0,1),qx=ax+ex*t,qz=az+ez*t,d=(x-qx)**2+(z-qz)**2;if(d<bd){bd=d;bx=qx;bz=qz}}const d=Math.sqrt(bd),ins=inP(p,x,z);if(ins){if(d>1e-3)cb((bx-x)/d,(bz-z)/d,d+rad,o)}else if(d<rad&&d>1e-3)cb((x-bx)/d,(z-bz)/d,rad-d,o);continue}const dx=x-o.x,dz=z-o.z,u=dx*o.c-dz*o.s,v=dx*o.s+dz*o.c,cu=clamp(u,-o.a,o.a),cv=clamp(v,-o.b,o.b);let nu=u-cu,nv=v-cv,d=hyp(nu,nv);
     if(d<rad){let dep;if(d<1e-4){const pu=o.a-Math.abs(u),pv=o.b-Math.abs(v);if(pu<pv){nu=Math.sign(u)||1;nv=0;dep=pu+rad}else{nu=0;nv=Math.sign(v)||1;dep=pv+rad}}else{nu/=d;nv/=d;dep=rad-d}cb(nu*o.c+nv*o.s,-nu*o.s+nv*o.c,dep,o)}}
   for(const t of treeHash.at(x,z)){const dx=x-t.x,dz=z-t.z,d=hyp(dx,dz),R=rad+t.r;if(d<R&&d>1e-4&&y<H(t.x,t.z)+t.r*16)cb(dx/d,dz/d,R-d,t)}}
+export const flach=[],drin=(o,x,z)=>{if(o.p)return inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b};
 export const inSolid=(x,z,y)=>solids.at(x,z).some(o=>{if(o.p)return y<o.y1&&inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return y<o.y1&&Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b});
 
 // Grünflächen aus dem Plan (für Gras in der Stadt)

@@ -273,3 +273,5 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0
 .d3{display:none;font-style:normal;background:var(--ding) 0 calc(var(--r)/8*100%)/1600% 900% no-repeat;animation:d3 1.5s steps(15) infinite;aspect-ratio:1;pointer-events:none}@keyframes d3{to{background-position-x:100%}}.d3d .d3{display:block}.d3d #feld em svg,.d3d #touch [data-k=KeyQ]:has(.d3)>svg{display:none}#feld .d3{width:30px;display:inline-block;animation-duration:3s}body:not(.d3d) #feld .d3{display:none}#gpd i{position:relative}#gpd .d3{position:absolute;left:-7%;top:-7%;width:114%;height:114%}#touch [data-k=KeyQ] .d3{position:absolute;inset:6% 6% auto;width:88%}body:not([data-mo=gp]) #touch [data-k=KeyQ] .d3{display:none!important}body:not([data-mo=gp]) #touch [data-k=KeyQ]>svg{display:block!important}@media(prefers-reduced-motion:reduce){.d3{animation:none}}
 
 body.schwach #title::before,body.schwach #menu #go,body.schwach .d3{animation:none!important}
+
+[data-mo=fuss][data-stampf="1"] #touch [data-k=ShiftLeft]{display:flex!important;right:calc(var(--r) + var(--t)*1.18 + var(--l));bottom:calc(var(--u) + var(--t) + var(--l));background:#6a3fa0cc}

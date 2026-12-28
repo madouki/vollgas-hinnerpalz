@@ -123,6 +123,8 @@ export function collide(x,z,rad,y,cb){for(const o of solids.at(x,z)){if(y>o.y1-.
 // Begehbare Treppen und Türme: hoehe(x,z,y) liefert die höchste erreichbare Stufe, halt(P) hält am Geländer
 export const treppen=[];
 export const flach=[],drin=(o,x,z)=>{if(o.p)return inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b};
+// Oberkante von allem, was an dieser Stelle steht
+export const dachY=(x,z)=>{let h=H(x,z);for(const o of solids.at(x,z))if(o.y1>h&&o.y1<h+140&&inSolid(x,z,o.y1-.05))h=Math.max(h,o.y1);return h};
 export const inSolid=(x,z,y)=>solids.at(x,z).some(o=>{if(o.p)return y<o.y1&&inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return y<o.y1&&Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b});
 
 // Grünflächen aus dem Plan (für Gras in der Stadt)

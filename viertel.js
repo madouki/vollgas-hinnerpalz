@@ -27,7 +27,7 @@ export function bauen({solidBox,B,sign,world,spitz,rose,tree,bench,rund}){let f;
     const yy=H(x-9,z);f.box(x-9.5,yy-.55,z,17,.62,30,0,0xb9ab9a);for(let i=0;i<4;i++)f.box(x-16+i*4.2,yy+.08,z,.12,.03,29,0,0xa39584);for(const q of[-1,1]){tree(x-8,z+q*11,1.05);bench(x-12,z+q*7,Math.PI/2);lampe(x-15,z+q*13)}sign(x-3.1,yy+1.1,z+12.6,3.6,.8,a,'MARIA SCHUTZ','#6d2f28','#f4e6d0')}
   { // ---- Messeplatz: Lautrer Kerwe
     const[x,z]=ORT.messe,r=rng(9),COL=[0xd8322a,0xf7c600,0x2f8fd0,0x43a857,0xe46aa0,0xf08a1e];f=B('flat',x,z);let y=H(x,z);const pl=(X,Z,w,d,c,o=0)=>{const n=8,m=8;for(let i=0;i<n;i++)for(let j=0;j<m;j++){const x0=X-w/2+i*w/n,x1=x0+w/n,z0=Z-d/2+j*d/m,z1=z0+d/m,h=(a,b)=>H(a,b)+.07+o;f.quad([x0,h(x0,z1),z1],[x1,h(x1,z1),z1],[x1,h(x1,z0),z0],[x0,h(x0,z0),z0],c)}};
-    pl(x,z,78,64,0xc9b492);
+    pl(x,z,78,64,0xaaa39a);
     // Riesenrad
     const RX=x-17,RZ=z-17,ry=H(RX,RZ),R=14.5,hub=ry+17.5;for(const q of[-1,1])for(const u of[-1,1])f.beam([RX+u*8.5,ry,RZ+q*3.4],[RX,hub,RZ+q*1.9],.36,0xf4f4f4);f.beam([RX,hub,RZ-2.2],[RX,hub,RZ+2.2],.7,0xd8322a);f.box(RX,ry-.2,RZ,20,.9,8.5,0,0x2a4a7a);f.box(RX,ry+.7,RZ+4.2,20,.7,.15,0,0xf7c600);addSolid(RX,RZ,19,7.5,0,6);sign(RX,ry+2.4,RZ+4.4,11,1.5,0,'LAUTRER BLICK','#d8322a','#fff');
     const w=new Geo(),L=new Geo(),p=(q,s,rr=R)=>[Math.cos(q)*rr,Math.sin(q)*rr,s];for(let i=0;i<20;i++){const a0=i/20*6.2832,b0=(i+1)/20*6.2832;for(const s of[-1.4,1.4]){w.beam(p(a0,s),p(b0,s),.17,0xffffff);w.beam(p(a0,s,R*.62),p(b0,s,R*.62),.1,0xf2c21a);if(i%2)w.beam([0,0,s],p(a0,s),.09,0xe8eef2);L.ball(...p(a0,s*1.12),.24,COL[i%6],1,0);L.ball(...p(a0+.157,s*1.12),.18,0xfff2cc,1,0)}w.beam(p(a0,-1.4),p(a0,1.4),.08,0xffffff)}

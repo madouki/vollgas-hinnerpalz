@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'three';import {packen,fuegen,merken,karg} from './speicher.js';
 export const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 export const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
 export const hyp=(a,b,c=0)=>Math.sqrt(a*a+b*b+c*c);
@@ -9,7 +9,7 @@ export function noise(x,y){const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b
   return lerp(lerp(h2(a,b),h2(a+1,b),u),lerp(h2(a,b+1),h2(a+1,b+1),u),v)}
 export const pick=(a,r=Math.random)=>a[Math.floor(r()*a.length)];
 export function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]}
-export function tex(c,rep=true,srgb=true){const t=new THREE.CanvasTexture(c);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+export function tex(c,rep=true,srgb=true){const t=new THREE.CanvasTexture(c);if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=karg.an?4:8;merken(t);return t}
 // Verschiebt, dreht und skaliert ein Bauwerk vom Entwurf an seinen echten Platz
 export const XF={on:false,set(dx,dz,x,z,a=0,sx=1,sz=sx,sy=1){Object.assign(XF,{on:true,dx,dz,x,z,a,sx,sz,sy,c:Math.cos(a),s:Math.sin(a)})},p(x,z){const u=(x-XF.dx)*XF.sx,v=(z-XF.dz)*XF.sz;return[XF.x+u*XF.c+v*XF.s,XF.z-u*XF.s+v*XF.c]}};
 const C=new THREE.Color(),N0=[0,0],FC=new Map();
@@ -19,7 +19,7 @@ const KUGEL=new Map(),RING=Array.from({length:8},(_,i)=>[Math.cos(i/7*6.283185),
 export class Geo{
   constructor(){this.v=0;this.cap=0;this.P=this.N=this.F=this.U=null}
   // wachsende Zahlenfelder, v = Anzahl Ecken
-  platz(k){if(this.v+k<=this.cap)return;const c=Math.max(96,this.v+k,this.cap*2),w=(a,m)=>{const b=new Float32Array(c*m);if(a)b.set(a.length>this.v*m?a.subarray(0,this.v*m):a);return b};this.P=w(this.P,3);this.N=w(this.N,3);this.F=w(this.F,3);this.U=w(this.U,2);this.cap=c}
+  platz(k){if(this.v+k<=this.cap)return;const c=Math.max(96,this.v+k,this.cap*1.6|0),w=(a,m)=>{const b=new Float32Array(c*m);if(a)b.set(a.length>this.v*m?a.subarray(0,this.v*m):a);return b};this.P=w(this.P,3);this.N=w(this.N,3);this.F=w(this.F,3);this.U=w(this.U,2);this.cap=c}
   get p(){return this.P?this.P.subarray(0,this.v*3):[]}get n(){return this.N?this.N.subarray(0,this.v*3):[]}get c(){return this.F?this.F.subarray(0,this.v*3):[]}get u(){return this.U?this.U.subarray(0,this.v*2):[]}
   tri(a,b,c,col,ua=N0,ub=N0,uc=N0,sh=null){let ax=a[0],ay=a[1],az=a[2],bx=b[0],by=b[1],bz=b[2],cx=c[0],cy=c[1],cz=c[2];
     if(XF.on){const{dx,dz,x,z,sx,sz,sy,c:k,s}=XF;let u=(ax-dx)*sx,v=(az-dz)*sz;ax=x+u*k+v*s;az=z-u*s+v*k;u=(bx-dx)*sx;v=(bz-dz)*sz;bx=x+u*k+v*s;bz=z-u*s+v*k;u=(cx-dx)*sx;v=(cz-dz)*sz;cx=x+u*k+v*s;cz=z-u*s+v*k;ay*=sy;by*=sy;cy*=sy}
@@ -63,6 +63,9 @@ export class Geo{
     if(XF.on)for(let i=0;i<p.length;i+=3){const u=(p[i]-XF.dx)*XF.sx,v=(p[i+2]-XF.dz)*XF.sz,j=o+i;A[j]=XF.x+u*c+v*s;A[j+1]=p[i+1]*XF.sy;A[j+2]=XF.z-u*s+v*c;B[j]=n[i]*c+n[i+2]*s;B[j+1]=n[i+1];B[j+2]=-n[i]*s+n[i+2]*c}else{A.set(p,o);B.set(n,o)}
     for(let i=0;i<p.length;i+=3){F[o+i]=r;F[o+i+1]=g;F[o+i+2]=b}this.U.fill(0,this.v*2,(this.v+k)*2);this.v+=k;return this}
   dazu(p,n,c,u){const k=p.length/3;if(!k)return;this.platz(k);this.P.set(p,this.v*3);this.N.set(n,this.v*3);this.F.set(c,this.v*3);this.U.set(u,this.v*2);this.v+=k}
+  // Zwischenstand packen und Platz für neue Ecken machen, danach als eine Geometrie ausgeben
+  sichern(){if(this.v)(this.teile??=[]).push(packen(this.v,this.P,this.N,this.F,this.U));this.v=0}
+  fertig(){this.sichern();this.P=this.N=this.F=this.U=null;this.cap=0;const t=this.teile;this.teile=null;return fuegen(t)}
   build(){const g=new THREE.BufferGeometry(),f=(n,a,k)=>g.setAttribute(n,new THREE.BufferAttribute(a.slice?a.slice():new Float32Array(0),k));
     f('position',this.p,3);f('normal',this.n,3);f('color',this.c,3);f('uv',this.u,2);g.computeBoundingSphere();return g}
 }

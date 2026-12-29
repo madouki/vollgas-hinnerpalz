@@ -36,7 +36,7 @@ export const sfx={jubel,feuer,crash:v=>{v>9?klang(w3('crash'),clamp(.22+v*.022,.
   glas:k=>{if(A){const f=[784,880,988,1047,1175,1319,1397,1568,1760,1976,2093,2349,2637][k];note(f,A.currentTime,.12,.13,'triangle',out,7000);note(f*2.01,A.currentTime+.02,.2,.05,'sine',out,9000)}},rocket:()=>klang('rakete',.75),hop:()=>klang('huepf',.5,1,.08),clonk:k=>{if(A){note([190,330,520,260][k]||200,A.currentTime,.12,.22,'square',out,1100,90);burst(1300,.1,.25,'bandpass')}},
   bird:()=>klang('voegel',.6,1,.1),step:g=>klang((g?'gras':'schritt')+(fuss=++fuss&3),.24,1,.12),flash:()=>klang('foto',.7),blip:p=>A&&note(p*(1+Math.random()*.3),A.currentTime,.05,.035,'triangle',out),boom:()=>klang('bums',.8,1,.08),door:()=>klang('tuer',.6),start:()=>klang('anlasser',.42,1,.06)};
 // Musik: fünf eigene Stücke, weich überblendet
-export const STATIONS=['Radio Westpfalz: passend zur Fahrt','Antenne Elwetritsch: Worschtbud-Polka','Schoppe-Radio: Betzebuckel-Funk','Westrich Wave: Blaue Stunde','Radio aus'];
+export const STATIONS=['Radio Westhain: passend zur Fahrt','Antenne Elwetritsch: Worschtbud-Polka','Schoppe-Radio: Kesselbuckel-Funk','Westrich Wave: Blaue Stunde','Radio aus'];
 const MP=window.MUSIKPFAD||'musik/',T={},ALT={};let st='title';
 function track(n){if(T[n]||!A)return T[n];const g=A.createGain();g.gain.value=0;g.connect(mus);const t=T[n]={g,v:0,src:null,buf:null,off:ALT[n]||0,at:0};
   // knappe Geräte: Musik läuft als Strom statt komplett entpackt im Speicher (40 MB je Stück)

@@ -1,4 +1,4 @@
-// Karlstalschlucht bei Trippstadt: Moosalb mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
+// Felsentalschlucht bei Tannenried: Moosalb mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
 import * as THREE from 'three';
 import {Geo,rng,clamp,lerp,noise} from './util.js';
 import {BALKEN,KT,ktD,LM,H,addSolid} from './map.js';import {wu} from './look.js';import {karg} from './speicher.js';
@@ -59,7 +59,7 @@ vec3 ip=instanceMatrix[3].xyz;float s0=fract(ip.x*.37+ip.z*.73),fa=fract(s0-t*(.
   for(let i=0;i<26;i++){const[x,y,z]=P(8+r()*(KT.L-20),(r()<.5?-1:1)*(4+r()*8)),g=f(x,z),h=.25+r()*.25;g.cyl(x,y,z,.07,.06,h,6,0xf0e6d2);g.cyl(x,y+h,z,.24,.03,.17,8,i%3?0xb8562a:0xd23a2a)}
   for(const[s,o]of[[34,-5.4],[138,-6],[226,5.6]]){const[x,y,z,a]=P(s,o),g=f(x,z),c=Math.cos(a),k=Math.sin(a),v=o<0?1:-1;for(const q of[-.7,.7])g.box(x+k*q,y,z+c*q,.5,.45,.14,a,HOLZ2);g.box(x,y+.45,z,.55,.1,2,a,0x9a6a3c);for(const h of[.72,.98])g.box(x-c*v*.27,y+h,z+k*v*.27,.08,.18,2,a,0x9a6a3c)}
   for(let i=0;i<17;i++){const[x,y,z,a]=P(112+i*.25,-7-i*.95,.02);B('quader',x,z).box(x,y-.3,z,1.05,.46,2.1,a,i%2?0x94886a:0x7f7a55)}
-  {const[x,y,z,a]=P(6,-6.4),g=f(x,z);const w=a+Math.PI;for(const q of[-1.5,1.5])g.beam([x+Math.cos(w)*q,y-.2,z-Math.sin(w)*q],[x+Math.cos(w)*q,y+2.7,z-Math.sin(w)*q],.1,HOLZ);sign(x,y+1.9,z,3.6,.95,w,'KARLSTALSCHLUCHT','#3f5a22','#fff3dc',true)}
+  {const[x,y,z,a]=P(6,-6.4),g=f(x,z);const w=a+Math.PI;for(const q of[-1.5,1.5])g.beam([x+Math.cos(w)*q,y-.2,z-Math.sin(w)*q],[x+Math.cos(w)*q,y+2.7,z-Math.sin(w)*q],.1,HOLZ);sign(x,y+1.9,z,3.6,.95,w,'FELSENTALSCHLUCHT','#3f5a22','#fff3dc',true)}
   // ---------- Elwetritsch auf dem Moosfels, Feuersalamander nebenan ----------
   {const[x,y,z]=fels(234,6.4,2,.8),g=f(x,z),p=KT.a(234,0),a=Math.atan2(p.x-x,p.z-z),c=Math.cos(a),k=Math.sin(a),e=(u,h,v)=>[x+c*u+k*v,y+h,z-k*u+c*v];g.ball(...e(0,.75,0),.52,0x9a5a2a,.95,2);g.ball(...e(0,.72,.2),.4,0xe0b070,.95,2);g.beam(e(0,1,.25),e(0,1.6,.42),.15,0x9a5a2a,.12);g.ball(...e(0,1.72,.46),.24,0xb06a30,1,2);g.beam(e(0,1.7,.62),e(0,1.62,1.05),.1,0xf0a820,.02);for(const q of[-1,1]){g.ball(...e(q*.13,1.82,.62),.08,0xffffff,1,1);g.ball(...e(q*.14,1.83,.69),.04,0x161616,1,1);g.beam(e(q*.1,1.92,.4),e(q*.3,2.4,.3),.05,0xd9c49a,.02);g.beam(e(q*.22,2.2,.34),e(q*.44,2.32,.4),.035,0xd9c49a,.015);g.ball(...e(q*.5,.8,-.05),.27,0x7a4420,.75,1);g.beam(e(q*.2,.4,.05),e(q*.22,-.05,.12),.05,0xf0a820,.04)}for(let i=-2;i<=2;i++)g.beam(e(i*.1,.85,-.4),e(i*.24,1.45-Math.abs(i)*.1,-.95),.1,i%2?0x3f7a4a:0xc8472a,.03)}
   {const[x,y,z]=P(131,-4.6,.12),g=f(x,z);for(let i=0;i<7;i++)g.ball(x+i*.17,y+.06,z+Math.sin(i*.9)*.1,.15-Math.abs(i-2.5)*.02,i%2?0xf7c21a:0x161616,.7,1)}

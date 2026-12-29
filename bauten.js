@@ -21,7 +21,7 @@ const giebelwand=(g,X,Y,Z,w,h,a,c)=>{const s=Math.sin(a),k=Math.cos(a);g.tri([X-
 const haube=(X,Y,Z,L,c,n=12,rippe=0)=>{let[r,h]=L[0];for(const[a,b]of L.slice(1)){if(Math.abs(b-h)<.02)deck(f,X,Y+h,Z,Math.max(r,a),c,n);else{okt(f,X,Y+h,Z,r,a,b-h,c,n);if(rippe)for(let i=0;i<n;i++){const q=i/n*6.28318+Math.PI/n;f.beam([X+Math.sin(q)*r,Y+h,Z+Math.cos(q)*r],[X+Math.sin(q)*a,Y+b,Z+Math.cos(q)*a],.05,rippe)}}r=a;h=b}};
 const ZW=(s,r)=>[[r,0],[r*1.32,.45*s],[r*1.45,1*s],[r*1.3,1.6*s],[r*.9,2.1*s],[r*.62,2.45*s]];
 
-// ===== Stiftskirche =====
+// ===== Turmkirche =====
 export function stift(k,x,z){K=k;const{solidBox,spitz,rose,uhr}=K,RS=0xb07a6c,ST=0xc99c8c,KU=0x7fae9c;an(x,z);const y=solidBox('quader',x-6.5,z,22,11,17,0,RS,{top:false});solidBox('quader',x+10.5,z,14,11,9.4,0,RS,{y,top:false});D.gable(x-6.5,y+11,z,22,9.6,17,0,SLATE,RS);D.gable(x+10.5,y+11,z,14,7,9.4,0,SLATE,RS);f.box(x-6.5,y,z,22.6,1.1,17.7,0,0x8f6258);
   // Chor nach Osten
   okt(Q,x+17.5,y,z,4.8,4.8,11,RS,8,12,6);okt(D,x+17.5,y+11,z,5.3,0,7,SLATE,8,8,4);addSolid(x+18.5,z,6,8,0,12);for(let i=-2;i<=2;i++){const a=PT+i*.7854,b=a+.3927;mass(x+17.5+Math.sin(a)*4.46,y+2.6,z+Math.cos(a)*4.46,1.7,5.2,a,2,ST);if(i<2){const X=x+17.5+Math.sin(b)*5.2,Z=z+Math.cos(b)*5.2;Q.box(X,y,Z,.8,8.6,1.4,b,RS);fiale(X,y+8.6,Z,.62,1.6,RS,ST)}}
@@ -145,7 +145,7 @@ export function klinik(k,x,z,q0){K=k;const{solidBox,B,sign,tree,bench,world}=K,{
   for(const[a,b]of[[-24,24],[-9,24]]){const X=x+a,Z=z+b;if([[5,8],[-5,8],[5,-8],[-5,-8],[0,0]].some(([u,v])=>inSolid(X+u,Z+v,HW(X,Z)+1)||anyDist(X+u,Z+v)<.8))continue;const[y,h]=band(X,Z,9,14,2,W);D.gable(X,h,Z,14.6,2.2,10,PT,0x9a4a38,W,.4);sign(X,y+3.9,Z+7.4,5,.7,0,a<-20?'HAUS 18':'HAUS 17','#c5302b','#fff')}
   // Park: Wege, Pflasterfisch mit Pflaster, Bäume, Bänke
   weg([[x+6,z+2],[x+6,z+22]],3.4,0xcfc4ae);weg([[x-28,z+15.5],[x+8,z+15.5]],2.6,0xcfc4ae);{const X=x+1.5,Z=z+20.5,y=HW(X,Z);f.box(X,y,Z,1.6,.8,1.2,0,0xb9b2a6);f.ball(X,y+1.75,Z,1.05,0x2f9fd0,.72,2);for(const q of[-1,1]){f.tri([X-.9,y+1.75,Z],[X-1.9,y+2.5,Z+q*.2],[X-1.9,y+1,Z],0xf7c21a);f.tri([X-1.9,y+2.5,Z],[X-.9,y+1.75,Z],[X-1.9,y+1,Z+q*.2],0xf7c21a);f.ball(X+.62,y+1.95,Z+q*.6,.2,0xffffff,1,1);f.ball(X+.72,y+1.96,Z+q*.72,.1,0x17191b,1,0);f.box(X-.1,y+1.6,Z+q*.98,.8,.26,.06,.5*q,0xf0c9a0)}for(let i=0;i<6;i++)f.ball(X-.6+(i%3)*.4,y+1.4+(i>2?.6:0),Z+.85,.12,[0xe0452a,0xf7c21a,0x3f9a5a][i%3],1,0);addSolid(X,Z,2,1.6,0,2.6)}
-  beet(x+11,z+4,1.8);for(const[a,b]of[[-30,14],[-16,17],[9,14],[-2,29],[30,24],[13,24]])if(!inSolid(x+a,z+b,HW(x+a,z+b)+1)&&anyDist(x+a,z+b)>1)tree(x+a,z+b,1);for(const[a,b]of[[3.6,8],[3.6,12],[8.4,8]])bench(x+a,z+b,PT);for(const[a,b]of[[2,3],[-14,15],[9.4,19]])lampe(x+a,z+b);tafel(x-12,z+11,8,'WESTPFALZ-KLINIKUM',0,'#ffffff','#c5302b');
+  beet(x+11,z+4,1.8);for(const[a,b]of[[-30,14],[-16,17],[9,14],[-2,29],[30,24],[13,24]])if(!inSolid(x+a,z+b,HW(x+a,z+b)+1)&&anyDist(x+a,z+b)>1)tree(x+a,z+b,1);for(const[a,b]of[[3.6,8],[3.6,12],[8.4,8]])bench(x+a,z+b,PT);for(const[a,b]of[[2,3],[-14,15],[9.4,19]])lampe(x+a,z+b);tafel(x-12,z+11,8,'WESTHAIN-KLINIKUM',0,'#ffffff','#c5302b');
 }
 
 // ===== Volksbängl: Eckhaus aus rotem Sandstein und gelbem Klinker mit großer Kupferkuppel =====
@@ -234,7 +234,7 @@ export function apostel(k,x,z){K=k;const{solidBox,B,uhr,rund,world,H}=K,RS=0xc58
     {const X=x-5.4,Z=z+22,Y=H(X,Z);for(const u of[-.8,.8])f.beam([X+u,Y,Z],[X+u,Y+2.2,Z],.05,0x2f5a45);f.box(X,Y+.9,Z,1.7,1.25,.14,0,0x2f5a45);for(let i=0;i<4;i++)f.box(X-.5+(i%2)*.8,Y+1.05+(i>1?.55:0),Z+.09,.5,.42,.03,0,0xf4f1ea)}}
 }
 
-// ===== Stiftsplatz: Marktfrauenbrunnen, Marktstände =====
+// ===== Turmplatz: Marktfrauenbrunnen, Marktstände =====
 export function marktbrunnen(k,x,z){K=k;const{world}=K,SA=0xdcc7a0,SD=0xc4ad84;an(x,z);const y=HW(x,z)+.05;for(let i=0;i<2;i++)okt(f,x,y-.1+i*.14,z,4.6-i*.5,4.6-i*.5,.16,0xb9ada0,24),deck(f,x,y+.06+i*.14,z,4.6-i*.5,0xc6bbae,24);okt(f,x,y+.2,z,3.1,3.4,.45,SA,24);okt(f,x,y+.65,z,3.4,3.3,.35,SA,24);{for(let i=0;i<24;i++){const a=i/24*6.28318+.1309,b=a+.2618,P=(q,r,h)=>[x+Math.sin(q)*r,y+h,z+Math.cos(q)*r];f.quad(P(a,3.3,1),P(b,3.3,1),P(b,2.8,1),P(a,2.8,1),SD);f.quad(P(b,2.8,.6),P(a,2.8,.6),P(a,2.8,1),P(b,2.8,1),SD)}}world.ponds.push([x,z,2.8,2.8,y+.8]);addSolid(x,z,5.4,5.4,0,1);addSolid(x,z,5.4,5.4,.785,1);
   f.box(x,y+.2,z,1.7,1.9,1.7,.3,SA);f.box(x,y+2.1,z,1.95,.2,1.95,.3,SD);
   // Marktfrau mit Grumbeerkorb: eigene Figur, Wasser läuft aus dem Korb
@@ -269,7 +269,7 @@ export function stand(k,X,Z,i,a,wort){K=k;const{B,sign}=K;f=B('flat',X,Z);const 
 }
 export const pagode=(k,X,Z,a,c=0xf6f4ee,R=2.4,h=2.4)=>{K=k;f=K.B('flat',X,Z);const y=HW(X,Z)+.05,co=Math.cos(a),s=Math.sin(a),P=(u,h,v)=>[X+co*u+s*v,y+h,Z-s*u+co*v],E=[[-R,-R],[R,-R],[R,R],[-R,R]];for(let i=0;i<4;i++){const[A,B]=[E[i],E[(i+1)%4]];f.beam(P(A[0],0,A[1]),P(A[0],h,A[1]),.05,0xd9dde0);let l=1,z0=h;for(const[t,g]of[[.55,h+.55],[.22,h+1.5],[.03,h+2.5]]){const p=P(A[0]*l,z0,A[1]*l),q=P(B[0]*l,z0,B[1]*l),r=P(B[0]*t,g,B[1]*t),w=P(A[0]*t,g,A[1]*t);f.quad(p,q,r,w,c);f.quad(q,p,w,r,c);l=t;z0=g}for(let j=0;j<6;j++){const u=j/6,v=(j+1)/6,m=(u+v)/2,L=(t,g)=>P(A[0]+(B[0]-A[0])*t,g,A[1]+(B[1]-A[1])*t);f.tri(L(u,h),L(m,h-.4),L(v,h),c);f.tri(L(v,h),L(m,h-.4),L(u,h),c)}}f.beam(P(0,h+2.4,0),P(0,h+2.9,0),.04,0xd9dde0);addSolid(X,Z,R*1.7,.4,a,2)};
 
-// ===== Lautrer Kerwe: Gassen mit Budenzeilen, Biergartenallee und Lichterbögen =====
+// ===== Falkenlauter Kerwe: Gassen mit Budenzeilen, Biergartenallee und Lichterbögen =====
 export function kerwe(k,x,z){K=k;const{B,sign,solidBox,world}=K,COL=[0xe0342a,0xf7c21a,0x2f8fd0,0x43a857,0xe46aa0,0xf08a1e],frei=(X,Z,r)=>{for(let i=0;i<8;i++)if(inSolid(X+Math.sin(i*.785)*r,Z+Math.cos(i*.785)*r,HW(X,Z)+1))return false;return!inSolid(X,Z,HW(X,Z)+1)&&anyDist(X,Z)>r+.5};f=B('flat',x,z);
   // Budenzeile gegenüber: bemalte Blende mit Lauflichtern, Zelt- und Spitzdach im Wechsel
   const bude=(X,Z,a,i,t,art)=>{if(!frei(X,Z,2.2))return;f=B('flat',X,Z);const y=solidBox('flat',X,Z,5,2.9,2.8,a,0xfff3dc)+.4,s=Math.sin(a),c=Math.cos(a),P=(u,h,v)=>[X+c*u+s*v,y+h,Z-s*u+c*v],q=COL[i%6],bx=(u,h,v,w,hh,d,kk)=>{const p=P(u,h,v);f.box(p[0],p[1],p[2],w,hh,d,a,kk)};bx(0,.9,1.42,4.3,1.35,.1,0x2c2420);bx(0,.72,1.7,4.8,.14,.7,0xb0793b);bx(0,-.3,1.44,5.05,1.05,.08,q);for(let j=0;j<6;j++)bx(-2+j*.8,-.2,1.5,.4,.85,.04,0xfff3dc);bx(0,2.5,1.5,5.6,1.35,.22,q);bx(0,2.62,1.62,5.3,1.1,.06,0x23211f);const p=P(0,3.17,1.67);sign(p[0],p[1],p[2],5,.86,a,t,'#23211f','#ffd83a');for(let j=0;j<13;j++)for(const h of[2.46,3.88]){const b=P(-2.76+j*.46,h,1.64);f.ball(...b,.09,j%2?0xfff0b0:0xffb02a,1,0)}

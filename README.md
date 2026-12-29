@@ -1,6 +1,6 @@
-# Vollgas Westpfalz
+# Vollgas Westhain
 
-Ein humorvolles Open-World-Spiel in Kaiserslautern und der Westpfalz. Dabbes, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
+Ein humorvolles Open-World-Spiel in der fiktiven Region Westhain mit der Stadt Falkenlaut. Dabbes, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
 
 **Spielen:** https://madouki.github.io/vollgas-westpfalz/
 
@@ -35,4 +35,6 @@ Dann `http://localhost:8000` öffnen.
 - **Straßenrequisiten:** City Kit Roads von Kenney und City Builder Bits von Kay Lousberg (beide CC0).
 - **Stimmen:** künstlich erzeugt mit Supertonic 3 (Supertone Inc.; Code MIT, Modell OpenRAIL-M).
 
-Code, Figuren, Texte und Musik: alle Rechte vorbehalten, soweit oben nichts anderes steht. Figuren und Handlung sind frei erfunden. Kein offizielles Projekt der Stadt Kaiserslautern.
+Die Ortsnamen der Spielwelt sind erfunden. Der Stadtplan basiert weiterhin auf OpenStreetMap-Daten für Kaiserslautern. Die Geometrie wurde für das Spiel verkleinert und ergänzt. Es besteht keine Verbindung zur Stadtverwaltung.
+
+Code, Figuren, Texte und Musik: alle Rechte vorbehalten, soweit oben nichts anderes steht. Figuren und Handlung sind frei erfunden.

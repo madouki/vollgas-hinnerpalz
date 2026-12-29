@@ -3,9 +3,9 @@ import {hyp,pick} from './util.js';
 import {LM} from './map.js';
 export const ORTE={
   marien:'Marienkirche. Zweiundneunzig Meter hoch. Der Hahn oben hat besseren Empfang als ich.',
-  stift:'Die Stiftskirche. Drei Türme, und an keinem ist ein Klingelschild.',
+  stift:'Die Turmkirche. Drei Türme, und an keinem ist ein Klingelschild.',
   rathaus:'Das Rathaus. Oben ist die Aussicht, unten ist das Formular.',
-  frucht:'Die Fruchthalle. Ich habe nach einem Apfel gefragt. Es gab Beethoven.',
+  frucht:'Die Kornhalle. Ich habe nach einem Apfel gefragt. Es gab Beethoven.',
   hbf:'Der Hauptbahnhof. Mein Anschluss kommt gleich. Seit Dienstag.',
   stadion:'Der Berg ruft. Und wenn er ruft, dann singt er gleich dazu.',
   uni:'Die Universität. Hier haben sie mich berechnet. Mit Rundungsfehler.',
@@ -15,7 +15,7 @@ export const ORTE={
   messe:'Kerwe! Mein Gleichgewichtssensor kündigt.',
   woog:'Der Gelterswoog. Schwimmen kann ich. Einmal. Nach unten.',
   hum:'Der Humbergturm. Hundertdreiundsechzig Stufen. Meine Knie haben Garantie.',
-  karlstal:'Die Karlstalschlucht. So viel Moos, und keiner putzt.',
+  karlstal:'Die Felsentalschlucht. So viel Moos, und keiner putzt.',
   mall:'Das Einkaufszentrum. Ich wollte nur eine Schraube. Jetzt habe ich Duftkerzen.',
   apostel:'Die Apostelkirche. Grüne Helme. Sehr verkehrssicher.'};
 export const BEULE=['Das war schon vorher kaputt. Also, ab jetzt.','Ich habe gebremst. Innerlich.','Beule notiert. Wir nennen sie Günter.','Der Airbag war heute Homeoffice.'];

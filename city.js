@@ -1,4 +1,4 @@
-// Kaiserslauterer Innenstadt: Wahrzeichen an ihren Plätzen, frei nachempfunden
+// Falkenlauter Innenstadt: Wahrzeichen an ihren Plätzen, frei nachempfunden
 import * as VT from './viertel.js';import * as BT from './bauten.js';import {mehr} from './orte2.js';
 import {XF,KC,kx,kz,kp} from './util.js';import {marien} from './marien.js';
 import {CITY,tw,solids,anyDist,WX,WZ,LM,nodes,edges,along,inSolid,inRect,rects,reserved,roadDist,addSolid,roads,TYPES} from './map.js';
@@ -22,14 +22,14 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
   const KK={solidBox,B,sign,world,H,spitz,rund,rose,uhr,tree,bench};
   at('stift');BT.stift(KK,...DES.stift);
   at('bud');
-  // Stiftsplatz: Wochenmarkt um die Worschtbud
+  // Turmplatz: Wochenmarkt um die Worschtbud
   [x,z]=DES.bud;y=solidBox('flat',x,z,8,3.4,4.4,0,0xb8282b);f=B('flat',x,z);f.box(x,y+1.4,z+2.25,6.6,1.5,.1,0,0xffd98c);f.box(x,y+1.25,z+2.6,7,.14,.9,0,0xe9dfc9);for(let i=0;i<8;i++)f.box(x-3.5+i,y+3.1,z+3.1,1,.16,2.1,0,i%2?0xf8f3e8:0xd0382c);
   for(let i=0;i<7;i++)f.beam([x-2.6+i*.55,y+1.55,z+2.6],[x-2.3+i*.55,y+1.55,z+2.75],.07,0x9c4a2a);f.box(x+3.1,y+1.4,z+2.6,.22,.36,.22,0,0xf2c21a);f.box(x+2.7,y+1.4,z+2.6,.22,.36,.22,0,0xc92a22);sign(x,y+4.6,z+1.5,8.4,1.7,0,'Gerlindes Worschtbud','#f7c600','#1b1b1b');for(let i=0;i<4;i++)cafe(x-9+i*6,z+9.5+(i%2)*3,i%2?0xd0382c:0xf8f3e8);
   [[-94,-66,0x3f8f5a],[-94,-59,0xe2a72e],[-93,-44,0x3a78b0]].forEach(([a,b,c],k)=>{const y=H(a,b)+.1,g=B('flat',a,b);for(const p of[-1.5,1.5])for(const q of[-1.1,1.1])g.beam([a+p,y,b+q],[a+p,y+2.4,b+q],.04,0xe0e0e0);g.gable(a,y+2.3,b,3.6,.8,2.6,0,c,0xf8f3e8,.3);g.box(a,y,b,3,.85,1.6,0,0x9a6b42);for(let i=0;i<14;i++)g.ball(a-1.2+(i%7)*.4,y+.95,b-.35+(i>6)*.6,.17,[[0xe03a2e,0xf2c21a,0x5fae4a],[0xe2662a,0x7a3a8a,0xf2e2b0],[0xf0b8b0,0xffffff,0xe03a5a]][k][i%3],1,1);addSolid(a,b,3.2,1.8,0,2)});
   // Gläserne Rotunde am Eingang des Einkaufszentrums (der Rest folgt dem echten Grundriss)
   XF.on=false;[x,z]=LM.mall;f=B('flat',x,z);y=H(x,z)-.2;{const gl=B('glas',x,z);gl.cyl(x,y,z,11,11,20,30,0xffffff);addSolid(x,z,18,18,0,21);addSolid(x,z,18,18,.785,21);for(let i=0;i<5;i++)f.cyl(x,y+i*4.8,z,11.25,11.25,.35,30,0xdfe5e8);f.cyl(x,y+20,z,12.6,12.6,.8,30,0xf4efe4);f.cyl(x,y+20.8,z,8,0,2.6,30,0x9fc4d4);for(let i=0;i<30;i+=2){const a=i/30*6.283;f.beam([x+Math.sin(a)*11.1,y,z+Math.cos(a)*11.1],[x+Math.sin(a)*11.1,y+20,z+Math.cos(a)*11.1],.1,0xdfe5e8)}const WR=(()=>{const q=[];for(let i=0;i<64;i++){const w=i/64*6.2832;q.push([roadDist(x+Math.sin(w)*17,z+Math.cos(w)*17)+roadDist(x+Math.sin(w)*22,z+Math.cos(w)*22),w])}q.sort((p,o)=>p[0]-o[0]);const e=q[0][1],n=q.find(p=>Math.cos(p[1]-e)<-.2);return[e,n?n[1]:e+Math.PI]})();for(const a of WR){const s=Math.sin(a),c=Math.cos(a),P=(u,h,o)=>[x+s*o+c*u,y+h,z+c*o-s*u];
      // großes K mittig auf dem Glasrund, darunter Schriftband, Vordach und Drehtüren
-     for(const[o,r,k]of[[11.9,.62,0xffffff],[12.25,.44,0xd8232f]]){f.beam(P(-1.7,8.6,o),P(-1.7,15.4,o),r,k);f.beam(P(-1.5,11.7,o),P(2,15.3,o),r,k);f.beam(P(-.7,12.4,o),P(2.2,8.7,o),r,k)}sign(x+s*11.75,y+6.5,z+c*11.75,11,1.5,a,'K WIE LAUTRE','#d8232f','#fff');
+     for(const[o,r,k]of[[11.9,.62,0xffffff],[12.25,.44,0xd8232f]]){f.beam(P(-1.7,8.6,o),P(-1.7,15.4,o),r,k);f.beam(P(-1.5,11.7,o),P(2,15.3,o),r,k);f.beam(P(-.7,12.4,o),P(2.2,8.7,o),r,k)}sign(x+s*11.75,y+6.5,z+c*11.75,11,1.5,a,'K WIE FALKENLAUT','#d8232f','#fff');
      f.box(x+s*12,y+4.7,z+c*12,13,.35,4.4,a,0xe9edef);f.box(x+s*14.1,y+4.55,z+c*14.1,13,.6,.18,a,0xd8232f);for(const u of[-5.4,5.4])f.beam(P(u,0,13.6),P(u,4.7,13.6),.16,0xc9ced1);f.box(x+s*10.9,y+.2,z+c*10.9,8.4,4.2,.8,a,0x18262f);for(const u of[-2.6,0,2.6]){f.cyl(...P(u,.2,11.2),1.05,1.05,3.2,12,0x9fc4d4);f.cyl(...P(u,3.4,11.2),1.15,1.15,.25,12,0xdfe5e8)}for(let i=0;i<7;i++){const q=P(-5.4+i*1.8,4.62,13);f.ball(...q,.12,0xfff3cf,.6,0);world.lamps.push([q[0],q[1]-.3,q[2],2.4])}}
     for(let i=0;i<6;i++){const q=i*1.0472;f.beam([x+Math.sin(q)*12.4,y+20.8,z+Math.cos(q)*12.4],[x+Math.sin(q)*12.4,y+24.6,z+Math.cos(q)*12.4],.07,0xdfe5e8);f.box(x+Math.sin(q)*12.4+.7,y+23,z+Math.cos(q)*12.4,1.4,1.4,.05,0,i%2?0xd8232f:0xffffff)}}
   at('frucht');
@@ -49,7 +49,7 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
     for(const u of[-5.4,5.4]){f.cyl(x+u,y,Z+q*1.4,.55,.75,.9,12,0xc27a5e);f.ball(x+u,y+1.5,Z+q*1.4,.8,0x4f8a3c,1.05,1);for(let i=0;i<6;i++)f.ball(x+u+Math.cos(i)*.5,y+1.7+(i%2)*.3,Z+q*1.4+Math.sin(i)*.5,.13,[0xe0452a,0xf7c21a][i%2],1,0)}}
    // Gauben auf dem Walmdach
    const D=B('dach',x,z);for(let i=-2;i<=2;i++)for(const q of[-1,1]){f.box(x+i*7,y+15.4,z+q*7.4,1.8,1.6,2.4,0,0xf4e8d0);f.box(x+i*7,y+15.7,z+q*8.65,1.2,1,.08,0,0x3a5868);D.gable(x+i*7,y+17,z+q*7.2,3,.9,2.1,Math.PI/2,0x4d5563,0xf4e8d0,.2)}}
-  // Aufgang zum Rathaus: 30 Stufen von der Fruchthallstraße, kleinere Treppen, Stützmauer und Wendeltreppe
+  // Aufgang zum Rathaus: 30 Stufen von der Kornhallstraße, kleinere Treppen, Stützmauer und Wendeltreppe
   {const an={...XF};XF.set(-230,-180,kx(-230),kz(-180),0,KC,KC,1);const BT=0xcfcdc5,PF=0xb9b2a6,g=B('flat',-262,-124),d=B('det',-262,-124);
    const tr=(X,Z0,Z1,w,n,F)=>{const h0=H(X,Z0),h1=H(X,Z1);for(let i=0;i<n;i++){const t=(i+.5)/n,z=Z0+(Z1-Z0)*t,y=h0+(h1-h0)*t;F.box(X,y-.5,z,w,.56,Math.abs(Z1-Z0)/n*1.02,0,i%2?0xcac3b6:PF)}for(const q of[-1,0,1]){if(!q&&w<8)continue;const x=X+q*(w/2+(q?.25:0));if(q){for(let i=0;i<4;i++){const z=Z0+(Z1-Z0)*(i+.5)/4,y=h0+(h1-h0)*(i+.5)/4;F.box(x,y-1,z,.5,1.35,Math.abs(Z1-Z0)/4,0,BT)}}F.beam([x,h0+1.05,Z0],[x,h1+1.05,Z1],.045,0x5b6468);for(let i=0;i<=4;i++){const z=Z0+(Z1-Z0)*i/4,y=h0+(h1-h0)*i/4;F.beam([x,y,z],[x,y+1.05,z],.035,0x5b6468)}}};
    tr(-263,-116,-132,11,30,g);tr(-204,-140,-148,6,21,B('flat',-204,-144));
@@ -121,7 +121,7 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
   [x,z]=DES.fabrik;y=solidBox('stone',x,z-14,50,11,20,0,0xc08a6c);for(let i=0;i<6;i++)B('dach',x,z).gable(x-20.8+i*8.3,y+11,z-14,20,3.2,8.3,1.5708,0x6b7076,0xc08a6c,.1);y=solidBox('stone',x+4,z+16,40,15,12,0,0xc99a78);f=B('flat',x,z);f.box(x+4,y+15,z+16,41,.7,13,0,0x8a8480);f=B('flat',x,z);for(let i=0;i<4;i++){const a=i*1.57+.78;f.beam([x-19+Math.cos(a)*2.6,y,z+16+Math.sin(a)*2.6],[x-19+Math.cos(a)*2,y+17,z+16+Math.sin(a)*2],.22,0x565b60)}f.cyl(x-19,y+17,z+16,3.6,3.6,5,16,0x8d959b);f.cyl(x-19,y+22,z+16,3.9,0,2.2,16,0x5b6268);addSolid(x-19,z+16,5,5,0,24);sign(x+4,y+12.6,z+22.2,22,2,0,'ALTE NÄHFABRIK','#3a3430','#e9d9b0');
   at('apostel');BT.apostel(KK,...DES.apostel);
   // Osten: Volkspark mit Weiher und Musikpavillon
-  // Süden: Uni-Campus an der Trippstadter Straße
+  // Süden: Uni-Campus an der Tannenrieder Straße
   at('uni');BT.uni(KK,...DES.uni,()=>VT.uniTurm({solidBox,B,sign,x:DES.uni[0],z:DES.uni[1]}));
   XF.on=false;
   VT.bauen({solidBox,B,sign,world,spitz,rose,tree,bench,rund});VT.teile({solidBox,B,sign,world,addSolid,tree,bench});mehr({solidBox,B,sign,world,tree,bench,cafe,KK});

@@ -281,3 +281,5 @@ body.schwach #title::before,body.schwach #menu #go,body.schwach .d3{animation:no
 #zeiger{position:fixed;left:-17px;top:-17px;width:34px;height:34px;border:5px solid #ffd83a;border-radius:50%;box-shadow:0 0 0 4px #17191b,inset 0 0 0 4px #17191b;z-index:20;pointer-events:none}
 
 body.pad #touch{display:none!important}
+
+#zahl{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));z-index:9;pointer-events:none;font:600 13px/1.4 "Barlow Condensed",sans-serif;background:#0009;padding:1px 8px;border-radius:6px;font-variant-numeric:tabular-nums}

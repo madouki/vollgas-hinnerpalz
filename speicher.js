@@ -5,9 +5,11 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,
 export const karg=(()=>{const q=new URLSearchParams(location.search),ua=navigator.userAgent;let xb=/\bXbox\b/i.test(ua);
   // Edge auf der Konsole nennt sich nicht immer Xbox: wenig gemeldeter Speicher oder der Konsolen-Grafikchip verraten sie auch
   if(!xb&&/Edg\//.test(ua)&&/Windows NT/.test(ua)){if(navigator.deviceMemory&&navigator.deviceMemory<=4)xb=true;else try{const g=document.createElement('canvas').getContext('webgl2'),e=g?.getExtension('WEBGL_debug_renderer_info'),n=e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'';if(/xbox|sraKmd|scarlett|durango|edmonton/i.test(n))xb=true;g?.getExtension('WEBGL_lose_context')?.loseContext()}catch{}}
-  if(q.has('voll'))LS.set('vw-karg',null);const alt=LS.get('vw-karg')|0;if((q.has('xbox')||q.has('sparsam')||xb)&&!alt)LS.set('vw-karg','1');
+  if(q.has('voll'))LS.set('vw-karg',null);xb||=q.has('xbox');
+  // Einmaliger Neuanfang: Rechner, die nach einem einzelnen Abbruch für immer im Sparmodus hingen, starten wieder normal
+  if(LS.get('vw-neu')!=='29'){LS.set('vw-neu','29');LS.set('vw-ab',null);if(!xb){LS.set('vw-karg',null);LS.set('vw-lauf',null)}}const alt=LS.get('vw-karg')|0;if((q.has('xbox')||q.has('sparsam')||xb)&&!alt)LS.set('vw-karg','1');
   // Tab beim letzten Mal beendet: eine Stufe sparsamer starten
-  if(LS.get('vw-lauf')&&!q.has('voll')){LS.set('vw-karg',Math.min(2,alt+1)+'');LS.set('vw-lauf',null)}const st=q.has('minimal')?2:LS.get('vw-karg')|0;return{an:st>0,stufe:st,xbox:xb||q.has('xbox')}})();
+  if(LS.get('vw-lauf')&&!q.has('voll')){const n=(LS.get('vw-ab')|0)+1;LS.set('vw-lauf',null);if(xb||n>1){LS.set('vw-karg',Math.min(2,alt+1)+'');LS.set('vw-ab',null)}else LS.set('vw-ab',n+'')}else LS.set('vw-ab',null);const st=q.has('minimal')?2:LS.get('vw-karg')|0;return{an:st>0,stufe:st,xbox:xb||q.has('xbox')}})();
 // Merker: steht er beim nächsten Start noch, wurde der Tab mitten im Spiel beendet
 export const lauf=an=>LS.set('vw-lauf',an&&document.visibilityState==='visible'?'1':null);
 addEventListener('pagehide',()=>{if(!(window.__laedt&&performance.now()>40000))lauf(false)});document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){if(!(window.__laedt&&performance.now()>40000))lauf(false)}else if(window.__spiel?.started||window.__laedt)lauf(true)});
@@ -41,3 +43,6 @@ export function merken(t){const c=t.image;offen.set(c,(offen.get(c)||0)+1);t.onU
 export function leeren(){if(!warte.length)return;for(const c of warte)c.width=c.height=1;warte=[]}
 export const behalte=c=>{c.behalten=1;return c};
 export const stand=()=>({offen:offen.size,mb:[...offen.keys()].reduce((a,c)=>a+c.width*c.height*4,0)/1e6});
+
+// Läuft der Sparmodus lange flüssig, beim nächsten Start eine Stufe hochgehen
+export const besser=()=>{const k=(LS.get('vw-karg')|0)-1;LS.set('vw-karg',k>0?k+'':null)};

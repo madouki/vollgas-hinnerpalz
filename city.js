@@ -1,6 +1,6 @@
 // Kaiserslauterer Innenstadt: Wahrzeichen an ihren Plätzen, frei nachempfunden
 import * as VT from './viertel.js';import * as BT from './bauten.js';import {mehr} from './orte2.js';
-import {XF,KC,kx,kz,kp} from './util.js';
+import {XF,KC,kx,kz,kp} from './util.js';import {marien} from './marien.js';
 import {CITY,tw,solids,anyDist,WX,WZ,LM,nodes,edges,along,inSolid,inRect,rects,reserved,roadDist,addSolid,roads,TYPES} from './map.js';
 const SAND=0xb9715a,SAND2=0x96594a,SLATE=0x4d5563,CREAM=0xf1e6cf;
 // Lage der Entwürfe in dieser Datei; der echte Platz kommt aus dem Stadtplan
@@ -101,19 +101,7 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
     const X=x,Z=z,Y=H2-1.6;f.cyl(X,Y,Z,1.75,1.75,4.4,8,0x59636e);f.cyl(X,Y+4.3,Z,2.1,2.1,.3,8,0xe9d9c0);for(let i=0;i<4;i++){const a=i*1.5708;f.box(X+Math.sin(a)*1.68,Y+2.3,Z+Math.cos(a)*1.68,.85,1.5,.14,a,0x2a3238);for(let k=0;k<4;k++)f.box(X+Math.sin(a)*1.78,Y+2.4+k*.36,Z+Math.cos(a)*1.78,.8,.08,.1,a,0xb9aa98)}const PR=[[2.15,0],[2.25,.35],[2.05,.85],[1.45,1.35],[1.0,1.75],[.9,2.1]];for(let i=0;i<PR.length-1;i++)f.cyl(X,Y+4.6+PR[i][1],Z,PR[i][0],PR[i+1][0],PR[i+1][1]-PR[i][1]+.01,12,SLATE);for(let i=0;i<8;i++){const a=i*.7854+.39;f.beam([X+Math.sin(a)*.72,Y+6.7,Z+Math.cos(a)*.72],[X+Math.sin(a)*.72,Y+8.3,Z+Math.cos(a)*.72],.09,0xe9d9c0)}f.cyl(X,Y+6.65,Z,.95,.95,.15,12,0xe9d9c0);f.ball(X,Y+7.4,Z,.38,0xd9a83a,1.1,1);f.cyl(X,Y+8.25,Z,1,1,.15,12,0xe9d9c0);const P2=[[.95,0],[1.05,.3],[.8,.75],[.35,1.15],[.12,1.7]];for(let i=0;i<P2.length-1;i++)f.cyl(X,Y+8.4+P2[i][1],Z,P2[i][0],P2[i+1][0],P2[i+1][1]-P2[i][1]+.01,12,SLATE);f.beam([X,Y+10,Z],[X,Y+12,Z],.06,0xd9a83a);f.ball(X,Y+10.5,Z,.2,0xd9a83a,1,1);f.tri([X-.6,Y+11.8,Z],[X+.5,Y+11.6,Z],[X+.1,Y+12.4,Z],0xd9a83a);f.tri([X+.5,Y+11.6,Z],[X-.6,Y+11.8,Z],[X+.1,Y+12.4,Z],0xd9a83a)}}
   at('museum');BT.museum(KK,...DES.museum);
   at('marien');
-  // Marienkirche: neugotische Hallenkirche, 92-Meter-Turm nach Osten, zwei achteckige Treppentürmchen
-  {[x,z]=DES.marien;const RS=0xb07c70,KU=0x46614f,ST=0xb98676;y=solidBox('quader',x+3,z,34,12,17,0,RS,{top:false});B('dach',x,z).gable(x+3,y+12,z,34,12,17,0,SLATE,RS);solidBox('quader',x+11,z,9,12,26,0,RS,{y,top:false});B('dach',x,z).gable(x+11,y+12,z,26,10.5,9,1.5708,SLATE,RS);f=B('flat',x,z);const Q=B('quader',x,z);Q.cyl(x+21,y,z,6,6,12,8,RS);addSolid(x+22,z,9,10,0,14);B('dach',x,z).cyl(x+21,y+12,z,6.5,0,8,8,SLATE);
-   y=solidBox('quader',x-19,z,9.4,33.4,9.4,0,RS);for(const[h,w]of[[11,10],[19.5,9.9],[29,9.9],[33,10.4]])f.box(x-19,y+h,z,w,.55,w,0,ST);
-   for(let e=0;e<4;e++){const a=e*1.5708,s=Math.sin(a),c=Math.cos(a),P=(u,o)=>[x-19+c*u+s*o,z-s*u+c*o];for(const u of[-3.9,3.9]){let q=P(u,5.2);Q.box(q[0],y,q[1],1.3,18,1.9,a,RS);q=P(u,5);Q.box(q[0],y+18,q[1],1.15,11,1.2,a,RS);f.gable(q[0],y+29,q[1],1.4,2.4,1.4,a,ST,ST,.05)}for(const u of[-1.7,1.7]){let q=P(u,4.72);if(e!==3)spitz(f,q[0],y+12.2,q[1],1.3,5,a);spitz(f,q[0],y+20.6,q[1],1.5,5.8,a,0x3a2f2c)}for(const u of[-2.4,0,2.4]){const q=P(u,4.72);spitz(f,q[0],y+29.9,q[1],.9,1.5,a)}const q=P(0,4.9);f.gable(q[0],y+33,q[1],.5,7.4,6,a+1.5708,ST,RS,.1);const w=P(0,5.18);uhr(f,w[0],y+34.8,w[1],1.35,a)}
-   for(const a of[-1,1])for(const b of[-1,1]){f.cyl(x-19+a*4.4,y+33,z+b*4.4,.7,.6,3,6,RS);f.cyl(x-19+a*4.4,y+36,z+b*4.4,.8,0,3.6,6,KU)}
-   {const D=B('flat',x,z);D.cyl(x-19,y+33,z,4.7,3.6,4.5,8,KU);D.cyl(x-19,y+37.5,z,3.6,.1,24,8,KU);for(let i=0;i<8;i++){const a=i/8*6.2832;D.beam([x-19+Math.sin(a)*3.65,y+37.5,z+Math.cos(a)*3.65],[x-19,y+61.2,z],.09,0x5f8069,.03)}for(const h of[41,46.5])for(let i=0;i<4;i++){const a=i*1.5708,rr=3.6*(1-(h-37.5)/24)+.1;D.gable(x-19+Math.sin(a)*rr,y+h,z+Math.cos(a)*rr,.9,1.3,.9,a+1.5708,KU,0x3a4a46,.05)}}
-   f.ball(x-19,y+61.6,z,.34,0xe2b84a,1,2);f.box(x-19,y+61.8,z,.13,1.9,.13,0,0xe2b84a);f.box(x-19,y+62.8,z,.13,.13,1.1,0,0xe2b84a);f.ball(x-19,y+63.8,z,.26,0xe2b84a,.8,1);f.tri([x-19,y+63.7,z+.1],[x-19,y+64.4,z+.75],[x-19,y+63.6,z+.45],0xe2b84a);f.tri([x-19,y+63.6,z+.45],[x-19,y+64.4,z+.75],[x-19,y+63.7,z+.1],0xe2b84a);
-   for(const q of[-1,1]){const X=x-13.6,Z=z+q*7.6;Q.cyl(X,y,Z,2,1.9,19,8,RS);addSolid(X,Z,3.6,3.6,0,20);f.cyl(X,y+19,Z,2.2,2.2,.4,8,ST);f.cyl(X,y+19.4,Z,2.1,0,6.4,8,KU);for(let i=0;i<3;i++)win(f,X-1.3,y+4+i*4.6,Z+q*1.3,.5,2,-q*.785)}
-   for(let i=0;i<4;i++)for(const q of[-1,1]){const X=[-8.6,-3.4,1.8,18][i];spitz(f,X+x,y+3,z+q*8.55,2.2,5.6,q>0?0:Math.PI);if(X<17){B('dach',x,z).gable(x+X,y+12,z+q*6.6,5,4.6,4.6,1.5708,SLATE,RS,.15)}Q.box(x+X-2.6,y,z+q*9.1,.9,10,1.5,0,RS);f.gable(x+X-2.6,y+10,z+q*9.1,1.1,1,1.6,0,ST,ST,.05)}
-   for(const q of[-1,1]){spitz(f,x+11,y+3.4,z+q*13.05,3.8,8,q>0?0:Math.PI);rose(f,x+11,y+16.4,z+q*13.1,1.2,q>0?0:Math.PI)}
-   f.cyl(x+11,y+22,z,1.1,1,3,8,0x33463c);f.cyl(x+11,y+25,z,1.3,0,9,8,KU);
-   for(let i=0;i<5;i++){const a=.6+i*.48+.0;win(f,x+21+Math.sin(a)*5.75,y+3,z+Math.cos(a)*5.75,1.2,6,a)}
-   spitz(f,x-23.95,y+.2,z,3,3.4,-1.5708,0x4a2c1e);f.gable(x-24.1,y+6,z,.5,4.6,4.8,0,ST,RS,.1);rose(f,x-24.4,y+7.4,z,.7,-1.5708);for(let i=0;i<4;i++)f.box(x-25.4-i*.5,y+.35-i*.16,z,1,.3,6+i,0,0xb9aa98)}
+  marien(KK,...DES.marien);
   at('japan');
   // Japanischer Garten
   [x,z]=DES.japan;y=H(x,z);f=B('flat',x,z);const red=0xc93f2d;for(const q of[-3.4,3.4])f.cyl(x+q,y,z+22,.34,.3,6.4,12,red);f.box(x,y+6.2,z+22,10,.55,.7,0,red);f.box(x,y+6.7,z+22,10.8,.3,1,0,0x26262a);f.box(x,y+4.9,z+22,7.6,.4,.4,0,red);world.ponds.push([x,z,15,11,y+.18]);for(let i=0;i<12;i++){const a=(i-5.5)/5.5,yy=y+.5+2*(1-a*a);f.box(x+a*8,yy,z+1,1.55,.22,3,0,red);if(i%2){f.box(x+a*8,yy,z-.4,.16,1.2,.16,0,red);f.box(x+a*8,yy,z+2.4,.16,1.2,.16,0,red)}}for(let i=0;i<22;i++){const a=i/22*6.283;f.ball(x+Math.cos(a)*15.4,y+.15,z+Math.sin(a)*11.4,.5+(i%3)*.25,0x9a958c,.6,1)}

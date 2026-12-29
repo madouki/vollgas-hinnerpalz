@@ -13,8 +13,8 @@ export const ORTE={
   japan:'Der Japanische Garten. Bitte leise bremsen.',
   theater:'Das Pfalztheater. Ich kann auch Drama. Ich habe einen Akku.',
   messe:'Kerwe! Mein Gleichgewichtssensor kündigt.',
-  woog:'Der Gelterswoog. Schwimmen kann ich. Einmal. Nach unten.',
-  hum:'Der Humbergturm. Hundertdreiundsechzig Stufen. Meine Knie haben Garantie.',
+  woog:'Der Geltermoor. Schwimmen kann ich. Einmal. Nach unten.',
+  hum:'Der Hummerturm. Hundertdreiundsechzig Stufen. Meine Knie haben Garantie.',
   karlstal:'Die Felsentalschlucht. So viel Moos, und keiner putzt.',
   mall:'Das Einkaufszentrum. Ich wollte nur eine Schraube. Jetzt habe ich Duftkerzen.',
   apostel:'Die Apostelkirche. Grüne Helme. Sehr verkehrssicher.'};

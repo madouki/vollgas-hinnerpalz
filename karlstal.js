@@ -1,4 +1,4 @@
-// Felsentalschlucht bei Tannenried: Moosalb mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
+// Felsentalschlucht bei Trippenthal: Moosalb mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
 import * as THREE from 'three';
 import {Geo,rng,clamp,lerp,noise} from './util.js';
 import {BALKEN,KT,ktD,LM,H,addSolid} from './map.js';import {wu} from './look.js';import {karg} from './speicher.js';

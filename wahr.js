@@ -55,7 +55,7 @@ const AUFG=[
  {k:'kamm',n:'Garnrolle',t:'Die Rolle rolle devun',art:'flucht',o:'rolle',z:7,s:28,r:28,r0:20},
  {k:'uni',n:'Vorlesung verpasst',t:'Klaub die Bücher uff',art:'hops',o:'buch',z:9,s:34,r:32,r0:26},
  {k:'stadion',n:'Balljunge',t:'All die Bäll sin iwwer de Zaun',art:'flucht',o:'ball',z:8,s:34,r:30},
- {k:'hum',n:'Turmlauf',t:'Zehnmol um de Humbergturm rum',art:'lauf',o:'fahne',z:10,s:26,r:19,r0:10},
+ {k:'hum',n:'Turmlauf',t:'Zehnmol um de Hummerturm rum',art:'lauf',o:'fahne',z:10,s:26,r:19,r0:10},
  {k:'zoo',n:'Flamingo-Flucht',t:'Die Flamingos mache Ausflug',art:'flucht',o:'flamingo',z:8,s:32,r:34,r0:24},
  {k:'burg',n:'Geischterstund',t:'Fang die Burggeischter',art:'flucht',o:'geist',z:7,s:28,r:26,r0:16},
  {k:'achs',n:'Weltachs schmiere',t:'Renn im Kreis, bis die Welt sich widder dreht',art:'lauf',o:'oel',z:36,s:20,r:11,r0:9}];
@@ -77,7 +77,7 @@ export function wahrStep(dt){const P=X.P();for(const a of AUFG)if(a.m){const d=h
   for(const o of K.L){if(!o.da)continue;const dx=o.x-P.x,dz=o.z-P.z,d=hyp(dx,dz);let hop=0;if(K.a.art==='flucht'){const f=d<11?1:0,w=f?Math.atan2(dx,dz)+Math.sin(G.t*1.7+o.i*2)*.8:o.yaw+Math.sin(G.t+o.i)*.02;o.yaw+=Math.atan2(Math.sin(w-o.yaw),Math.cos(w-o.yaw))*Math.min(1,dt*6);o.v=lerp(o.v,f?6.3:1.1,dt*4);const hh=hyp(o.x-o.hx,o.z-o.hz);if(hh>K.a.r||M.anyDist(o.x,o.z)<.6)o.yaw=Math.atan2(o.hx-o.x,o.hz-o.z);o.x+=Math.sin(o.yaw)*o.v*dt;o.z+=Math.cos(o.yaw)*o.v*dt;M.collide(o.x,o.z,.5,H(o.x,o.z),(a,b,q)=>{o.x+=a*q;o.z+=b*q;o.yaw+=.4});hop=Math.abs(Math.sin(G.t*(4+o.v)+o.i))*(.18+o.v*.06)}else if(K.a.art==='hops'){hop=Math.abs(Math.sin(G.t*3+o.i))*1.1;o.yaw+=dt*1.6}else{o.yaw+=dt;const n=o.i===K.n0;o.g.visible=o.i>=K.n0&&o.i<K.n0+3;o.g.scale.setScalar(n?1.7+Math.sin(G.t*8)*.12:1)}
     o.g.position.set(o.x,H(o.x,o.z)+.05+hop,o.z);o.g.rotation.set(K.a.o==='rolle'?G.t*o.v*1.6:0,o.yaw,K.a.o==='ball'?-G.t*o.v:0);
     if(d<(K.a.art==='lauf'?2.9:1.9)&&P.y<H(o.x,o.z)+4&&(K.a.art!=='lauf'||o.i===K.n0)){o.da=0;X.scene.remove(o.g);K.n0++;X.sfx.coin();G.joy=G.t+.4;if(K.a.k==='achs')G3.wd=(G3.wd||0)+1.4;for(let i=0;i<14;i++)X.puff(o.x,H(o.x,o.z)+1,o.z,(Math.random()-.5)*7,2+Math.random()*4,(Math.random()-.5)*7,.7,.3,.05,pick([0xffe352,0xff4f8b,0xffffff,0x3fe0d0]),1,8);if(K.n0>=K.L.length){fertig();return}ziel()}}}
-function fertig(){const a=K.a,t=+(a.s-K.t).toFixed(1),neu=!gold(a.k),b=G.best['W:'+a.k];if(neu||t<b)G.best['W:'+a.k]=t;const n=AUFG.filter(q=>q.p&&gold(q.k)).length,all=AUFG.filter(q=>q.p).length;ende();X.sfx.good();G.joy=G.t+4;X.pay(neu?180:40);if(a.k==='achs')G3.tag=3.4;if(neu&&n===all){X.pay(2500);X.big('Ehrebürger vun Falkenlaut!','Alle goldene Stempel. Die Stadt gheert dir. Fascht',5200)}else X.big(neu?'Goldner Stempel!':'Widder gschafft!',`${a.n} · ${String(t).replace('.',',')} s · ${n} vun ${all}`,3600);X.save()}
+function fertig(){const a=K.a,t=+(a.s-K.t).toFixed(1),neu=!gold(a.k),b=G.best['W:'+a.k];if(neu||t<b)G.best['W:'+a.k]=t;const n=AUFG.filter(q=>q.p&&gold(q.k)).length,all=AUFG.filter(q=>q.p).length;ende();X.sfx.good();G.joy=G.t+4;X.pay(neu?180:40);if(a.k==='achs')G3.tag=3.4;if(neu&&n===all){X.pay(2500);X.big('Ehrebürger vun Kronenlautern!','Alle goldene Stempel. Die Stadt gheert dir. Fascht',5200)}else X.big(neu?'Goldner Stempel!':'Widder gschafft!',`${a.n} · ${String(t).replace('.',',')} s · ${n} vun ${all}`,3600);X.save()}
 export function nah(P){if(K||P.car)return null;return AUFG.find(a=>a.p&&hyp(a.p[0]-P.x,a.p[1]-P.z)<2.8)}
 
 export const liste=()=>AUFG.filter(a=>a.p).map(a=>[a.k,a.n]);

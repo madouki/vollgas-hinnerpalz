@@ -1,4 +1,4 @@
-// Parks, Pfaffgelände, Kammgarn, FH und Gelterswoog: verdichtet und frei nachempfunden
+// Parks, Pfaffgelände, Kammgarn, FH und Geltermoor: verdichtet und frei nachempfunden
 import {ware,steher} from './ware.js';import * as THREE from 'three';
 import {Geo,rng,kx,kz} from './util.js';
 import {noch} from './orte3.js';import {lage} from './orte4.js';import {schoen} from './orte5.js';
@@ -170,7 +170,7 @@ export function mehr({solidBox,B,sign,world,tree,bench,cafe,KK}){BT.setPoly(M.ad
     // kleines Windrad
     {const X=x+36,Z=z-14,Y=H(X,Z);f.cyl(X,Y,Z,.7,.35,20,12,0xf4f6f6);f.box(X,Y+20,Z-.3,1,1,2.2,0,0xf4f6f6);addSolid(X,Z,1.3,1.3,0,20);const g=new Geo();for(let i=0;i<3;i++){const a=i*2.0944;g.beam([0,0,0],[Math.cos(a)*7,Math.sin(a)*7,0],.4,0xffffff,.1)}g.ball(0,0,0,.6,0xe0452a,1,1);bew(g,X,Y+20.5,Z-1.7,(m,t,dt)=>{m.rotation.z+=dt*1.1})}
     for(let i=0;i<6;i++){const X=x-10+i*4.4,Z=z-16;f.box(X,H(X,Z),Z,3,.45,1,0,[0xe0452a,0x2f8fd0,0xf7c21a][i%3])}for(const[a,b]of[[-10,-22],[4,-23],[14,-24],[-33,4],[33,8]])tree(x+a,z+b,.95);for(const[a,b]of[[-12,-6],[14,-4]])lampe(x+a,z+b);tafel(x+2,z-27,9,'HOCHSCHUL · FH',Math.PI,'#1f4f9a')}
-  // ---------- Gelterswoog: Strandbad, Steg, Tretboote, Seehotel, Zelte ----------
+  // ---------- Geltermoor: Strandbad, Steg, Tretboote, Seehotel, Zelte ----------
   an(LAKE.x,LAKE.z);{const W=LAKE.y-.6,A=LAKE.a,BB=LAKE.b,ufer=(a,o=0)=>[x+Math.cos(a)*(A+o),z+Math.sin(a)*(BB+o)];
     // Strand im Osten
     for(let i=0;i<9;i++){const[X,Z]=ufer(-.5+i*.13,4+(i%2)*4),y=H(X,Z);schirm(X,Z,COL[i%6]);const a=i*.8;f.box(X+1.6,y+.06,Z+.8,.9,.08,2,a,COL[(i+2)%6]);f.box(X+1.6,y+.12,Z+.8,.9,.03,.3,a,0xfff8ea);if(i%3===0)f.ball(X-1.4,y+.4,Z+1.2,.4,0xffffff,1,1),f.ball(X-1.4,y+.42,Z+1.2,.41,COL[i%6],.35,1)}
@@ -185,7 +185,7 @@ export function mehr({solidBox,B,sign,world,tree,bench,cafe,KK}){BT.setPoly(M.ad
     // Zeltplatz im Süden
     for(let i=0;i<6;i++){const X=x-34+i*10,Z=z+BB+13+(i%2)*4,y=H(X,Z),c=COL[(i+1)%6];if(i===2){solidBox('flat',X,Z,5.2,2.3,2.3,.2,0xfaf6ec);f.box(X,y+1.1,Z,5.3,.35,2.4,.2,0xf08a1e);f.box(X,y+.9,Z+1.25,1.6,.9,.1,.2,0x5a7f93);continue}const P=(u,h,v)=>[X+u,y+h,Z+v];for(const q of[1,-1]){const a=P(q*1.5,.05,-1.7),b=P(q*1.5,.05,1.7),d=P(0,2.1,1.7),e=P(0,2.1,-1.7);f.quad(a,b,d,e,c);f.quad(b,a,e,d,c)}f.tri(P(-1.5,.05,1.7),P(1.5,.05,1.7),P(0,2.1,1.7),0xfff3dc);f.tri(P(1.5,.05,-1.7),P(-1.5,.05,-1.7),P(0,2.1,-1.7),c);f.tri(P(-.4,.06,1.75),P(.4,.06,1.75),P(0,1.6,1.75),0x3a3430)}{const X=x-9,Z=z+BB+9,y=H(X,Z);for(let i=0;i<5;i++)f.beam([X+Math.cos(i*1.26)*.7,y,Z+Math.sin(i*1.26)*.7],[X,y+.9,Z],.09,0x6b4a34);f.ball(X,y+.6,Z,.35,0xf7a01e,1.6,0);world.lamps.push([X,y+1,Z,5])}
     for(let i=0;i<9;i++)ente(x-50+i*11,z-14+((i*13)%26),W+.03,i*1.3,i%3?0xffffff:0x8a6a44,i%3?1.7:1);for(let i=0;i<26;i++){const a=2.1+i*.09,[X,Z]=ufer(a,-1.5),y=W;for(let k=0;k<6;k++){const q=k*2.4;f.beam([X+Math.cos(q)*.6,y-.6,Z+Math.sin(q)*.6],[X+Math.cos(q)*.9,y+1.5+(k%3)*.4,Z+Math.sin(q)*.9],.05,0x6f8f3f,.02);if(k%2)f.beam([X+Math.cos(q)*.88,y+1.3+(k%3)*.4,Z+Math.sin(q)*.88],[X+Math.cos(q)*.9,y+1.8+(k%3)*.4,Z+Math.sin(q)*.9],.09,0x6b4326,.08)}}
-    {const R=rng(3);for(let i=0;i<46;i++){const a=i/46*6.283;if(Math.cos(a)>.72||Math.abs(a-4.45)<.42||Math.abs(a-1.75)<.5)continue;const[X,Z]=ufer(a,11+R()*9);tree(X,Z,1+R()*.5)}}const[X,Z]=ufer(-.12,17);tafel(X,Z,10,'GELTERSWOOG · STRANDBAD',-1.5708,'#1f6f8a');for(let i=0;i<4;i++){const q=ufer(-.45+i*.3,13);lampe(q[0],q[1])}
+    {const R=rng(3);for(let i=0;i<46;i++){const a=i/46*6.283;if(Math.cos(a)>.72||Math.abs(a-4.45)<.42||Math.abs(a-1.75)<.5)continue;const[X,Z]=ufer(a,11+R()*9);tree(X,Z,1+R()*.5)}}const[X,Z]=ufer(-.12,17);tafel(X,Z,10,'GELTERMOOR · STRANDBAD',-1.5708,'#1f6f8a');for(let i=0;i<4;i++){const q=ufer(-.45+i*.3,13);lampe(q[0],q[1])}
     // Bojenkette
     for(let i=0;i<12;i++){const q=ufer(-.5+i*.09,-16);f.ball(q[0],W+.1,q[1],.3,i%2?0xe0452a:0xfff8ea,.9,1)}}
 }

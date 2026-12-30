@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {clamp,lerp,sstep,hyp,noise,rng,Hash} from './util.js';
 // Stadtplan: frei umgebaut (Straßen verlegt, gestrichen, ergänzt, umbenannt), Grundlage Kartendaten © OpenStreetMap-Mitwirkende (ODbL 1.0), aufbereitet in stadt.json
 import {XF,KC,KO,kx,kz,ikx,ikz,kp} from './util.js';
-export const CITY=await(await fetch('stadt.json?v=leise5')).json();
+export const CITY=await(await fetch('stadt.json?v=leise6')).json();
 {const fl=m=>{for(let i=0;i<m.length;i+=2){m[i]=kx(m[i]);m[i+1]=kz(m[i+1])}return m};CITY.nodes=CITY.nodes.map(kp);for(const q of CITY.roads)fl(q[6]);for(const k in CITY.spec){const q=CITY.spec[k];CITY.spec[k]=[kx(q[0]),kz(q[1]),q[2]*.88,q[3]*.88,q[4]]}CITY.trees=CITY.trees.map(kp);CITY.brunnen=CITY.brunnen.map(kp);for(const q of CITY.areas)fl(q[1]);CITY.wege.forEach(fl);CITY.gassen.forEach(fl);for(const k in CITY.mob)CITY.mob[k]=CITY.mob[k].map(kp);
  for(const b of CITY.b){fl(b[0]);const p=b[0],n=p.length/2;let x=0,z=0;for(let i=0;i<p.length;i+=2){x+=p[i]/n;z+=p[i+1]/n}const u=.955;for(let i=0;i<p.length;i+=2){p[i]=x+(p[i]-x)*u;p[i+1]=z+(p[i+1]-z)*u}const o=b[4];b[4]=[kx(o[0]),kz(o[1]),o[2]*KC*u,o[3]*KC*u,o[4]];if(b[7]?.s)b[7].s=b[7].s.map(q=>[q[0],kx(q[1]),kz(q[2])])}}
 export const X0=Math.floor(kx(-1840)),Z0=Math.floor(kz(-840)),WW=Math.ceil((kx(1340)-X0)/8)*8,WH=Math.ceil((kz(1680)-Z0)/8)*8;
@@ -155,3 +155,6 @@ export const inSolid=(x,z,y)=>solids.at(x,z).some(o=>{if(o.p)return y<o.y1&&inP(
 // Grünflächen aus dem Plan (für Gras in der Stadt)
 const PK=CITY.areas.filter(a=>a[0]==='p').map(([,p])=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i]);c=Math.min(c,p[i+1]);d=Math.max(d,p[i+1])}return{p,a,b,c,d}});
 export const inPark=(x,z)=>PK.some(q=>x>q.a&&x<q.b&&z>q.c&&z<q.d&&inP(q.p,x,z));
+
+// Schotterband vor den Portalen auf Gleishöhe ziehen, sonst folgt es dem Hang und macht einen Buckel
+export function gleisGlatt(g){const p=g.p||g.pos;for(let i=0;i<p.length;i+=3){let d=1e9,u=0;for(const[a,b]of[[TUNNEL.u-1,TUNNEL.a],[TUNNEL.b,TUNNEL.v+1]])for(let k=a;k<b;k++){const A=rail[k],B=rail[k+1],x=B.x-A.x,z=B.z-A.z,t=clamp(((p[i]-A.x)*x+(p[i+2]-A.z)*z)/(x*x+z*z),0,1),e=hyp(p[i]-A.x-x*t,p[i+2]-A.z-z*t);if(e<d){d=e;u=k+t}}if(d<4)p[i+1]=gleisY(u)+.08}}

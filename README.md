@@ -4,7 +4,7 @@ Ein humorvolles Open-World-Spiel in der fiktiven Region Hinnerpalz mit der Stadt
 
 **Spielen:** https://madouki.github.io/vollgas-hinnerpalz/
 
-Zehn Aufträge, fünf Straßenrennen, Flugtaxi mit Zeppelin-Finale, Fallschirmsprung und 34 Wahrzeichen zum Abstempeln und 16 Wahrzeichen-Aufgaben. Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
+Elf Aufträge, sieben Straßenrennen (eins davon der Almdorf-Galopp aus Zipflhosn Karts), Flugtaxi mit Zeppelin-Finale, Fallschirmsprung und 34 Wahrzeichen zum Abstempeln und 16 Wahrzeichen-Aufgaben. Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
 
 ## Steuerung
 
@@ -17,6 +17,7 @@ Zehn Aufträge, fünf Straßenrennen, Flugtaxi mit Zeppelin-Finale, Fallschirmsp
 | Q | Lewwerknepp werfen, in der Rakete springen, im Rennen Fundstück einsetzen |
 | B | Autoruf |
 | M | Karte |
+| V | Fotomodus |
 | R | Musik wechseln |
 
 ## Lokal starten

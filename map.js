@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {clamp,lerp,sstep,hyp,noise,rng,Hash} from './util.js';
 // Stadtplan: frei umgebaut (Straßen verlegt, gestrichen, ergänzt, umbenannt), Grundlage Kartendaten © OpenStreetMap-Mitwirkende (ODbL 1.0), aufbereitet in stadt.json
 import {XF,KC,KO,kx,kz,ikx,ikz,kp} from './util.js';
-export const CITY=await(await fetch('stadt.json?v=leise3')).json();
+export const CITY=await(await fetch('stadt.json?v=leise4')).json();
 {const fl=m=>{for(let i=0;i<m.length;i+=2){m[i]=kx(m[i]);m[i+1]=kz(m[i+1])}return m};CITY.nodes=CITY.nodes.map(kp);for(const q of CITY.roads)fl(q[6]);for(const k in CITY.spec){const q=CITY.spec[k];CITY.spec[k]=[kx(q[0]),kz(q[1]),q[2]*.88,q[3]*.88,q[4]]}CITY.trees=CITY.trees.map(kp);CITY.brunnen=CITY.brunnen.map(kp);for(const q of CITY.areas)fl(q[1]);CITY.wege.forEach(fl);CITY.gassen.forEach(fl);for(const k in CITY.mob)CITY.mob[k]=CITY.mob[k].map(kp);
  for(const b of CITY.b){fl(b[0]);const p=b[0],n=p.length/2;let x=0,z=0;for(let i=0;i<p.length;i+=2){x+=p[i]/n;z+=p[i+1]/n}const u=.955;for(let i=0;i<p.length;i+=2){p[i]=x+(p[i]-x)*u;p[i+1]=z+(p[i+1]-z)*u}const o=b[4];b[4]=[kx(o[0]),kz(o[1]),o[2]*KC*u,o[3]*KC*u,o[4]];if(b[7]?.s)b[7].s=b[7].s.map(q=>[q[0],kx(q[1]),kz(q[2])])}}
 export const X0=Math.floor(kx(-1840)),Z0=Math.floor(kz(-840)),WW=Math.ceil((kx(1340)-X0)/8)*8,WH=Math.ceil((kz(1680)-Z0)/8)*8;
@@ -79,6 +79,12 @@ function stamp(pts,hw,arrs){for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts
   for(let gx=Math.max(0,((Math.min(a.x,b.x)-R-X0)/RS)|0);gx<=Math.min(RX-1,(Math.max(a.x,b.x)+R-X0)/RS);gx++)for(let gz=Math.max(0,((Math.min(a.z,b.z)-R-Z0)/RS)|0);gz<=Math.min(RZ-1,(Math.max(a.z,b.z)+R-Z0)/RS);gz++){
     const x=X0+gx*RS,z=Z0+gz*RS,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/L,0,1),d=hyp(x-a.x-dx*t,z-a.z-dz*t)-hw,k=gz*RX+gx;for(const A of arrs)if(d<A[k])A[k]=d}}}
 for(const q of roads)stamp(q.pts,tw(q)/2,[RD,RR]);stamp(rail,3,[RR]);
+// Almdorf-Galopp: Rundkurs aus Zipflhosn Karts, fest in die Waldwiesen westlich der Stadt gelegt. C = Eckpunkte, cp(v) = Weg am Eckpunkt v, berg = [Eckpunkt, Höhe]
+const RO=RR.slice();export const ALM=(()=>{const C=[[-62,-100],[-10,-104],[45,-98],[92,-78],[116,-38],[96,-4],[48,-14],[2,-34],[-34,-14],[-14,22],[38,26],[92,34],[112,68],[78,98],[22,102],[-36,98],[-84,82],[-112,44],[-118,-6],[-112,-56],[-96,-88]].map(([x,z])=>new THREE.Vector3(-882-z*.9,0,314+x*.9)),c=new THREE.CatmullRomCurve3(C,true,'centripetal'),N=C.length,P=[];for(let i=0;i<=N*14;i++){const q=c.getPoint(i/N/14%1),l=P.at(-1);P.push({x:q.x,z:q.z,s:l?l.s+hyp(q.x-l.x,q.z-l.z):0})}
+  const L=P.at(-1).s,cp=v=>{const u=((v%N)+N)%N*14,i=u|0;return lerp(P[i].s,P[i+1].s,u-i)},a=(s,o=0)=>{s=((s%L)+L)%L;let i=1;while(i<P.length-1&&P[i].s<s)i++;const p=P[i-1],q=P[i],l=q.s-p.s||1,t=(s-p.s)/l,dx=(q.x-p.x)/l,dz=(q.z-p.z)/l;return{x:lerp(p.x,q.x,t)+dz*o,z:lerp(p.z,q.z,t)-dx*o,yaw:Math.atan2(dx,dz)}};
+  const B=[[0,0],[3.2,1],[5,4.5],[8,10],[10.6,14],[12.2,12],[13.6,8.5],[16.2,8.5],[17.2,7],[19.2,1.5],[20,0],[21,0]],berg=v=>{let i=1;while(B[i][0]<v)i++;const p=B[i-1],q=B[i];return lerp(p[1],q[1],sstep(0,1,(v-p[0])/(q[0]-p[0])))};
+  let w=null,bd=1e9;for(const q of roads){if(q.type==='bab')continue;for(const p of q.pts)for(let i=0;i<P.length;i+=4){const d=hyp(p.x-P[i].x,p.z-P[i].z);if(d<bd){bd=d;w=[{x:p.x,z:p.z},{x:P[i].x,z:P[i].z}]}}}
+  for(let i=0;i<P.length;i+=5)reserved.push([P[i].x,P[i].z,22]);for(let t=0;t<=1;t+=.05)reserved.push([lerp(w[0].x,w[1].x,t),lerp(w[0].z,w[1].z,t),7]);return{P,L,N,cp,a,berg,weg:w}})();stamp(ALM.P,5.3,[RD,RR]);stamp(ALM.weg,2.6,[RD,RR]);
 const samp=(A,x,z)=>{const u=clamp((x-X0)/RS,0,RX-1.01),v=clamp((z-Z0)/RS,0,RZ-1.01),i=u|0,j=v|0,k=j*RX+i;return lerp(lerp(A[k],A[k+1],u-i),lerp(A[k+RX],A[k+RX+1],u-i),v-j)};
 export const roadDist=(x,z)=>samp(RD,x,z),anyDist=(x,z)=>samp(RR,x,z);
 // Gelände
@@ -102,11 +108,13 @@ export const KT=tal([[-58,1006],[-100,1034],[-146,1024],[-186,1048],[-232,1060],
 export const HG=tal([[-334,-262],[-296,-272],[-256,-266],[-214,-276],[-172,-280],[-134,-270],[-96,-274]],60,21,{oben:4.2,unten:7.4}),hgD=HG.d;
 export const TS=8,TX=Math.round(WW/TS)+1,TZ=Math.round(WH/TS)+1,HM=new Float32Array(TX*TZ);
 export const HUEGEL=(x1,z1)=>{const x=ikx(x1),z=ikz(z1);const l=(a,b,v)=>clamp((v-a)/(b-a),0,1);return 4.4*Math.min(l(-288,-280,x),l(-176,-184,x),l(-252,-244,z),x<-252?l(-116,-132,z):l(-140,-148,z))};
+let almF=null;function almHoehe(x,z,h){if(!almF){almF=[];for(let i=0;i<ALM.P.length-1;i+=4){const p=ALM.P[i];almF.push([p.x,p.z,smooth(p.x,p.z)])}const n=almF.length,b=almF.map((_,i)=>{let s=0;for(let k=-9;k<=9;k++)s+=almF[(i+k+n)%n][2];return s/19});almF.forEach((q,i)=>q[2]=b[i]+ALM.berg(i*4/14))}
+  let W=0,S=0,d=1e9;for(const q of almF){const e=(q[0]-x)**2+(q[1]-z)**2;if(e<d)d=e;const w=1/((e+40)*(e+40));W+=w;S+=w*q[2]}d=Math.sqrt(d);if(d>85)return h;const o=samp(RO,x,z);return lerp(h,S/W,sstep(85,16,d)*sstep(3,45,o))}
 export function buildHeights(){for(let j=0;j<TZ;j++)for(let i=0;i<TX;i++){const x=X0+i*TS,z=Z0+j*TS;let h=smooth(x,z);
   const m=sstep(9,62,anyDist(x,z));let flat=1;for(const f of FL)flat*=sstep(f[2]*.9,f[3],hyp(x-f[0],z-f[1]));
   const city=sstep(20,150,cityD(x,z));h+=m*flat*city*(26*(noise(x/120,z/120)-.32)*(.3+.7*sstep(800,950,ikz(z)))+5*(noise(x/42,z/42)-.5));
   const dl=hyp((x-LAKE.x)*.46,z-LAKE.z)+6*noise(x/25,z/25);h-=9*sstep(LAKE.r+6,LAKE.r-18,dl)*sstep(2,14,anyDist(x,z));
-  const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*sstep(52,72,hyp(x+1141,z+74))*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));{const k=ktD(x,z);if(k&&k[0]<80){const f=lerp(KT.oben,KT.unten,k[1]/KT.L),w=sstep(38,80,k[0]),v=sstep(6,34,k[0])*(1+.25*Math.sin(k[1]*.07)),z1=Math.max(h,f+15+5*noise(x/30,z/30));h=lerp(h,lerp(lerp(f,z1,Math.min(1,v)),h,w),sstep(8,30,anyDist(x,z)))}}{const k=hgD(x,z);if(k&&k[0]<58){const f=lerp(HG.oben,HG.unten,k[1]/HG.L),w=sstep(38,58,k[0]),z1=Math.max(h,f+9+4*noise(x/26,z/26));h=lerp(h,lerp(lerp(f,z1,sstep(17,37,k[0])),h,w),sstep(6,24,anyDist(x,z)))}}HM[j*TX+i]=h+HUEGEL(x,z)}}
+  const ed=Math.min(x-X0,X0+WW-x,z-Z0,Z0+WH-z);h+=38*sstep(70,0,ed)*sstep(52,72,hyp(x+1141,z+74))*(.5+noise(x/60,z/60))*sstep(4,40,anyDist(x,z));{const k=ktD(x,z);if(k&&k[0]<80){const f=lerp(KT.oben,KT.unten,k[1]/KT.L),w=sstep(38,80,k[0]),v=sstep(6,34,k[0])*(1+.25*Math.sin(k[1]*.07)),z1=Math.max(h,f+15+5*noise(x/30,z/30));h=lerp(h,lerp(lerp(f,z1,Math.min(1,v)),h,w),sstep(8,30,anyDist(x,z)))}}{const k=hgD(x,z);if(k&&k[0]<58){const f=lerp(HG.oben,HG.unten,k[1]/HG.L),w=sstep(38,58,k[0]),z1=Math.max(h,f+9+4*noise(x/26,z/26));h=lerp(h,lerp(lerp(f,z1,sstep(17,37,k[0])),h,w),sstep(6,24,anyDist(x,z)))}}h+=HUEGEL(x,z);if(hyp(x+882,z-314)<230)h=almHoehe(x,z,h);HM[j*TX+i]=h}}
 export function H(x,z){const u=clamp((x-X0)/TS,0,TX-1.001),v=clamp((z-Z0)/TS,0,TZ-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*TX+i;
   const h00=HM[k],h10=HM[k+1],h01=HM[k+TX],h11=HM[k+TX+1];return a+b<1?h00+(h10-h00)*a+(h01-h00)*b:h11+(h01-h11)*(1-a)+(h10-h11)*(1-b)}
 export function along(e,s,off=0,dir=1){s=clamp(s,0,e.len);let i=1;while(i<e.cum.length-1&&e.cum[i]<s)i++;const a=e.pts[i-1],b=e.pts[i],L=e.cum[i]-e.cum[i-1]||1,t=(s-e.cum[i-1])/L;

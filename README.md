@@ -2,7 +2,7 @@
 
 Ein humorvolles Open-World-Spiel in der fiktiven Region Hinnerpalz mit der Stadt Kaisersleise. Dabbes, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
 
-**Spielen:** https://madouki.github.io/vollgas-westpfalz/
+**Spielen:** https://madouki.github.io/vollgas-hinnerpalz/
 
 Zehn Aufträge, fünf Straßenrennen, Flugtaxi mit Zeppelin-Finale, Fallschirmsprung und 34 Wahrzeichen zum Abstempeln und 16 Wahrzeichen-Aufgaben. Läuft direkt im Browser, ohne Installation. Am besten mit Tastatur und Maus, Touch geht auch.
 

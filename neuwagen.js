@@ -4,7 +4,7 @@ export const NSPEC={
  kompakt:{n:'Elwe Kompakt',l:4.25,w:1.8,r:.33,wb:[1.3,-1.28],acc:13,max:48,grip:6,turn:2.05,hp:120},
  limo:{n:'Elwe Direktor',l:4.76,w:1.86,r:.345,wb:[1.46,-1.4],acc:15.5,max:55,grip:6.2,turn:1.95,hp:130},
  avant:{n:'Elwe Familie',l:4.72,w:1.85,r:.345,wb:[1.45,-1.38],acc:13.6,max:50,grip:5.9,turn:1.95,hp:135},
- kasten:{n:'Hui-Zusteller',l:5.7,w:2.02,r:.36,wb:[1.86,-1.72],acc:9.6,max:39,grip:4.8,turn:1.7,hp:180}};
+ kasten:{n:'Hui-Zusteller',l:5.7,w:2.02,r:.36,wb:[1.86,-1.72],acc:9.6,max:39,grip:4.8,turn:1.7,hp:180}};NSPEC.polizei={...NSPEC.avant,n:'Streifenwagen',acc:15.6,max:52,grip:5.8,turn:2.05,hp:140};
 // Straßenbild: vor allem Silber, Grau, Schwarz und Weiß, dazwischen ein bisschen Farbe
 export const LACK=[0xb4babf,0xb4babf,0x6b7278,0x4a5056,0x1d2024,0x1d2024,0xf0f1ef,0xf0f1ef,0x24406e,0x24406e,0xa8241f,0x1f5f68,0x7d6a52,0x3d5a45];
 export const NFORM={
@@ -38,7 +38,7 @@ function flaeche(F,s,tum){const st=F.b,n=F.n,W=s.w/2,zE=st.at(-1)[0],zA=st[0][0]
     for(const[i,f]of[[0,1],[N,0]]){const r=roh2[i],m=7,cy=(r[0][1]+r[K>>1][1])/2,V=(g,j)=>g===m?i*W2+j%W2:g===0?mi:r0+(g-1)*W2+j;const mi=pos.length/3;pos.push(...mod([0,cy,r[0][2]]));const r0=pos.length/3;for(let g=1;g<m;g++)for(let j=0;j<=K;j++)pos.push(...mod([r[j][0]*g/m,cy+(r[j][1]-cy)*g/m,r[j][2]]));const tr=(a,b,c)=>f?id.push(a,b,c):id.push(a,c,b);for(let j=0;j<=K;j++){const k=(j+1)%W2;tr(mi,V(1,j),V(1,k));for(let g=1;g<m;g++){tr(V(g,j),V(g+1,j),V(g,k));tr(V(g,k),V(g+1,j),V(g+1,k))}}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex([...id,...gi]);g.computeVertexNormals();if(!wahl)return g;return[id,gi].map(ix=>{const h=g.clone();h.setIndex(ix);return h.toNonIndexed()})};
   return{seite,oben,ecke,auf,norm,stueck,rand,linie,blech,zE,zA}}
-function pkw(k,{loft}){const s=NSPEC[k],F=NFORM[k],o={},P=new Geo(),T=new Geo(),HL=new Geo(),TL=new Geo(),DL=new Geo(),W=s.w/2,DU=0x0e1012,CH=0xd9dfe2,CL=0x22252a,FU=0x15181b,limo=k==='limo',avant=k==='avant',B=flaeche(F,s,.05),top=Math.max(...F.c.map(e=>e[2])),c1=v=>()=>v;
+function pkw(k,{loft}){const s=NSPEC[k],F=NFORM[k],o={},P=new Geo(),T=new Geo(),HL=new Geo(),TL=new Geo(),DL=new Geo(),W=s.w/2,DU=0x0e1012,CH=0xd9dfe2,CL=0x22252a,FU=0x15181b,limo=k==='limo',avant=k==='avant'||k==='polizei',B=flaeche(F,s,.05),top=Math.max(...F.c.map(e=>e[2])),c1=v=>()=>v;
   P.add(B.blech(spar.an?46:92,spar.an?26:46),0xffffff);
   const flanke=(G,z0,y0,z1,y1,r,c,d=.003)=>{for(const q of[-1,1]){const a=B.seite(z0,y0),b=B.seite(z1,y1);G.beam([q*(a[0]+d),a[1],a[2]],[q*(b[0]+d),b[1],b[2]],r,c)}};
   // Kabine: Dach und Säulen aus Blech, sonst Glas
@@ -77,6 +77,7 @@ function pkw(k,{loft}){const s=NSPEC[k],F=NFORM[k],o={},P=new Geo(),T=new Geo(),
   {const yu=u=>.292+.02*Math.abs(u*2-1),yo=u=>(limo?.40:.455)-.05*Math.pow(Math.abs(u*2-1),2),b=limo?.5:.54;B.stueck(T,1,-b,b,yu,yo,.004,DU,20,4);for(const y of limo?[.33,.362]:[.325,.36,.395])B.linie(T,1,[[-b+.05,y],[b-.05,y]],.008,.005,0x3a3f44);
     for(const q of[-1,1]){const u=v=>.33+.0*v,o1=v=>lerp(.40,.475,v);B.stueck(T,1,q*.64,q*.93,u,o1,.004,DU,8,3);B.linie(limo?T:P,1,[[q*.62,.325],[q*.94,.325],[q*.95,.48]],.008,.011,limo?CH:0xffffff);for(const y of[.36,.39])B.linie(T,1,[[q*.67,y],[q*.9,y]],.008,.005,0x3a3f44)}
     B.linie(T,1,[[-1.08,.272],[1.08,.272]],.006,.022,CL)}
+  if(k==='polizei'){const band=(y0,y1,z0,z1,col,d)=>{for(let i=0;i<16;i++){const a=lerp(z0,z1,i/16),b=lerp(z0,z1,(i+1)/16);for(const q of[-1,1])for(let j=0;j<2;j++){const e=(z,y)=>{const p=B.seite(z,y);return[q*(p[0]+d),p[1],p[2]]},u=lerp(y0,y1,j/2),v=lerp(y0,y1,(j+1)/2);q>0?T.quad(e(b,u),e(a,u),e(a,v),e(b,v),col):T.quad(e(a,u),e(b,u),e(b,v),e(a,v),col)}}};band(.62,.80,-.92,.95,0x1b57c6,.007);band(.775,.80,.95,1.95,0x1b57c6,.007);band(.775,.80,-2.0,-.92,0x1b57c6,.007);band(.575,.605,-.92,.95,0xd7f02a,.007);T.box(0,top+.0,-.35,1.12,.05,.24,0,0xdfe5e8);const g=new THREE.CylinderGeometry(.07,.085,.12,16);g.translate(0,top+.08,-.35);T.add(g,0xdfe5e8)}
   // Heck
   const ty=limo?[.80,.885]:[.775,.885],h0=.34,h1=limo?1.12:1.06,tu=u=>lerp(ty[0]+.02,ty[0],u),to=u=>lerp(ty[1]-.018,ty[1]+.004,u);
   for(const q of[-1,1]){B.stueck(T,-1,q*h0,q*h1,tu,to,.006,0x1c0709,18,4);B.rand(T,-1,q*h0,q*h1,tu,to,.004,.0055,0x050607,18);const z=(f,a)=>u=>f(lerp(.06,.95,u))+a;B.stueck(TL,-1,q*lerp(h0,h1,.06),q*lerp(h0,h1,.95),z(to,-.034),z(to,-.012),.01,0xffffff,16,2);B.stueck(TL,-1,q*lerp(h0,h1,.5),q*lerp(h0,h1,.95),u=>tu(lerp(.5,.95,u))+.012,u=>tu(lerp(.5,.95,u))+.032,.01,0xffffff,10,2);B.stueck(T,-1,q*lerp(h0,h1,.12),q*lerp(h0,h1,.42),z(tu,.012),z(tu,.03),.01,0xe9e2dc,6,1);
@@ -100,7 +101,7 @@ function rad(k,r,b){const g=new Geo(),HE=0xdbe0e3,DK=0x33383c;{const m=[[.74,-.5
     else if(k==='limo')for(let i=0;i<10;i++){const w=i*.6283;if(spar.an){sp(w,.14,w,.73,.05);continue}sp(w,.14,w,.46,.05);for(const e of[-.13,.13])sp(w,.44,w+e,.73,.035)}
     else for(let i=0;i<5;i++){const w=i*1.2566;sp(w,.14,w+.12,.73,.085);sp(w+.62,.2,w+.52,.73,.034,0x9aa2a7)}
     const n=new THREE.CylinderGeometry(r*.17,r*.2,.03,18);n.rotateZ(-q*Math.PI/2);n.translate(X*.4,0,0);g.add(n,HE);const e=new THREE.CylinderGeometry(r*.06,r*.06,.012,14);e.rotateZ(Math.PI/2);e.translate(X*.4+q*.018,0,0);g.add(e,0xb3262c);if(!spar.an)for(let i=0;i<5;i++){const w=i*1.2566+.62;g.ball(...P(.41,w,.135),r*.022,0x2a2e32,1,1)}}return g.build()}
-let SW;
+NFORM.polizei=NFORM.avant;let SW;
 // Zusteller: hoher Aufbau aus demselben Blech
 function neuBauKasten(){const k='kasten',s=NSPEC[k],F=NFORM[k],o={},P=new Geo(),T=new Geo(),HL=new Geo(),TL=new Geo(),DL=new Geo(),W=s.w/2,DU=0x0e1012,CH=0xd9dfe2,CL=0x26292d,B=flaeche(F,s,.05),c1=v=>()=>v;
   // Fahrerhaus: Tür- und Windschutzscheibe aus dem Blech geschnitten

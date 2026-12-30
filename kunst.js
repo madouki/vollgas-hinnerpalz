@@ -1,4 +1,4 @@
-// Eigene Skulpturen der Spielwelt: fünfzehn Fische mit Charakter, der Gockelbrunnen und die große Funzel
+// Eigene Skulpturen der Spielwelt: fünfzehn Fische mit Charakter, der Elwedritsche-Brunnen und die große Funzel
 import * as THREE from 'three';
 const ort=(x,y,z,an,k=1)=>{const c=Math.cos(an),s=Math.sin(an);return(a,b,o=0)=>[x+(c*a+s*o)*k,y+b*k,z+(-s*a+c*o)*k]};
 const WEISS=0xfcfaf5,SCHWARZ=0x17191b,HOLZ=0x8a5a3a,GOLD=0xf2b81f;
@@ -44,23 +44,48 @@ export function fisch(g,x,y,z,an,i,k=1){const[,R,B,F,m,bei]=FISCHE[i%FISCHE.leng
   if(bei!=='zopf'){let v=null;for(let e=0;e<=8;e++){const t=(e/8-.5)*2,q=W(t*.26,1.36+t*t*.11,.66-t*t*.05);if(v)g.beam(v,q,.045*k,0xb03a3a);v=q}}
   BEI[bei]?.(g,W,k,an)}
 
-// Gockelbrunnen: Fassrunde mit Zapfhähnen, darauf ein Riesen-Dubbeglas, ganz oben kräht der Gockel
-export function gockel(g,x,y,z){const W=ort(x,y,z,.5);
-  for(let i=0;i<6;i++){const a=i*1.047,q=W(Math.cos(a)*1.75,0,Math.sin(a)*1.75);g.cyl(...q,.62,.78,.8,14,HOLZ);g.cyl(q[0],q[1]+.8,q[2],.78,.62,.8,14,HOLZ);for(const h of[.18,.74,1.3])g.cyl(q[0],q[1]+h,q[2],.8,.8,.1,14,0x4a5054);
-    const p=W(Math.cos(a)*2.5,1,Math.sin(a)*2.5),r=W(Math.cos(a)*2.9,.95,Math.sin(a)*2.9),e=W(Math.cos(a)*3.35,.1,Math.sin(a)*3.35);g.beam(p,r,.08,GOLD);g.beam([p[0],p[1],p[2]],[p[0],p[1]+.32,p[2]],.05,0xd8232f);g.beam(r,e,.075,0xd8f2ff,.05)}
-  g.cyl(x,y+1.6,z,2.1,2.1,.22,24,0xc98a64);
-  // Dubbeglas: Schorle, Tupfen, heller Rand
-  g.cyl(x,y+1.82,z,1.02,1.34,2.5,24,0xf3df7a);g.cyl(x,y+4.32,z,1.4,1.4,.22,24,0xf6fbff);g.cyl(x,y+1.8,z,1.12,1.06,.2,24,0xe8f4fa);
-  for(let r=0;r<4;r++)for(let i=0;i<12;i++){const a=(i+r%2*.5)*.5236,R=1.06+(.32*(.35+r*.6))/2.5;g.ball(x+Math.sin(a)*R,y+2.2+r*.58,z+Math.cos(a)*R,.19,0xfff6c4,1,1)}
-  // Gockel
-  const G=(a,b,o=0)=>W(a,b+4.5,o),RO=0xd8632a,DU=0x8a2f1f;for(const u of[-1,1]){g.beam(G(u*.28,0),G(u*.26,.8),.08,GOLD);for(const q of[-.22,0,.22])g.beam(G(u*.28,.05),G(u*.28+q,.03,.38),.05,GOLD,.03)}
-  g.ball(...G(0,1.3,0),.78,RO,.95,3);g.ball(...G(0,1.32,.36),.56,0xf2a83a,1,2);g.beam(G(0,1.6,.36),G(0,2.7,.62),.42,0xf2b84a,.27);g.ball(...G(0,2.85,.66),.34,0xf2b84a,1.05,2);
-  for(let i=0;i<4;i++)g.ball(...G(0,3.2+(i===1||i===2?.1:0),.92-i*.17),.14,0xe0202a,1.3,1);for(const u of[-1,1]){g.ball(...G(u*.1,2.52,.95),.11,0xe0202a,1.4,1);g.ball(...G(u*.24,2.95,.86),.1,WEISS,1,1);g.ball(...G(u*.29,2.95,.92),.05,SCHWARZ,1,0);g.ball(...G(u*.74,1.35,-.08),.42,DU,.8,2);for(let i=0;i<3;i++)g.beam(G(u*.8,1.45-i*.18,-.1),G(u*(.86-i*.03),1.1-i*.12,-.85),.13,[0x2f7a5a,DU,0xf2a83a][i],.03)}
-  g.beam(G(0,2.92,.95),G(0,3.08,1.36),.11,GOLD,.02);g.beam(G(0,2.76,.95),G(0,2.68,1.28),.09,0xd89a1a,.02);
-  const FE=[0x1f6b52,0x2f5fa0,0xd8232f,0xf2b81f,0x6a3fa0,0x2f9f8a,0xe0703a];FE.forEach((c,i)=>{const u=(i-3)*.17;let v=G(u*.5,1.5,-.55);for(let j=1;j<=6;j++){const t=j/6,q=G(u*(1+t*2.2),1.5+Math.sin(t*2.35)*(1.75-Math.abs(i-3)*.13),-.55-t*1.55);g.beam(v,q,.17-t*.05,c,.16-t*.055);v=q}});
-  // rot-weißes Halstuch und drei Küken am Beckenrand
-  g.cyl(...G(0,1.98,.44),.44,.38,.2,16,0xd8232f);g.cyl(...G(0,2.1,.46),.4,.37,.08,16,WEISS);
-  for(const a of[.4,2.3,4.6]){const p=[x+Math.sin(a)*1.9,y+1.82,z+Math.cos(a)*1.9],dx=Math.sin(a),dz=Math.cos(a);g.ball(p[0],p[1]+.22,p[2],.24,0xffd84a,.95,2);g.ball(p[0]+dx*.1,p[1]+.52,p[2]+dz*.1,.16,0xffd84a,1,1);g.beam([p[0]+dx*.22,p[1]+.52,p[2]+dz*.22],[p[0]+dx*.38,p[1]+.5,p[2]+dz*.38],.05,0xf08a1e,.01);for(const u of[-1,1])g.ball(p[0]+dx*.2+dz*u*.09,p[1]+.58,p[2]+dz*.2-dx*u*.09,.03,SCHWARZ,1,0)}}
+// Elwedritsch, eigener Entwurf: runder Vogel mit Entenschnabel, Geweih, Kulleraugen und Prachtschwanz. W liefert Punkte, k die Größe
+// F: Bauch, Rücken, Hals, Flügel, Schwanzfarben; gross: hält ein Dubbeglas hoch
+export function elwe(g,W,k,F,gross){const[BA,RU,HA,FL,...SW]=F,b=(a,h,o,r,c,sy=1,d=2)=>g.ball(...W(a,h,o),r*k,c,sy,gross?Math.min(d,r<.16?1:r<.5?2:3):r<.1?0:Math.min(d,r<.3?1:2)),s=(p,q,r,c,r2=r)=>g.beam(W(...p),W(...q),r*k,c,r2*k),OR=0xf39a1e;
+  const zug=(P,r,c,r2=r)=>{if(!gross&&P.length>4)P=P.filter((_,i)=>i%2===0);for(let i=1;i<P.length;i++){const a=(i-1)/(P.length-1),e=i/(P.length-1);s(P[i-1],P[i],r+(r2-r)*a,c,r+(r2-r)*e);if(gross&&i<P.length-1&&r>.1)b(...P[i],r+(r2-r)*e,c,1,1)}};
+  // Beine mit Schwimmhäuten
+  for(const u of[-1,1]){s([u*.3,.1,0],[u*.28,.75,0],.085,OR);b(u*.3,.1,.04,.12,OR,.7,1);for(const q of[-1,0,1]){s([u*.3,.07,.05],[u*.3+q*.24,.05,.5],.055,OR,.04);if(q<1){const p=W(u*.3,.08,.05),e=W(u*.3+q*.24,.05,.5),f=W(u*.3+(q+1)*.24,.05,.5);g.tri(p,e,f,0xffb84a);g.tri(p,f,e,0xffb84a)}}}
+  // Rumpf, heller Bauch mit Federschuppen, Hals
+  b(0,1.35,-.08,.82,RU,.98,3);b(0,1.28,.16,.7,BA,.98,3);if(gross)for(let r=0;r<4;r++)for(let i=0;i<5-r%2;i++){const a=(i-(4-r%2)/2)*.3,h=1.66-r*.22,o=.16+Math.sqrt(Math.max(.02,.49-a*a-(h-1.28)**2));b(a,h,o,.075,r%2?FL:HA,.75,1)}
+  zug([[0,1.8,.12],[0,2.15,.24],[0,2.5,.34],[0,2.85,.4]],.44,HA,.3);for(let i=0;i<9;i++){const a=i*.698;b(Math.sin(a)*.42,1.95,.2+Math.cos(a)*.42,.15,i%2?0xffffff:0xd8232f,.8,1)}
+  // Kopf, breiter Entenschnabel mit Grinsen, Backen, Augen
+  b(0,3.1,.42,.42,HA,1.02,3);b(0,3.0,.86,.2,OR,.5,2);for(const u of[-1,1])b(u*.12,2.98,.98,.19,OR,.42,2);b(0,2.95,1.1,.2,OR,.4,2);b(0,2.85,.95,.2,0xd87a12,.35,2);for(const u of[-1,1]){b(u*.07,3.06,1.02,.025,0x8a4a0a,1,0);b(u*.2,3.28,.68,.17,0xffffff,1.15,2);b(u*.18,3.28,.82,.08,SCHWARZ,1.2,1);b(u*.18+.03,3.33,.885,.028,0xffffff,1,0);b(u*.34,3,.66,.1,0xff8f8f,.7,1);s([u*.08,3.55,.72],[u*.34,3.5,.66],.035,RU,.02)}
+  // Geweih mit runden Enden
+  for(const u of[-1,1]){zug([[u*.16,3.42,.36],[u*.36,3.78,.3],[u*.66,4.02,.26],[u*.86,4.38,.3]],.085,0xe8cf9a,.05);zug([[u*.38,3.8,.3],[u*.32,4.12,.36],[u*.4,4.36,.42]],.06,0xe8cf9a,.045);zug([[u*.66,4.02,.26],[u*1,4.06,.3],[u*1.18,4.22,.36]],.055,0xe8cf9a,.04);for(const e of[[.86,4.38,.3],[.4,4.36,.42],[1.18,4.22,.36]])b(u*e[0],e[1],e[2],.065,0xfff0cc,1,1)}
+  // Schopf
+  for(let i=0;i<3;i++)zug([[0,3.48,.34-i*.1],[(i-1)*.08,3.72,.22-i*.12],[(i-1)*.14,3.84,.02-i*.14]],.07,SW[i%SW.length],.03);
+  // Flügel: links in die Hüfte, rechts hoch mit Glas oder ausgebreitet
+  const feder=(P,n,c)=>{for(let i=0;i<n;i++){const t=i/(n-1),q=P(t);zug(q,.13-t*.03,c[i%c.length],.05)}};
+  feder(t=>[[-.7,1.72,-.02],[-1.02-t*.1,1.42-t*.2,.08],[-1.0+t*.12,1.02-t*.24,.28-t*.2]],4,[FL,RU,FL]);
+  if(gross){zug([[.68,1.75,.05],[1.12,2.0,.2],[1.36,2.5,.32],[1.4,2.9,.36]],.18,FL,.13);for(let i=0;i<4;i++)zug([[1.0+i*.11,1.95+i*.2,.14+i*.03],[1.28+i*.1,1.66+i*.23,.02],[1.42+i*.09,1.42+i*.28,-.12]],.1,i%2?RU:SW[1],.035);
+    for(const q of[-.13,0,.13])s([1.4+q,2.88,.38],[1.4+q*1.6,3.14,.56],.07,FL,.05);const G=W(1.42,3.0,.4);g.cyl(...G,.2*k,.29*k,.74*k,18,0xf6e27a);g.cyl(G[0],G[1]+.74*k,G[2],.31*k,.31*k,.1*k,18,0xffffff);for(let r=0;r<3;r++)for(let i=0;i<8;i++){const a=(i+r%2*.5)*.785,R=(.225+r*.03)*k;g.ball(G[0]+Math.sin(a)*R,G[1]+(.13+r*.21)*k,G[2]+Math.cos(a)*R,.05*k,0xfff6c4,1,0)}}
+  else feder(t=>[[.7,1.72,-.02],[1.02+t*.1,1.42-t*.2,.08],[1.0-t*.12,1.02-t*.24,.28-t*.2]],4,[FL,RU,FL]);
+  // Prachtschwanz: Fächer aus geschwungenen Federn mit Augenflecken
+  for(let i=0;i<9;i++){const u=(i-4)*.2,h=1.75-Math.abs(i-4)*.14,c=SW[i%SW.length];const P=[];for(let j=0;j<=6;j++){const q=j/6;P.push([u*(.6+q*2.6),1.45+Math.sin(q*1.9)*h,-.55-q*1.15+q*q*.25])}zug(P,.12,c,.09);const e=P[6];b(...e,.2,c,1,2);b(e[0],e[1],e[2]+.1,.12,0xffd84a,1,1);b(e[0],e[1],e[2]+.18,.065,0x2f5fa0,1,1)}}
+
+export const BUNT=[[0xffe2a0,0x1f8f7a,0x2fb59a,0x17705f,0xe0452a,0xf7b81a,0x2f6fc0,0x8a4ac0,0x2fb59a],[0xfff0d8,0xd8583a,0xf08a4a,0xb03a28,0xf7c81a,0x2f8fd0,0xe0452a],[0xf4eaff,0x7a4ac0,0xa070e0,0x5a30a0,0xff8ab0,0xf7c81a,0x4ad0c0],[0xeaf6ff,0x2f6fc0,0x5a9ae8,0x1f4f98,0xf08a1e,0xffe05a,0xe0452a],[0xfff6d0,0xd89a1a,0xf7c84a,0xa8700a,0x3fa060,0xe0452a,0x2f8fd0]];
+// Elwedritsche-Brunnen: Fassrunde mit Zapfhähnen, Muschelschale mit Überlauf, obendrauf die große Elwedritsch, vier Kleine speien vom Rand
+export function elwebrunnen(g,x,y,z){const W=ort(x,y,z,.35),SA=0xd9a888,HE=0xf2d8c0,WA=0x9fe4f4,rund=(a,r,h)=>[x+Math.sin(a)*r,y+h,z+Math.cos(a)*r],bogen=(p,q,h,r,n=6)=>{let v=p;for(let i=1;i<=n;i++){const t=i/n,e=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t+Math.sin(t*Math.PI)*h,p[2]+(q[2]-p[2])*t];g.beam(v,e,r*(1-t*.25),0xd8f6ff,r*(1-(t+1/n)*.25));v=e}for(let i=0;i<5;i++){const a=i*1.257;g.ball(q[0]+Math.sin(a)*.2,q[1]+.05,q[2]+Math.cos(a)*.2,.1,0xffffff,.6,0)}};
+  // Beckenrand: heller Kranz mit Blumenkästen
+  for(let i=0;i<32;i++){const a=i/32*6.2832,e=a+.1964;g.beam(rund(a,5.42,.7),rund(e,5.42,.7),.2,HE)}
+  for(let i=0;i<8;i++){const a=i*.7854+.39;for(let j=-3;j<=3;j++){const p=rund(a+j*.055,5.5,.92);g.ball(...p,.2,0x3f8f3a,.8,0);g.ball(p[0],p[1]+.16,p[2],.13,[0xe0355a,0xffffff,0xf7c81a,0xe06ac0][(i+j+8)%4],1,0)}}
+  // Fässer mit Zapfhähnen
+  for(let i=0;i<6;i++){const a=i*1.047,q=rund(a,1.7,0);g.cyl(...q,.6,.76,.75,16,HOLZ);g.cyl(q[0],q[1]+.75,q[2],.76,.6,.75,16,HOLZ);for(const h of[.16,.7,1.24])g.cyl(q[0],q[1]+h,q[2],.78,.78,.09,16,0xc9962a);const p=rund(a,2.42,.98),r=rund(a,2.8,.94);g.beam(p,r,.08,GOLD);g.beam(p,[p[0],p[1]+.3,p[2]],.05,0xd8232f);g.ball(p[0],p[1]+.34,p[2],.09,0xd8232f,1,1);bogen(r,rund(a,3.35,.52),.12,.07,3)}
+  // Muschelschale mit Wasserspiegel und Überlauf
+  g.cyl(x,y+1.5,z,1.2,2.5,.7,28,SA);g.cyl(x,y+2.2,z,2.62,2.62,.14,28,HE);for(let i=0;i<20;i++){const a=i*.31416;g.beam(rund(a,1.24,1.55),rund(a,2.52,2.2),.1,HE,.13);g.ball(...rund(a,2.62,2.3),.2,HE,.75,1)}g.cyl(x,y+2.34,z,2.36,2.36,.04,28,WA);
+  for(let i=0;i<10;i++){const a=i*.6283+.157;bogen(rund(a,2.6,2.36),rund(a,3.7,.52),.35,.06,4)}
+  // Sockel und große Elwedritsch
+  g.cyl(x,y+2.3,z,1.15,.95,.5,20,SA);g.cyl(x,y+2.8,z,1.12,1.12,.16,24,GOLD);for(let i=0;i<12;i++)g.ball(...rund(i*.5236,1.1,2.88),.1,0xd8232f,1,1);
+  const V=(a,b,o=0)=>W(a*1.15,2.96+b*1.15,o*1.15);elwe(g,V,1.15,BUNT[0],true);
+  // das Dubbeglas läuft über
+  for(const[a,o]of[[1.9,.9],[2.15,.1],[1.5,1.25]])bogen(V(1.42+(a-1.42)*.25,3.78,.4+(o-.4)*.25),W(a,2.4,o),.25,.06,8);
+  // vier Kleine auf dem Rand speien in die Schale
+  for(let i=0;i<4;i++){const a=i*1.5708+.785,p=rund(a,5.42,.86),an=a+Math.PI,K=ort(p[0],p[1],p[2],an,.42);g.cyl(p[0],p[1]-.1,p[2],.44,.36,.14,14,SA);elwe(g,K,.42,BUNT[i+1]);bogen(K(0,2.95,1.28),rund(a,2,2.4),1.15,.06,10)}}
 
 // Funzel: große Handlaterne mit Kerze, mitten im Wasser
 export function funzel(g,x,y,z){const E=0x2f3a40;g.cyl(x,y,z,1.0,.8,.5,8,0xd2cabb);g.cyl(x,y+.5,z,.3,.22,2.7,10,E);g.cyl(x,y+3.2,z,.5,1.25,.35,8,E);g.cyl(x,y+3.55,z,1.25,1.25,.14,8,GOLD);

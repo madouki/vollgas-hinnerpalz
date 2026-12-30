@@ -1,5 +1,5 @@
 // Kaisersleiser Innenstadt: Wahrzeichen an ihren Plätzen, frei nachempfunden
-import {gockel} from './kunst.js';
+import {elwebrunnen} from './kunst.js';
 import * as VT from './viertel.js';import * as BT from './bauten.js';import {mehr} from './orte2.js';
 import {XF,KC,kx,kz,kp} from './util.js';import {marien} from './marien.js';
 import {CITY,tw,solids,anyDist,WX,WZ,LM,nodes,edges,along,inSolid,inRect,rects,reserved,roadDist,addSolid,roads,TYPES} from './map.js';
@@ -86,8 +86,8 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
   XF.set(66,-33,kx(66.7),kz(-129.3),.3,.85);pool(66,-33,3.2,0x9a5a4c);y=H(66,-33);f=B('flat',66,-33);f.cyl(66,y,-33,.8,.5,.7,10,0x2c3030);f.cyl(66,y+.7,-33,.22,.22,3.6,10,0x2c3030);f.cyl(66,y+1.7,-33,.4,1.45,.35,18,0x343a3a);f.cyl(66,y+3,-33,.3,.85,.28,16,0x343a3a);f.cyl(66,y+4.1,-33,.12,.45,.2,12,0x343a3a);f.ball(66,y+4.5,-33,.16,0x2c3030,1.4,1);for(let i=0;i<8;i++){const a=i/8*6.2832;f.beam([66+Math.cos(a)*1.4,y+2.05,-33+Math.sin(a)*1.4],[66+Math.cos(a)*1.6,y+.6,-33+Math.sin(a)*1.6],.025,0xcfeaf4)}for(let i=0;i<3;i++){const a=i*2.09,X=66+Math.cos(a)*1.4,Z=-33+Math.sin(a)*1.4;f.ball(X,y+.75,Z,.32,0xffffff,.7,1);f.beam([X,y+.8,Z],[X+Math.cos(a)*.4,y+1.35,Z+Math.sin(a)*.4],.07,0xffffff);f.ball(X+Math.cos(a)*.45,y+1.4,Z+Math.sin(a)*.45,.11,0xffffff,1,1)}
   for(const[a,b]of[[44,-32],[52,-33],[80,-37],[86,-44]])cafe(a,b,[0xb8282b,0xf8f3e8,0x2f7a4f,0xe2a72e][a%4]);tree(43,-40);tree(82,-52);tree(74,-31,.8);
   at('brunnen');
-  // Meenzer Tor: Gockelbrunnen, eigener Entwurf
-  [x,z]=DES.brunnen;pool(x,z,5.4,SAND);y=H(x,z);f=B('flat',x,z);gockel(f,x,y,z);
+  // Meenzer Tor: Elwedritsche-Brunnen, eigener Entwurf
+  [x,z]=DES.brunnen;pool(x,z,5.4,SAND);y=H(x,z);f=B('flat',x,z);elwebrunnen(f,x,y,z);for(let i=0;i<6;i++){const a=i*1.047+.5,q=XF.p(x+Math.sin(a)*3.6,z+Math.cos(a)*3.6);world.lamps.push([q[0],y+1.1,q[1],3])}
   XF.on=false;for(const[a,b]of CITY.brunnen)if(Math.hypot(a-124.75,b-38.8)>3&&Math.hypot(a-kx(66.7),b-kz(-129.3))>3&&Math.hypot(a-kx(-222),b-kz(-58))>3){pool(a,b,1.9);y=H(a,b);f=B('flat',a,b);f.cyl(a,y,b,.3,.24,1.7,8,0xb9aa98);f.ball(a,y+1.9,b,.42,0xe4f4fa,.7,1)}
   at('union');
   // Eintrachtskirche-Eck, Museum mit Freitreppe

@@ -1,4 +1,5 @@
-// Kronenlauter Innenstadt: Wahrzeichen an ihren Plätzen, frei nachempfunden
+// Kaisersleiser Innenstadt: Wahrzeichen an ihren Plätzen, frei nachempfunden
+import {gockel} from './kunst.js';
 import * as VT from './viertel.js';import * as BT from './bauten.js';import {mehr} from './orte2.js';
 import {XF,KC,kx,kz,kp} from './util.js';import {marien} from './marien.js';
 import {CITY,tw,solids,anyDist,WX,WZ,LM,nodes,edges,along,inSolid,inRect,rects,reserved,roadDist,addSolid,roads,TYPES} from './map.js';
@@ -29,7 +30,7 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
   // Gläserne Rotunde am Eingang des Einkaufszentrums (der Rest folgt dem echten Grundriss)
   XF.on=false;[x,z]=LM.mall;f=B('flat',x,z);y=H(x,z)-.2;{const gl=B('glas',x,z);gl.cyl(x,y,z,11,11,20,30,0xffffff);addSolid(x,z,18,18,0,21);addSolid(x,z,18,18,.785,21);for(let i=0;i<5;i++)f.cyl(x,y+i*4.8,z,11.25,11.25,.35,30,0xdfe5e8);f.cyl(x,y+20,z,12.6,12.6,.8,30,0xf4efe4);f.cyl(x,y+20.8,z,8,0,2.6,30,0x9fc4d4);for(let i=0;i<30;i+=2){const a=i/30*6.283;f.beam([x+Math.sin(a)*11.1,y,z+Math.cos(a)*11.1],[x+Math.sin(a)*11.1,y+20,z+Math.cos(a)*11.1],.1,0xdfe5e8)}const WR=(()=>{const q=[];for(let i=0;i<64;i++){const w=i/64*6.2832;q.push([roadDist(x+Math.sin(w)*17,z+Math.cos(w)*17)+roadDist(x+Math.sin(w)*22,z+Math.cos(w)*22),w])}q.sort((p,o)=>p[0]-o[0]);const e=q[0][1],n=q.find(p=>Math.cos(p[1]-e)<-.2);return[e,n?n[1]:e+Math.PI]})();for(const a of WR){const s=Math.sin(a),c=Math.cos(a),P=(u,h,o)=>[x+s*o+c*u,y+h,z+c*o-s*u];
      // großes K mittig auf dem Glasrund, darunter Schriftband, Vordach und Drehtüren
-     for(const[o,r,k]of[[11.9,.62,0xffffff],[12.25,.44,0xd8232f]]){f.beam(P(-1.7,8.6,o),P(-1.7,15.4,o),r,k);f.beam(P(-1.5,11.7,o),P(2,15.3,o),r,k);f.beam(P(-.7,12.4,o),P(2.2,8.7,o),r,k)}sign(x+s*11.75,y+6.5,z+c*11.75,11,1.5,a,'K WIE KRONENLAUTERN','#d8232f','#fff');
+     for(const[o,r,k]of[[11.9,.62,0xffffff],[12.25,.44,0xd8232f]]){f.beam(P(-1.7,8.6,o),P(-1.7,15.4,o),r,k);f.beam(P(-1.5,11.7,o),P(2,15.3,o),r,k);f.beam(P(-.7,12.4,o),P(2.2,8.7,o),r,k)}sign(x+s*11.75,y+6.5,z+c*11.75,11,1.5,a,'K WIE KAISERSLEISE','#d8232f','#fff');
      f.box(x+s*12,y+4.7,z+c*12,13,.35,4.4,a,0xe9edef);f.box(x+s*14.1,y+4.55,z+c*14.1,13,.6,.18,a,0xd8232f);for(const u of[-5.4,5.4])f.beam(P(u,0,13.6),P(u,4.7,13.6),.16,0xc9ced1);f.box(x+s*10.9,y+.2,z+c*10.9,8.4,4.2,.8,a,0x18262f);for(const u of[-2.6,0,2.6]){f.cyl(...P(u,.2,11.2),1.05,1.05,3.2,12,0x9fc4d4);f.cyl(...P(u,3.4,11.2),1.15,1.15,.25,12,0xdfe5e8)}for(let i=0;i<7;i++){const q=P(-5.4+i*1.8,4.62,13);f.ball(...q,.12,0xfff3cf,.6,0);world.lamps.push([q[0],q[1]-.3,q[2],2.4])}}
     for(let i=0;i<6;i++){const q=i*1.0472;f.beam([x+Math.sin(q)*12.4,y+20.8,z+Math.cos(q)*12.4],[x+Math.sin(q)*12.4,y+24.6,z+Math.cos(q)*12.4],.07,0xdfe5e8);f.box(x+Math.sin(q)*12.4+.7,y+23,z+Math.cos(q)*12.4,1.4,1.4,.05,0,i%2?0xd8232f:0xffffff)}}
   at('frucht');
@@ -85,8 +86,8 @@ export function buildCity({solidBox,B,sign,H:H0,world}){let x,z,y,f;const H=(x,z
   XF.set(66,-33,kx(66.7),kz(-129.3),.3,.85);pool(66,-33,3.2,0x9a5a4c);y=H(66,-33);f=B('flat',66,-33);f.cyl(66,y,-33,.8,.5,.7,10,0x2c3030);f.cyl(66,y+.7,-33,.22,.22,3.6,10,0x2c3030);f.cyl(66,y+1.7,-33,.4,1.45,.35,18,0x343a3a);f.cyl(66,y+3,-33,.3,.85,.28,16,0x343a3a);f.cyl(66,y+4.1,-33,.12,.45,.2,12,0x343a3a);f.ball(66,y+4.5,-33,.16,0x2c3030,1.4,1);for(let i=0;i<8;i++){const a=i/8*6.2832;f.beam([66+Math.cos(a)*1.4,y+2.05,-33+Math.sin(a)*1.4],[66+Math.cos(a)*1.6,y+.6,-33+Math.sin(a)*1.6],.025,0xcfeaf4)}for(let i=0;i<3;i++){const a=i*2.09,X=66+Math.cos(a)*1.4,Z=-33+Math.sin(a)*1.4;f.ball(X,y+.75,Z,.32,0xffffff,.7,1);f.beam([X,y+.8,Z],[X+Math.cos(a)*.4,y+1.35,Z+Math.sin(a)*.4],.07,0xffffff);f.ball(X+Math.cos(a)*.45,y+1.4,Z+Math.sin(a)*.45,.11,0xffffff,1,1)}
   for(const[a,b]of[[44,-32],[52,-33],[80,-37],[86,-44]])cafe(a,b,[0xb8282b,0xf8f3e8,0x2f7a4f,0xe2a72e][a%4]);tree(43,-40);tree(82,-52);tree(74,-31,.8);
   at('brunnen');
-  // Meenzer Tor: eigener Kronenbrunnen mit Elwetritsch
-  [x,z]=DES.brunnen;pool(x,z,5.4,SAND);y=H(x,z);f=B('flat',x,z);f.cyl(x,y,z,2.6,2.1,1.5,10,SAND);f.cyl(x,y+1.5,z,1.5,1.7,.6,14,0xd9a83a);for(let i=0;i<8;i++){const a=i/8*6.283;f.cyl(x+Math.cos(a)*1.55,y+2.1,z+Math.sin(a)*1.55,.24,0,.9,6,0xd9a83a);f.ball(x+Math.cos(a)*1.55,y+3.05,z+Math.sin(a)*1.55,.13,0xc92a3a,1,1)}f.ball(x,y+3.1,z,.8,0x6d8a62,.9,2);f.beam([x,y+3.4,z+.4],[x,y+4.6,z+.8],.24,0x6d8a62,.16);f.ball(x,y+4.8,z+.86,.34,0x6d8a62,1,2);f.beam([x,y+4.8,z+1.1],[x,y+4.6,z+1.6],.1,0xd9a83a,.02);for(const q of[-1,1]){f.beam([x+q*.15,y+5,z+.8],[x+q*.6,y+5.7,z+.6],.06,0xd9a83a,.03);f.beam([x+q*.6,y+3.3,z],[x+q*1.3,y+3.9,z-.5],.24,0x59755a,.06)}for(let i=0;i<4;i++){const a=i*1.57+.78;f.beam([x+Math.cos(a)*3.6,y+.4,z+Math.sin(a)*3.6],[x+Math.cos(a)*4.4,y+1.3,z+Math.sin(a)*4.4],.3,0x7d8f7a,.12)}
+  // Meenzer Tor: Gockelbrunnen, eigener Entwurf
+  [x,z]=DES.brunnen;pool(x,z,5.4,SAND);y=H(x,z);f=B('flat',x,z);gockel(f,x,y,z);
   XF.on=false;for(const[a,b]of CITY.brunnen)if(Math.hypot(a-124.75,b-38.8)>3&&Math.hypot(a-kx(66.7),b-kz(-129.3))>3&&Math.hypot(a-kx(-222),b-kz(-58))>3){pool(a,b,1.9);y=H(a,b);f=B('flat',a,b);f.cyl(a,y,b,.3,.24,1.7,8,0xb9aa98);f.ball(a,y+1.9,b,.42,0xe4f4fa,.7,1)}
   at('union');
   // Eintrachtskirche-Eck, Museum mit Freitreppe

@@ -1,4 +1,5 @@
 // Kirchen, Kronengalerie, Uni, Klinikum, Justizzentrum und Volksbängl nach echten Fotos und dem Stadtplan, eigene vereinfachte Formen
+import {fisch as fischfigur} from './kunst.js';
 import {Geo,XF} from './util.js';import {ware} from './ware.js';import {LM,H as HW,addSolid,anyDist,inSolid,roadDist,nodes} from './map.js';
 const SLATE=0x4d5563,GOLD=0xe2b84a,PT=Math.PI/2;
 let f,Q,D,K;
@@ -144,8 +145,8 @@ export function klinik(k,x,z,q0){K=k;const{solidBox,B,sign,tree,bench,world}=K,{
   // Pavillons im Park, parallel gestellt
   for(const[a,b]of[[-24,24],[-9,24]]){const X=x+a,Z=z+b;if([[5,8],[-5,8],[5,-8],[-5,-8],[0,0]].some(([u,v])=>inSolid(X+u,Z+v,HW(X,Z)+1)||anyDist(X+u,Z+v)<.8))continue;const[y,h]=band(X,Z,9,14,2,W);D.gable(X,h,Z,14.6,2.2,10,PT,0x9a4a38,W,.4);sign(X,y+3.9,Z+7.4,5,.7,0,a<-20?'HAUS 18':'HAUS 17','#c5302b','#fff')}
   // Park: Wege, Pflasterfisch mit Pflaster, Bäume, Bänke
-  weg([[x+6,z+2],[x+6,z+22]],3.4,0xcfc4ae);weg([[x-28,z+15.5],[x+8,z+15.5]],2.6,0xcfc4ae);{const X=x+1.5,Z=z+20.5,y=HW(X,Z);f.box(X,y,Z,1.6,.8,1.2,0,0xb9b2a6);f.ball(X,y+1.75,Z,1.05,0x2f9fd0,.72,2);for(const q of[-1,1]){f.tri([X-.9,y+1.75,Z],[X-1.9,y+2.5,Z+q*.2],[X-1.9,y+1,Z],0xf7c21a);f.tri([X-1.9,y+2.5,Z],[X-.9,y+1.75,Z],[X-1.9,y+1,Z+q*.2],0xf7c21a);f.ball(X+.62,y+1.95,Z+q*.6,.2,0xffffff,1,1);f.ball(X+.72,y+1.96,Z+q*.72,.1,0x17191b,1,0);f.box(X-.1,y+1.6,Z+q*.98,.8,.26,.06,.5*q,0xf0c9a0)}for(let i=0;i<6;i++)f.ball(X-.6+(i%3)*.4,y+1.4+(i>2?.6:0),Z+.85,.12,[0xe0452a,0xf7c21a,0x3f9a5a][i%3],1,0);addSolid(X,Z,2,1.6,0,2.6)}
-  beet(x+11,z+4,1.8);for(const[a,b]of[[-30,14],[-16,17],[9,14],[-2,29],[30,24],[13,24]])if(!inSolid(x+a,z+b,HW(x+a,z+b)+1)&&anyDist(x+a,z+b)>1)tree(x+a,z+b,1);for(const[a,b]of[[3.6,8],[3.6,12],[8.4,8]])bench(x+a,z+b,PT);for(const[a,b]of[[2,3],[-14,15],[9.4,19]])lampe(x+a,z+b);tafel(x-12,z+11,8,'WESTHAIN-KLINIKUM',0,'#ffffff','#c5302b');
+  weg([[x+6,z+2],[x+6,z+22]],3.4,0xcfc4ae);weg([[x-28,z+15.5],[x+8,z+15.5]],2.6,0xcfc4ae);{const X=x+1.5,Z=z+20.5,y=HW(X,Z);fischfigur(f,X,y,Z,0,5,1.3);addSolid(X,Z,2,1.6,0,2.6)}
+  beet(x+11,z+4,1.8);for(const[a,b]of[[-30,14],[-16,17],[9,14],[-2,29],[30,24],[13,24]])if(!inSolid(x+a,z+b,HW(x+a,z+b)+1)&&anyDist(x+a,z+b)>1)tree(x+a,z+b,1);for(const[a,b]of[[3.6,8],[3.6,12],[8.4,8]])bench(x+a,z+b,PT);for(const[a,b]of[[2,3],[-14,15],[9.4,19]])lampe(x+a,z+b);tafel(x-12,z+11,8,'HINNERPALZ-KLINIKUM',0,'#ffffff','#c5302b');
 }
 
 // ===== Volksbängl: Eckhaus aus rotem Sandstein und gelbem Klinker mit großer Kupferkuppel =====
@@ -269,7 +270,7 @@ export function stand(k,X,Z,i,a,wort){K=k;const{B,sign}=K;f=B('flat',X,Z);const 
 }
 export const pagode=(k,X,Z,a,c=0xf6f4ee,R=2.4,h=2.4)=>{K=k;f=K.B('flat',X,Z);const y=HW(X,Z)+.05,co=Math.cos(a),s=Math.sin(a),P=(u,h,v)=>[X+co*u+s*v,y+h,Z-s*u+co*v],E=[[-R,-R],[R,-R],[R,R],[-R,R]];for(let i=0;i<4;i++){const[A,B]=[E[i],E[(i+1)%4]];f.beam(P(A[0],0,A[1]),P(A[0],h,A[1]),.05,0xd9dde0);let l=1,z0=h;for(const[t,g]of[[.55,h+.55],[.22,h+1.5],[.03,h+2.5]]){const p=P(A[0]*l,z0,A[1]*l),q=P(B[0]*l,z0,B[1]*l),r=P(B[0]*t,g,B[1]*t),w=P(A[0]*t,g,A[1]*t);f.quad(p,q,r,w,c);f.quad(q,p,w,r,c);l=t;z0=g}for(let j=0;j<6;j++){const u=j/6,v=(j+1)/6,m=(u+v)/2,L=(t,g)=>P(A[0]+(B[0]-A[0])*t,g,A[1]+(B[1]-A[1])*t);f.tri(L(u,h),L(m,h-.4),L(v,h),c);f.tri(L(v,h),L(m,h-.4),L(u,h),c)}}f.beam(P(0,h+2.4,0),P(0,h+2.9,0),.04,0xd9dde0);addSolid(X,Z,R*1.7,.4,a,2)};
 
-// ===== Kronenlauter Kerwe: Gassen mit Budenzeilen, Biergartenallee und Lichterbögen =====
+// ===== Kaisersleiser Kerwe: Gassen mit Budenzeilen, Biergartenallee und Lichterbögen =====
 export function kerwe(k,x,z){K=k;const{B,sign,solidBox,world}=K,COL=[0xe0342a,0xf7c21a,0x2f8fd0,0x43a857,0xe46aa0,0xf08a1e],frei=(X,Z,r)=>{for(let i=0;i<8;i++)if(inSolid(X+Math.sin(i*.785)*r,Z+Math.cos(i*.785)*r,HW(X,Z)+1))return false;return!inSolid(X,Z,HW(X,Z)+1)&&anyDist(X,Z)>r+.5};f=B('flat',x,z);
   // Budenzeile gegenüber: bemalte Blende mit Lauflichtern, Zelt- und Spitzdach im Wechsel
   const bude=(X,Z,a,i,t,art)=>{if(!frei(X,Z,2.2))return;f=B('flat',X,Z);const y=solidBox('flat',X,Z,5,2.9,2.8,a,0xfff3dc)+.4,s=Math.sin(a),c=Math.cos(a),P=(u,h,v)=>[X+c*u+s*v,y+h,Z-s*u+c*v],q=COL[i%6],bx=(u,h,v,w,hh,d,kk)=>{const p=P(u,h,v);f.box(p[0],p[1],p[2],w,hh,d,a,kk)};bx(0,.9,1.42,4.3,1.35,.1,0x2c2420);bx(0,.72,1.7,4.8,.14,.7,0xb0793b);bx(0,-.3,1.44,5.05,1.05,.08,q);for(let j=0;j<6;j++)bx(-2+j*.8,-.2,1.5,.4,.85,.04,0xfff3dc);bx(0,2.5,1.5,5.6,1.35,.22,q);bx(0,2.62,1.62,5.3,1.1,.06,0x23211f);const p=P(0,3.17,1.67);sign(p[0],p[1],p[2],5,.86,a,t,'#23211f','#ffd83a');for(let j=0;j<13;j++)for(const h of[2.46,3.88]){const b=P(-2.76+j*.46,h,1.64);f.ball(...b,.09,j%2?0xfff0b0:0xffb02a,1,0)}

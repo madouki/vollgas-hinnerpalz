@@ -1,9 +1,9 @@
-// Karte von Westhain (stark verkleinert): Straßennetz, Gelände, Orte
+// Karte der Hinnerpalz (stark verkleinert): Straßennetz, Gelände, Orte
 import * as THREE from 'three';
 import {clamp,lerp,sstep,hyp,noise,rng,Hash} from './util.js';
 // Stadtplan: frei umgebaut (Straßen verlegt, gestrichen, ergänzt, umbenannt), Grundlage Kartendaten © OpenStreetMap-Mitwirkende (ODbL 1.0), aufbereitet in stadt.json
 import {XF,KC,KO,kx,kz,ikx,ikz,kp} from './util.js';
-export const CITY=await(await fetch('stadt.json?v=westhain3')).json();
+export const CITY=await(await fetch('stadt.json?v=leise1')).json();
 {const fl=m=>{for(let i=0;i<m.length;i+=2){m[i]=kx(m[i]);m[i+1]=kz(m[i+1])}return m};CITY.nodes=CITY.nodes.map(kp);for(const q of CITY.roads)fl(q[6]);for(const k in CITY.spec){const q=CITY.spec[k];CITY.spec[k]=[kx(q[0]),kz(q[1]),q[2]*.88,q[3]*.88,q[4]]}CITY.trees=CITY.trees.map(kp);CITY.brunnen=CITY.brunnen.map(kp);for(const q of CITY.areas)fl(q[1]);CITY.wege.forEach(fl);CITY.gassen.forEach(fl);for(const k in CITY.mob)CITY.mob[k]=CITY.mob[k].map(kp);
  for(const b of CITY.b){fl(b[0]);const p=b[0],n=p.length/2;let x=0,z=0;for(let i=0;i<p.length;i+=2){x+=p[i]/n;z+=p[i+1]/n}const u=.955;for(let i=0;i<p.length;i+=2){p[i]=x+(p[i]-x)*u;p[i+1]=z+(p[i+1]-z)*u}const o=b[4];b[4]=[kx(o[0]),kz(o[1]),o[2]*KC*u,o[3]*KC*u,o[4]];if(b[7]?.s)b[7].s=b[7].s.map(q=>[q[0],kx(q[1]),kz(q[2])])}}
 export const X0=Math.floor(kx(-1840)),Z0=Math.floor(kz(-840)),WW=Math.ceil((kx(1340)-X0)/8)*8,WH=Math.ceil((kz(1680)-Z0)/8)*8;
@@ -15,11 +15,11 @@ const r=rng(77);
 export const TYPES={bab:{w:22,v:33,lane:[4.6,8.4]},b:{w:10,v:20,lane:[2.5]},city:{w:11,v:12,lane:[2.8],walk:3},fuzo:{w:9,v:5,lane:[1.6],walk:1.5},feld:{w:6.5,v:9,lane:[1.6]}};
 export const lanes=e=>e.T?[e.one?0:e.w/4]:TYPES[e.type].lane,vel=e=>e.T?(e.h?13:8):TYPES[e.type].v,tw=q=>q.T||(TYPES[q.type].w+2*(TYPES[q.type].walk||0));
 export const TOWNS=[ // Name, Zusatz, Mitte, Radius
- ['Kronenlautern','Rotbartstadt',kx(-130),kz(270),593],['Landsteg','Kreis Kronenlautern',kx(-1270),kz(5),89],['Rammfels-Moosbach','Kreis Kronenlautern',kx(-1420),kz(-410),81],
- ['Kusenau','Kreis Kusenau',kx(-1500),kz(-640),89],['Otterhain','Kreis Kronenlautern',kx(40),kz(-620),89],['Hochsporn','Kreis Kronenlautern',kx(810),kz(-60),81],
- ['Johannisrain','Westhainer Wald',kx(550),kz(1250),59],['Trippenthal','Kreis Kronenlautern',kx(40),kz(1250),74],['Pirmenhain','Schuhstadt',kx(-1160),kz(1390),111],['Zweibogen','Rosenstadt',kx(-1660),kz(1030),96]];
+ ['Kaisersleise','Rotbartstadt',kx(-130),kz(270),593],['Landsteg','Kreis Kaisersleise',kx(-1270),kz(5),89],['Rammfels-Moosbach','Kreis Kaisersleise',kx(-1420),kz(-410),81],
+ ['Kusenau','Kreis Kusenau',kx(-1500),kz(-640),89],['Otterhain','Kreis Kaisersleise',kx(40),kz(-620),89],['Hochsporn','Kreis Kaisersleise',kx(810),kz(-60),81],
+ ['Johannisrain','Hinnerpälzer Wald',kx(550),kz(1250),59],['Trippenthal','Kreis Kaisersleise',kx(40),kz(1250),74],['Pirmenhain','Schuhstadt',kx(-1160),kz(1390),111],['Zweibogen','Rosenstadt',kx(-1660),kz(1030),96]];
 const N=(id,x,z)=>N0(id,kx(WX(x)),kz(WZ(z))),N0=(id,x,z)=>(nodes[id]={id,x,z,e:[]},id);
-// Kronenlauter Innenstadt aus dem umgebauten Plan
+// Kaisersleiser Innenstadt aus dem umgebauten Plan
 CITY.nodes.forEach((p,i)=>N0('c'+i,...p));
 const da=new Set(CITY.roads.flatMap(q=>['c'+q[1],'c'+q[2]]));const near=(x0,z0)=>{const x=kx(x0),z=kz(z0);let b,d=1e9;for(const n of Object.values(nodes))if(da.has(n.id)){const q=(n.x-x)**2+(n.z-z)**2;if(q<d){d=q;b=n}}return b};
 const town=(id,cx,cz,nx,nz,sx,sz,ang)=>{const c=Math.cos(ang),s=Math.sin(ang);for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=((i-(nx-1)/2)*sx+(r()-.5)*12)*.9,b=((j-(nz-1)/2)*sz+(r()-.5)*12)*.9;N0(id+i+j,kx(WX(cx))+a*c+b*s,kz(WZ(cz))-a*s+b*c)}};
@@ -43,10 +43,10 @@ const segH=new Hash(24);CITY.b.forEach((q,bi)=>{const p=q[0];for(let i=0,j=p.len
 const wall=(x,z)=>{let d=10,b=-1;for(const[a,c,e,f,i]of segH.at(x,z)){const X=e-a,Z=f-c,t=clamp(((x-a)*X+(z-c)*Z)/(X*X+Z*Z||1),0,1),q=hyp(x-a-X*t,z-c-Z*t);if(q<d){d=q;b=i}}return[d,b]};
 const weg=new Set(),inQ=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if((p[i+1]>z)!==(p[j+1]>z)&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c};
 const frei=(pts,T)=>{const w=pts.map(p=>{const[d,b]=wall(p.x,p.z);if(b>=0&&inQ(CITY.b[b][0],p.x,p.z)){weg.add(b);return T}return clamp(2*d-.7,2.8,T)});pts.forEach((p,i)=>{let m=1e9;for(let k=-1;k<2;k++)m=Math.min(m,w[clamp(i+k,0,w.length-1)]);p.t=m});for(let q=0;q<2;q++)for(let i=1;i<pts.length-1;i++)pts[i].t=Math.min(pts[i].t,(pts[i-1].t+pts[i].t*2+pts[i+1].t)/4)};
-for(const[k,a,b,T,one,n,m]of CITY.roads){const A=nodes['c'+a],Bn=nodes['c'+b],type=k==='f'?'fuzo':'city',raw=[[A.x,A.z]];for(let i=0;i<m.length;i+=2)raw.push([m[i],m[i+1]]);raw.push([Bn.x,Bn.z]);const pts=[{x:A.x,z:A.z}];for(let i=1;i<raw.length;i++){const p=raw[i-1],q=raw[i],c=Math.max(1,Math.ceil(hyp(q[0]-p[0],q[1]-p[1])/5));for(let t=1;t<=c;t++)pts.push({x:lerp(p[0],q[0],t/c),z:lerp(p[1],q[1],t/c)})}
-  frei(pts,Math.max(T*.92,k==='h'?12.5:k==='f'?9:10.5));const mn=pts.reduce((a,p)=>a+p.t,0)/pts.length,wm=Math.min(Math.max(T*.92,k==='h'?12.5:k==='f'?9:10.5),mn);const q={type,T:wm,w:k==='f'?wm*.85:wm*.68,one,n,h:k==='h',osm:1};close({a:A,pts,...q},Bn);roads.push({pts,...q})}
+for(const[k,a,b,T,one,n,m,eng]of CITY.roads){const A=nodes['c'+a],Bn=nodes['c'+b],type=k==='f'?'fuzo':'city',raw=[[A.x,A.z]];for(let i=0;i<m.length;i+=2)raw.push([m[i],m[i+1]]);raw.push([Bn.x,Bn.z]);const pts=[{x:A.x,z:A.z}];for(let i=1;i<raw.length;i++){const p=raw[i-1],q=raw[i],c=Math.max(1,Math.ceil(hyp(q[0]-p[0],q[1]-p[1])/5));for(let t=1;t<=c;t++)pts.push({x:lerp(p[0],q[0],t/c),z:lerp(p[1],q[1],t/c)})}
+  const TB=Math.min(eng||99,Math.max(T*.92,k==='h'?12.5:k==='f'?9:10.5));frei(pts,TB);const mn=pts.reduce((a,p)=>a+p.t,0)/pts.length,wm=Math.min(TB,mn);const q={type,T:wm,w:k==='f'?wm*.85:wm*.68,one,n,h:k==='h',osm:1};close({a:A,pts,...q},Bn);roads.push({pts,...q})}
 const cr=(n,...p)=>{const k=roads.length,e=edges.length;road('city',p);roads[k].n=n;for(let i=e;i<edges.length;i++)edges[i].n=n};
-N0('HW',kx(-430),kz(778));N0('H0',kx(-178),kz(776));N0('HE',kx(90),kz(778));N0('H2',kx(250),kz(780));
+N0('X1',-1000,300);N0('JT',196,931);N0('HW',kx(-430),kz(778));N0('H0',kx(-178),kz(776));N0('HE',kx(90),kz(778));N0('H2',kx(250),kz(780));
 N0('W0',-697,51);N0('EN',124,-150);N0('T7',-453,671);N0('V1',-684,-22);N0('V2',-662,-65);N0('NW',-403,-183);N('FN',330,-610);N0('E0',238,-141);N0('E1',306,-137);N0('E2',373,-60);N0('E3',377,0);N0('E4',375,43);N0('E5',368,146);N0('T8',-438,800);N0('T9',-262,802);N0('TR',-470,kz(1212));N0('W1',-658,105);N0('W2',-692,424);N0('W3',-671,503);
 const WESTEND=()=>{const s=(x,z)=>near(ikx(x),ikz(z)),X=(x,z)=>[ikx(x),ikz(z),1];cr('Kronenstraße',s(-608,379),X(-655,403),'W2',X(-687,465),'W3',X(-650,565),X(-624,615),near(-735,755));cr('Albert-Schwitzer-Straße','W1',X(-688,140),X(-701,190),X(-702,290),X(-703,370),'W2');cr('Naddelstraße',s(-608,490),X(-640,497),'W3');cr('Mariannenstraße',s(-606,21),X(-650,25),'W0');
  cr('Trippenthaler Straße',near(-485,752),'T7',X(-458,722),'T8');cr('Lodenstraße',near(-735,755),X(-563,664),X(-500,667),'T7');cr('Parkverbotstraße','c37',X(-462,642),'T7');road('city',['T8',X(-425,868),X(-440,905),'TR']);road('city',['T8',X(-330,806),'T9',X(-170,794),X(-120,752),X(-20,752),X(60,748),'S1']);
@@ -63,10 +63,10 @@ road('b',[near(-738,95),'W1','W0',[-920,-10,1],[-1050,-25,1],'L20']);WESTEND();N
 road('b',['U20',[-900,-690],[-600,-692],[-480,-655],[-250,-600],'O00']);road('b',['O20','FN',[620,-520],[810,-430],'A1']);
 road('b',[near(480,128),'E5',[560,90,1],[680,-20,1],'H00']);road('b',['H10',[830,-90],[900,-200],'A1']);
 road('b',['H11',[660,130],[560,330],[470,500],'J']);road('b',[near(-735,755),[-790,820,1],[-800,900,1],'G',[-470,450],'W',[-650,690],'P30']);
-road('b',['J',[230,620],'T1','T2',[-200,610],'TR',[-390,590],'W']);
-road('b',['L01',[-1090,130],[-1200,260],'Z20']);road('b',['Z11',[-1300,600],[-1150,740],'P01']);
-N0('KR',-1012,-70);road('b',['KR','KG']);road('b',['KG',[-1130,40],[-1060,260],[-960,480],'P10']);
-road('b',['H2','S1','S2','S3','S4','S5','S6','S1']);road('b',[near(428,655),[440,760,1],'S6']);road('b',['S3',[290,1110,1],[380,1200,1],'J']);
+road('b',['J','JT','T1','T2',[-200,610],'TR',[-390,590],'W']);
+{const X=(x,z)=>[ikx(x),ikz(z),1];road('b',['L01',X(-984,185),'X1',X(-1034,420),X(-1044,600),'Z20']);road('b',['X1',X(-972,430),X(-950,650),X(-905,830),'P10']);road('b',['S3',X(180,898),'JT'])}road('b',['Z11',[-1300,600],[-1150,740],'P01']);
+N0('KR',-1012,-70);road('b',['KR','KG']);
+road('b',['H2','S1','S2','S3','S4','S5','S6','S1']);road('b',[near(428,655),[440,760,1],'S6']);
 road('feld',['S4',[410,1112,1],'HT']);road('b',['Aw',[-640,-300],'B']);
 for(const q of roads)if(!q.osm)for(const p of q.pts){for(let k=0;k<4;k++){const[d,b]=wall(p.x,p.z);if(b<0||d>tw(q)/2+.6&&!inQ(CITY.b[b][0],p.x,p.z)||weg.has(b))break;weg.add(b);for(const l of segH.m.values())for(let i=l.length-1;i>=0;i--)if(l[i][4]===b)l.splice(i,1)}}
 CITY.b=CITY.b.filter((_,i)=>!weg.has(i));
@@ -85,7 +85,7 @@ export const roadDist=(x,z)=>samp(RD,x,z),anyDist=(x,z)=>samp(RR,x,z);
 const base=(x,z)=>30*sstep(870,1230,ikz(z))+16*sstep(-400,-660,ikz(z))+14*(noise(x/330+9,z/330+4)-.4)*sstep(20,260,cityD(x,z));
 export const LAKE={x:-760,z:785,r:46,a:88,b:41};export const imWoog=(x,z,m=0)=>hyp((x-LAKE.x)/(LAKE.a+m),(z-LAKE.z)/(LAKE.b+m));LAKE.y=base(LAKE.x,LAKE.z)-1;
 export const STAD={x:kx(292),z:kz(982)};
-const FL=TOWNS.filter(t=>t[0]!=='Kronenlautern').map(t=>[t[2],t[3],t[4]*.8,t[4]*1.7,base(t[2],t[3])]);
+const FL=TOWNS.filter(t=>t[0]!=='Kaisersleise').map(t=>[t[2],t[3],t[4]*.8,t[4]*1.7,base(t[2],t[3])]);
 export const BASE=[kx(-1020),kz(-450)-46],FUNK=kp([-430,1135]),TISCH=kp([-900,1430]),LICHT=kp([-1700,-330]);FL.push([-735,575,15,50,19],[-344,776,36,60,base(-344,776)],[-605,-262,32,48,base(-605,-262)],[-650,-128,32,50,base(-650,-128)],[-764,-76,40,60,base(-764,-76)],[474,92,56,92,base(474,92)],[386,185,34,58,base(386,185)],[STAD.x,STAD.z,98,150,17],[324,768,38,66,16.5],[...kp([-1198,118]),18,52,30],[...kp([472,1140]),14,56,46],[LAKE.x,LAKE.z,112,152,LAKE.y+1],[-645,449,28,44,base(-645,449)],[-648,284,36,52,base(-648,284)],[-659,352,29,42,base(-659,352)],[-416,-268,66,98,base(-416,-268)],[418,332,54,82,base(418,332)],[216,646,30,48,base(216,646)],[-420,693,24,38,base(-420,693)],[-742,128,32,48,base(-742,128)],[-742,214,33,48,base(-742,214)],[-56,800,50,76,base(-56,800)],...[[-1118,34,76,104],[-1055,-70,42,60],[-1138,-72,54,74]].map(q=>[...q,base(-1055,-70)]),[-900,-78,46,60,base(-900,-78)],[-920,-122,34,52,base(-900,-78)],[-880,-122,34,52,base(-900,-78)],[146,-284,44,70,base(146,-284)],[BASE[0],BASE[1]+30,196,236,4],[...FUNK,14,50,38],[...TISCH,18,50,26],[...LICHT,30,70,24]);
 LM.castle=kp([-1198,118]);LM.hum=kp([472,1150]);LM.funk=FUNK;LM.tisch=TISCH;LM.licht=LICHT;
 const smooth=(x,z)=>{let h=base(x,z);for(const f of FL){const d=hyp(x-f[0],z-f[1]);if(d<f[3])h=lerp(f[4],h,sstep(f[2],f[3],d))}return h};

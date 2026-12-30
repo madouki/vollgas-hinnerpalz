@@ -1,6 +1,6 @@
-# Vollgas Westhain
+# Vollgas Hinnerpalz
 
-Ein humorvolles Open-World-Spiel in der fiktiven Region Westhain mit der Stadt Kronenlautern. Dabbes, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
+Ein humorvolles Open-World-Spiel in der fiktiven Region Hinnerpalz mit der Stadt Kaisersleise. Dabbes, ein Aushilfs-Roboter mit dem Vermerk „Rückläufer, Fehler: lacht“, lernt schaffe, rettet eine Worschtbud und kegelt Protz-O-Mate um.
 
 **Spielen:** https://madouki.github.io/vollgas-westpfalz/
 

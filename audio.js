@@ -36,7 +36,7 @@ export const sfx={jubel,feuer,crash:v=>{v>9?klang(w3('crash'),clamp(.22+v*.022,.
   glas:k=>{if(A){const f=[784,880,988,1047,1175,1319,1397,1568,1760,1976,2093,2349,2637][k];note(f,A.currentTime,.12,.13,'triangle',out,7000);note(f*2.01,A.currentTime+.02,.2,.05,'sine',out,9000)}},rocket:()=>klang('rakete',.75),hop:()=>klang('huepf',.5,1,.08),clonk:k=>{if(A){note([190,330,520,260][k]||200,A.currentTime,.12,.22,'square',out,1100,90);burst(1300,.1,.25,'bandpass')}},
   bird:()=>klang('voegel',.6,1,.1),step:g=>klang((g?'gras':'schritt')+(fuss=++fuss&3),.24,1,.12),flash:()=>klang('foto',.7),blip:p=>A&&note(p*(1+Math.random()*.3),A.currentTime,.05,.035,'triangle',out),boom:()=>klang('bums',.8,1,.08),door:()=>klang('tuer',.6),start:()=>klang('anlasser',.42,1,.06)};
 // Musik: fünf eigene Stücke, weich überblendet
-export const STATIONS=['Radio Westhain: passend zur Fahrt','Antenne Elwetritsch: Worschtbud-Polka','Schoppe-Radio: Kesselbuckel-Funk','Hainrich Wave: Blaue Stunde','Radio aus'];
+export const STATIONS=['Radio Hinnerpalz: passend zur Fahrt','Antenne Elwetritsch: Worschtbud-Polka','Schoppe-Radio: Kesselbuckel-Funk','Hainrich Wave: Blaue Stunde','Radio aus'];
 const MP=window.MUSIKPFAD||'musik/',T={},ALT={};let st='title';
 function track(n){if(T[n]||!A)return T[n];const g=A.createGain();g.gain.value=0;g.connect(mus);const t=T[n]={g,v:0,src:null,buf:null,off:ALT[n]||0,at:0};
   // knappe Geräte: Musik läuft als Strom statt komplett entpackt im Speicher (40 MB je Stück)
@@ -52,7 +52,7 @@ let cur0='swing',M1=1;export const naechstes=()=>M1++;export const tempo=q=>{con
 let SI,SB,vo,akt=[],vAn=true;export const setStimme=v=>{vAn=v;if(!v)still()};
 const VP=MP+'stimmen-v9.mp3',merk=new Map();let ganz=false;
 // Verzeichnis zuerst, dann auf starken Geräten das ganze Paket. Klappt der Abruf nicht, später noch einmal
-export async function ladeStimmen(n=0){try{SI??=await fetch('stimmen.json?v=westhain3').then(r=>{if(!r.ok)throw 0;return r.json()});if(!karg.an&&!ganz){ganz=true;SB=await fetch(VP).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})}}catch{ganz=false;if(n<6)setTimeout(()=>ladeStimmen(n+1),4000*(n+1))}}
+export async function ladeStimmen(n=0){try{SI??=await fetch('stimmen.json?v=leise1').then(r=>{if(!r.ok)throw 0;return r.json()});if(!karg.an&&!ganz){ganz=true;SB=await fetch(VP).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})}}catch{ganz=false;if(n<6)setTimeout(()=>ladeStimmen(n+1),4000*(n+1))}}
 // Bytes eines Satzes: aus dem Paket, sonst nur dieses Stück vom Server (auch für Xbox: kostet keinen Speicher)
 async function stueck(e){if(SB)return SB.slice(e[0],e[0]+e[1]);const m=merk.get(e[0]);if(m)return m.slice(0);const r=await fetch(VP,{headers:{Range:`bytes=${e[0]}-${e[0]+e[1]-1}`}});if(!r.ok)throw 0;let b=await r.arrayBuffer();if(r.status===200){if(!karg.an){SB=b;ganz=true}b=b.slice(e[0],e[0]+e[1])}merk.set(e[0],b);if(merk.size>24)merk.delete(merk.keys().next().value);return b.slice(0)}
 export function still(){for(const s of akt)try{s.stop()}catch{}akt=[]}

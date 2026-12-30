@@ -29,12 +29,12 @@ Dann `http://localhost:8000` öffnen.
 
 ## Quellen und Lizenzen
 
-- **Stadtplan:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Lizenz ODbL 1.0. `stadt.json` ist daraus abgeleitet und steht ebenfalls unter der ODbL.
+- **Stadtplan:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Lizenz ODbL 1.0. `stadt.json` ist daraus abgeleitet, stark verändert (Straßen verbogen, gestrichen, ergänzt und umbenannt) und steht ebenfalls unter der ODbL.
 - **3D-Bibliothek:** [three.js](https://threejs.org), MIT-Lizenz, wird über jsDelivr geladen.
 - **Musik:** eigene Kompositionen. Klänge aus MuseScore General (MIT) sowie Swirly Drums, Meatbass und Black And Green Guitars von Karoryfer Samples (CC0), außerdem Growlybass und Weresax (Karoryfer, CC0), Virtuosity Drums (Versilian Studios, CC0) und VSCO 2 Community Edition (CC0).
 - **Straßenrequisiten:** City Kit Roads von Kenney und City Builder Bits von Kay Lousberg (beide CC0).
 - **Stimmen:** künstlich erzeugt mit Supertonic 3 (Supertone Inc.; Code MIT, Modell OpenRAIL-M).
 
-Die Ortsnamen der Spielwelt sind erfunden. Der Stadtplan basiert auf den oben genannten OpenStreetMap-Daten. Die Geometrie wurde für das Spiel verkleinert und ergänzt. Es besteht keine Verbindung zu einer Stadtverwaltung.
+Die Ortsnamen der Spielwelt sind erfunden. Straßen, Läden und Bauwerke sind frei erfunden oder frei nachempfunden, der Stadtplan entspricht keiner wirklichen Stadt. Es besteht keine Verbindung zu einer Stadtverwaltung, einem Verein oder einer Marke.
 
 Code, Figuren, Texte und Musik: alle Rechte vorbehalten, soweit oben nichts anderes steht. Figuren und Handlung sind frei erfunden.

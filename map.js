@@ -1,10 +1,9 @@
 // Karte von Westhain (stark verkleinert): Straßennetz, Gelände, Orte
 import * as THREE from 'three';
 import {clamp,lerp,sstep,hyp,noise,rng,Hash} from './util.js';
-// Echter Stadtplan: Kartendaten © OpenStreetMap-Mitwirkende (ODbL 1.0), aufbereitet in stadt.json
+// Stadtplan: frei umgebaut (Straßen verlegt, gestrichen, ergänzt, umbenannt), Grundlage Kartendaten © OpenStreetMap-Mitwirkende (ODbL 1.0), aufbereitet in stadt.json
 import {XF,KC,KO,kx,kz,ikx,ikz,kp} from './util.js';
-import {spielnamen} from './namen.js?v=westhain2';
-export const CITY=spielnamen(await(await fetch('stadt.json')).json());
+export const CITY=await(await fetch('stadt.json?v=westhain3')).json();
 {const fl=m=>{for(let i=0;i<m.length;i+=2){m[i]=kx(m[i]);m[i+1]=kz(m[i+1])}return m};CITY.nodes=CITY.nodes.map(kp);for(const q of CITY.roads)fl(q[6]);for(const k in CITY.spec){const q=CITY.spec[k];CITY.spec[k]=[kx(q[0]),kz(q[1]),q[2]*.88,q[3]*.88,q[4]]}CITY.trees=CITY.trees.map(kp);CITY.brunnen=CITY.brunnen.map(kp);for(const q of CITY.areas)fl(q[1]);CITY.wege.forEach(fl);CITY.gassen.forEach(fl);for(const k in CITY.mob)CITY.mob[k]=CITY.mob[k].map(kp);
  for(const b of CITY.b){fl(b[0]);const p=b[0],n=p.length/2;let x=0,z=0;for(let i=0;i<p.length;i+=2){x+=p[i]/n;z+=p[i+1]/n}const u=.955;for(let i=0;i<p.length;i+=2){p[i]=x+(p[i]-x)*u;p[i+1]=z+(p[i+1]-z)*u}const o=b[4];b[4]=[kx(o[0]),kz(o[1]),o[2]*KC*u,o[3]*KC*u,o[4]];if(b[7]?.s)b[7].s=b[7].s.map(q=>[q[0],kx(q[1]),kz(q[2])])}}
 export const X0=Math.floor(kx(-1840)),Z0=Math.floor(kz(-840)),WW=Math.ceil((kx(1340)-X0)/8)*8,WH=Math.ceil((kz(1680)-Z0)/8)*8;
@@ -16,11 +15,11 @@ const r=rng(77);
 export const TYPES={bab:{w:22,v:33,lane:[4.6,8.4]},b:{w:10,v:20,lane:[2.5]},city:{w:11,v:12,lane:[2.8],walk:3},fuzo:{w:9,v:5,lane:[1.6],walk:1.5},feld:{w:6.5,v:9,lane:[1.6]}};
 export const lanes=e=>e.T?[e.one?0:e.w/4]:TYPES[e.type].lane,vel=e=>e.T?(e.h?13:8):TYPES[e.type].v,tw=q=>q.T||(TYPES[q.type].w+2*(TYPES[q.type].walk||0));
 export const TOWNS=[ // Name, Zusatz, Mitte, Radius
- ['Kronenlautern','Barbarossastadt',kx(-130),kz(270),593],['Landsteg','Kreis Kronenlautern',kx(-1270),kz(5),89],['Rammfels-Moosbach','Kreis Kronenlautern',kx(-1420),kz(-410),81],
+ ['Kronenlautern','Rotbartstadt',kx(-130),kz(270),593],['Landsteg','Kreis Kronenlautern',kx(-1270),kz(5),89],['Rammfels-Moosbach','Kreis Kronenlautern',kx(-1420),kz(-410),81],
  ['Kusenau','Kreis Kusenau',kx(-1500),kz(-640),89],['Otterhain','Kreis Kronenlautern',kx(40),kz(-620),89],['Hochsporn','Kreis Kronenlautern',kx(810),kz(-60),81],
- ['Johannisrain','Pfälzerwald',kx(550),kz(1250),59],['Trippenthal','Kreis Kronenlautern',kx(40),kz(1250),74],['Pirmenhain','Schuhstadt',kx(-1160),kz(1390),111],['Zweibogen','Rosenstadt',kx(-1660),kz(1030),96]];
+ ['Johannisrain','Westhainer Wald',kx(550),kz(1250),59],['Trippenthal','Kreis Kronenlautern',kx(40),kz(1250),74],['Pirmenhain','Schuhstadt',kx(-1160),kz(1390),111],['Zweibogen','Rosenstadt',kx(-1660),kz(1030),96]];
 const N=(id,x,z)=>N0(id,kx(WX(x)),kz(WZ(z))),N0=(id,x,z)=>(nodes[id]={id,x,z,e:[]},id);
-// Kronenlauter Innenstadt aus dem echten Stadtplan
+// Kronenlauter Innenstadt aus dem umgebauten Plan
 CITY.nodes.forEach((p,i)=>N0('c'+i,...p));
 const da=new Set(CITY.roads.flatMap(q=>['c'+q[1],'c'+q[2]]));const near=(x0,z0)=>{const x=kx(x0),z=kz(z0);let b,d=1e9;for(const n of Object.values(nodes))if(da.has(n.id)){const q=(n.x-x)**2+(n.z-z)**2;if(q<d){d=q;b=n}}return b};
 const town=(id,cx,cz,nx,nz,sx,sz,ang)=>{const c=Math.cos(ang),s=Math.sin(ang);for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=((i-(nx-1)/2)*sx+(r()-.5)*12)*.9,b=((j-(nz-1)/2)*sz+(r()-.5)*12)*.9;N0(id+i+j,kx(WX(cx))+a*c+b*s,kz(WZ(cz))-a*s+b*c)}};
@@ -49,12 +48,12 @@ for(const[k,a,b,T,one,n,m]of CITY.roads){const A=nodes['c'+a],Bn=nodes['c'+b],ty
 const cr=(n,...p)=>{const k=roads.length,e=edges.length;road('city',p);roads[k].n=n;for(let i=e;i<edges.length;i++)edges[i].n=n};
 N0('HW',kx(-430),kz(778));N0('H0',kx(-178),kz(776));N0('HE',kx(90),kz(778));N0('H2',kx(250),kz(780));
 N0('W0',-697,51);N0('EN',124,-150);N0('T7',-453,671);N0('V1',-684,-22);N0('V2',-662,-65);N0('NW',-403,-183);N('FN',330,-610);N0('E0',238,-141);N0('E1',306,-137);N0('E2',373,-60);N0('E3',377,0);N0('E4',375,43);N0('E5',368,146);N0('T8',-438,800);N0('T9',-262,802);N0('TR',-470,kz(1212));N0('W1',-658,105);N0('W2',-692,424);N0('W3',-671,503);
-const WESTEND=()=>{const s=(x,z)=>near(ikx(x),ikz(z)),X=(x,z)=>[ikx(x),ikz(z),1];cr('Königstraße',s(-608,379),X(-655,403),'W2',X(-687,465),'W3',X(-650,565),X(-624,615),near(-735,755));cr('Albert-Schweitzer-Straße','W1',X(-688,140),X(-701,190),X(-702,290),X(-703,370),'W2');cr('Pfaffstraße',s(-608,490),X(-640,497),'W3');cr('Marienstraße',s(-606,21),X(-650,25),'W0');
- cr('Trippenthaler Straße',near(-485,752),'T7',X(-458,722),'T8');cr('Logenstraße',near(-735,755),X(-563,664),X(-500,667),'T7');cr('Parkstraße','c37',X(-462,642),'T7');road('city',['T8',X(-425,868),X(-440,905),'TR']);road('city',['T8',X(-330,806),'T9',X(-170,794),X(-120,752),X(-20,752),X(60,748),'S1']);
- cr('Nordbahnstraße','EN',X(170,-143),'E0','E1',X(345,-122),'E2','E3','E4',X(372,95),'E5');for(const p of[['c225','E0'],['c226','E1'],['c221','E2'],['c294','E3'],['c337','E4'],[near(480,128),'c308']])road('city',p);
- cr('Barbarossaring','c336',X(353,250),'c210',X(354,332),'c17',X(357,420),X(379,480),X(379,540),X(345,572),'c366');
- cr('Lauterstraße','W0',X(-692,5),'V1','V2',X(-634,-92),'c298');for(const p of[['c59','V1'],['c283','V2'],['c345',X(-583,-113),'c371'],['c15',X(-396,-150),'NW'],['O21',X(85,-262),X(146,-237),X(215,-262),X(290,-308),'FN']])road('city',p)};
-cr('Bahnhofstraße',near(-485,752),'HW','H0','HE','H2');cr('Eisenbahnstraße',near(-235,752),'H0');cr('Barbarossastraße',near(70,720),'HE');cr('Bremerstraße',near(205,738),'H2');
+const WESTEND=()=>{const s=(x,z)=>near(ikx(x),ikz(z)),X=(x,z)=>[ikx(x),ikz(z),1];cr('Kronenstraße',s(-608,379),X(-655,403),'W2',X(-687,465),'W3',X(-650,565),X(-624,615),near(-735,755));cr('Albert-Schwitzer-Straße','W1',X(-688,140),X(-701,190),X(-702,290),X(-703,370),'W2');cr('Naddelstraße',s(-608,490),X(-640,497),'W3');cr('Mariannenstraße',s(-606,21),X(-650,25),'W0');
+ cr('Trippenthaler Straße',near(-485,752),'T7',X(-458,722),'T8');cr('Lodenstraße',near(-735,755),X(-563,664),X(-500,667),'T7');cr('Parkverbotstraße','c37',X(-462,642),'T7');road('city',['T8',X(-425,868),X(-440,905),'TR']);road('city',['T8',X(-330,806),'T9',X(-170,794),X(-120,752),X(-20,752),X(60,748),'S1']);
+ cr('Nordzugstraße','EN',X(170,-143),'E0','E1',X(345,-122),'E2','E3','E4',X(372,95),'E5');for(const p of[['c225','E0'],['c226','E1'],['c221','E2'],['c294','E3'],['c337','E4'],[near(480,128),'c308']])road('city',p);
+ cr('Rotbartring','c336',X(353,250),'c210',X(354,332),'c17',X(357,420),X(379,480),X(379,540),X(345,572),'c366');
+ cr('Leisestraße','W0',X(-692,5),'V1','V2',X(-634,-92),'c298');for(const p of[['c59','V1'],['c283','V2'],['c345',X(-583,-113),'c371'],['c15',X(-396,-150),'NW'],['O21',X(85,-262),X(146,-237),X(215,-262),X(290,-308),'FN']])road('city',p)};
+cr('Bahnsteigstraße',near(-485,752),'HW','H0','HE','H2');cr('Bimmelbahnstraße',near(-235,752),'H0');cr('Rotbartstraße',near(70,720),'HE');cr('Bremserstraße',near(205,738),'H2');
 for(const[k,x,z]of[['K10',-300,-205],['K50',-40,-205],['K60',200,-205],['K01',-500,85],['K11',-318,-75],['K21',-170,-80],['K22',-120,60],['K31',30,-85],['K41',110,-60],['K51',165,-28],['K61',300,40],['K02',-700,100],['K12',-370,190],['K32',-60,320],['K42',100,300],['K52',120,160],['K62',470,125],['K03',-690,400],['K13',-300,410],['K33',0,330],['K43',100,460],['K53',350,430],['K04',-500,590],['K14',-250,650],['K44',170,560],['K64',415,640],['K00',-470,-200],['K30',-35,-215],['K63',400,430]])nodes[k]=near(x,z);nodes.K34=nodes.H0;
 for(const [id,nx,nz] of [['L',3,2],['R',2,2],['U',3,2],['O',3,2],['H',2,2],['P',4,3],['Z',3,2]]){
   for(let i=0;i<nx;i++)road('city',[...Array(nz).keys()].map(j=>id+i+j));for(let j=0;j<nz;j++)road('city',[...Array(nx).keys()].map(i=>id+i+j))}
@@ -99,7 +98,7 @@ const tal=(C,rand,frei,o)=>{const P=[];const g=i=>C[clamp(i,0,C.length-1)];for(l
   return{P,L,...o,a(s,off=0){s=clamp(s,0,L);let i=1;while(i<P.length-1&&P[i].s<s)i++;const a=P[i-1],b=P[i],l=b.s-a.s||1,t=(s-a.s)/l,dx=(b.x-a.x)/l,dz=(b.z-a.z)/l;return{x:lerp(a.x,b.x,t)+dz*off,z:lerp(a.z,b.z,t)-dx*off,yaw:Math.atan2(dx,dz)}},
     d(x,z){if(x<x0-rand||x>x1+rand||z<z0-rand||z>z1+rand)return null;let b=1e9,s=0;for(let i=1;i<P.length;i++){const a=P[i-1],c=P[i],dx=c.x-a.x,dz=c.z-a.z,t=clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1),d=(x-a.x-dx*t)**2+(z-a.z-dz*t)**2;if(d<b){b=d;s=lerp(a.s,c.s,t)}}return[Math.sqrt(b),s]}}};
 export const KT=tal([[-58,1006],[-100,1034],[-146,1024],[-186,1048],[-232,1060],[-272,1036],[-312,1032],[-350,1000]],82,15,{oben:29,unten:19}),ktD=KT.d;
-// Hagelgrund (Eselsbachtal) zwischen Waschmühle und Eselsfürth: breiter Schilfgrund, bewaldete Hänge
+// Nebelgrund (Eselsbächeltal) zwischen Wäschmühle und Eselsfürth: breiter Schilfgrund, bewaldete Hänge
 export const HG=tal([[-334,-262],[-296,-272],[-256,-266],[-214,-276],[-172,-280],[-134,-270],[-96,-274]],60,21,{oben:4.2,unten:7.4}),hgD=HG.d;
 export const TS=8,TX=Math.round(WW/TS)+1,TZ=Math.round(WH/TS)+1,HM=new Float32Array(TX*TZ);
 export const HUEGEL=(x1,z1)=>{const x=ikx(x1),z=ikz(z1);const l=(a,b,v)=>clamp((v-a)/(b-a),0,1);return 4.4*Math.min(l(-288,-280,x),l(-176,-184,x),l(-252,-244,z),x<-252?l(-116,-132,z):l(-140,-148,z))};

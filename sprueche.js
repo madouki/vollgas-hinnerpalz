@@ -2,22 +2,22 @@
 import {hyp,pick} from './util.js';
 import {LM} from './map.js';
 export const ORTE={
-  marien:'Marienkirche. Zweiundneunzig Meter hoch. Der Hahn oben hat besseren Empfang als ich.',
+  marien:'Mariannenkirche. Zweiundneunzig Meter hoch. Der Hahn oben hat besseren Empfang als ich.',
   stift:'Die Turmkirche. Drei Türme, und an keinem ist ein Klingelschild.',
   rathaus:'Das Rathaus. Oben ist die Aussicht, unten ist das Formular.',
   frucht:'Die Kornhalle. Ich habe nach einem Apfel gefragt. Es gab Beethoven.',
   hbf:'Der Hauptbahnhof. Mein Anschluss kommt gleich. Seit Dienstag.',
   stadion:'Der Berg ruft. Und wenn er ruft, dann singt er gleich dazu.',
   uni:'Die Universität. Hier haben sie mich berechnet. Mit Rundungsfehler.',
-  volkspark:'Volkspark. Die Enten grüßen nicht zurück. Ich führe eine Liste.',
-  japan:'Der Japanische Garten. Bitte leise bremsen.',
-  theater:'Das Pfalztheater. Ich kann auch Drama. Ich habe einen Akku.',
+  volkspark:'Entenpark. Die Enten grüßen nicht zurück. Ich führe eine Liste.',
+  japan:'Der Kirschblütengarten. Bitte leise bremsen.',
+  theater:'Das Kronentheater. Ich kann auch Drama. Ich habe einen Akku.',
   messe:'Kerwe! Mein Gleichgewichtssensor kündigt.',
   woog:'Der Geltermoor. Schwimmen kann ich. Einmal. Nach unten.',
   hum:'Der Hummerturm. Hundertdreiundsechzig Stufen. Meine Knie haben Garantie.',
   karlstal:'Die Felsentalschlucht. So viel Moos, und keiner putzt.',
   mall:'Das Einkaufszentrum. Ich wollte nur eine Schraube. Jetzt habe ich Duftkerzen.',
-  apostel:'Die Apostelkirche. Grüne Helme. Sehr verkehrssicher.'};
+  apostel:'Die Zwölferkirche. Grüne Helme. Sehr verkehrssicher.'};
 export const BEULE=['Das war schon vorher kaputt. Also, ab jetzt.','Ich habe gebremst. Innerlich.','Beule notiert. Wir nennen sie Günter.','Der Airbag war heute Homeoffice.'];
 export const FEUER=['Auf dem Schild stand: Nicht drauffahren. Ich habe es als Empfehlung verstanden.','Höhe erreicht. Würde nicht.'];
 export const NEUJAHR='Frohes neues Jahr! Mein Kalender hat kurz gehupt.';

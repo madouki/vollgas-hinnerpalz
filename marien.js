@@ -1,4 +1,4 @@
-// Marienkirche: neugotische Halle in Kreuzform, Ostturm mit schlankem Helm, Maßwerkfenster mit buntem Glas (leuchten nachts)
+// Mariannenkirche: neugotische Halle in Kreuzform, Ostturm mit schlankem Helm, Maßwerkfenster mit buntem Glas (leuchten nachts)
 import * as THREE from 'three';
 import {Geo} from './util.js';
 import {addSolid} from './map.js';

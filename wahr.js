@@ -33,8 +33,8 @@ const B={
 export function baueWahr(x){X=x;G=x.G;const mat=X.mat,neu=(k,x,z,r,wx,_a,_b,_c,zus)=>{const p=k==='burg'?[x,z]:platz(x,z,r);if(!p)return null;LM[k]=p;const g=new Geo();B[k](g);const m=new THREE.Mesh(g.build(),mat),a=k==='burg'?0:zurStr(...p);m.position.set(p[0],H(...p),p[1]);m.rotation.y=a;m.castShadow=m.receiveShadow=true;X.scene.add(m);const s=Math.sin(a),c=Math.cos(a);for(const[u,v,w,d,q]of wx)M.addSolid(p[0]+u*c+v*s,p[1]-u*s+v*c,w,d,a,q);m.updateMatrixWorld();G3[k]=m;zus?.(m);return m};
   const S=LM.schiller,kp=M.kp||((a)=>a);
   LM.spinn=[-64,53];
-  neu('hof',217,-188,10.5,[[0,0,16,9.2,12]],0,0,0,m=>{const t=schild('Wadgasserhof',5.4,.95,'#7a2a22','#fff3d0');t.position.set(0,4.75,4.62);m.add(t)});
-  neu('zoo',-520,-255,19,[[-5,13,2,2,7],[5,13,2,2,7],[12,-13.5,13,5,6],[-10,-1,.1,.1,0]],0,0,0,m=>{const t=schild('Zoo Siegelbach',8.6,1.6,'#2f7a4a','#ffe352');t.position.set(0,6.15,13.28);m.add(t)});
+  neu('hof',217,-188,10.5,[[0,0,16,9.2,12]],0,0,0,m=>{const t=schild('Wattgasserhof',5.4,.95,'#7a2a22','#fff3d0');t.position.set(0,4.75,4.62);m.add(t)});
+  neu('zoo',-520,-255,19,[[-5,13,2,2,7],[5,13,2,2,7],[12,-13.5,13,5,6],[-10,-1,.1,.1,0]],0,0,0,m=>{const t=schild('Zoo Ziegelbach',8.6,1.6,'#2f7a4a','#ffe352');t.position.set(0,6.15,13.28);m.add(t)});
   neu('burg',-735,575,13,[[-1,10.4,21,2.4,12],[-3.5,-1,7.4,7.4,24.6],[5,-4.6,9,1.4,9.6],[1.6,1,1,8,7],[9.2,0,1.2,9.4,8.2],[6.4,5.2,4.6,1,4.8]],0,0,0);
   neu('achs',150,980,7,[[0,0,3.6,3.6,3]],0,0,0,m=>{const g=new Geo();g.cyl(0,0,0,.75,.55,5.4,12,0xd9e0e4);g.cyl(0,4.4,0,1.5,1.5,.35,16,0xf2b81f);for(let i=0;i<8;i++){const a=i*.785;g.box(Math.sin(a)*1.6,4.4,Math.cos(a)*1.6,.5,.35,.5,a,0xf2b81f)}g.ball(0,6.6,0,1.35,0x3f9bd8,1,3);for(let i=0;i<9;i++){const a=i*2.4,b=(i%5-2)*.42;g.ball(Math.sin(a)*Math.cos(b)*1.02,6.6+Math.sin(b)*1.02,Math.cos(a)*Math.cos(b)*1.02,.52,0x4fae4a,.8,1)}const q=new THREE.Mesh(g.build(),mat);q.position.y=1.1;q.rotation.z=.18;q.castShadow=true;m.add(q);G3.dreh=q});
   // Podeste
@@ -48,7 +48,7 @@ const AUFG=[
  {k:'theater',n:'Maskeball',t:'Die Maske hänn Lampefieber',art:'flucht',o:'maske',z:7,s:30,r:26,r0:26},
  {k:'frucht',n:'Notesalat',t:'Sammel die Note fers Konzert',art:'hops',o:'note',z:10,s:30,r:30,r0:18},
  {k:'museum',n:'Bilderflucht',t:'Die Bilder wolle spaziere geh',art:'flucht',o:'bild',z:8,s:28,r:28,r0:16},
- {k:'pfalz',n:'Barbarossas Pokalrunde',t:'Lauf die Rund um die Pfalz',art:'lauf',o:'krone',z:9,s:30,r:24},
+ {k:'pfalz',n:'Barbarossas Pokalrunde',t:'Lauf die Rund um die Kronenpfalz',art:'lauf',o:'krone',z:9,s:30,r:24},
  {k:'japan',n:'Laterne-Lauf',t:'Zünd alle Laterne aa, der Reih noch',art:'lauf',o:'laterne',z:9,s:28,r:26},
  {k:'spinn',n:'Dubbe-Slalom',t:'Trag die Schorle vun Disch zu Disch',art:'lauf',o:'glas',z:9,s:30,r:24,r0:11},
  {k:'hof',n:'Altertümer',t:'Es Museum hot gelüft. Alles fort!',art:'hops',o:'bild',z:8,s:28,r:26},

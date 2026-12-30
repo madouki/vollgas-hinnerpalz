@@ -1,4 +1,4 @@
-// Felsentalschlucht bei Trippenthal: Moosalb mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
+// Felsentalschlucht bei Trippenthal: Moosalp mit Staustufen, bemooste Sandsteinblöcke, Holzstege, Pavillon, Baumstämme, Farn
 import * as THREE from 'three';
 import {Geo,rng,clamp,lerp,noise} from './util.js';
 import {BALKEN,KT,ktD,LM,H,addSolid} from './map.js';import {wu} from './look.js';import {karg} from './speicher.js';
@@ -25,7 +25,7 @@ export function karlstal({B,sign,world}){const r=rng(1787),f=(x,z)=>B('flat',x,z
     const S=new Map(),ky=d=>Math.round(p[d]*40)+'|'+Math.round(p[d+1]*40)+'|'+Math.round(p[d+2]*40);for(let i=0;i<n;i+=3){const o=i*3,ux=p[o+3]-p[o],uy=p[o+4]-p[o+1],uz=p[o+5]-p[o+2],vx=p[o+6]-p[o],vy=p[o+7]-p[o+1],vz=p[o+8]-p[o+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(let j=0;j<3;j++){const k=ky(o+j*3),a=S.get(k);a?(a[0]+=nx,a[1]+=ny,a[2]+=nz):S.set(k,[nx,ny,nz])}}
     const hell=.86+r()*.22;for(let i=0;i<n;i++){const d=i*3,a=S.get(ky(d)),l=Math.hypot(...a)||1,ny=a[1]/l;N[d]=a[0]/l;N[d+1]=ny;N[d+2]=a[2]/l;const X=p[d],Y=p[d+1],Z=p[d+2],v=noise(X*.9+Y*.5,Z*.9+Y*.7),w=noise(X*3.1+Y*2,Z*3.1-Y),m=clamp((ny+(v-.5)*1.3+(w-.5)*.5-.12)*2.4,0,1),lb=clamp((noise(X*2.3+40,Z*2.3)-.72)*9,0,1)*clamp((ny-.6)*4,0,1),un=clamp((Y-y)/(sy*.8)+.1,.42,1)*hell*(.84+.32*w);for(let e=0;e<3;e++)C[d+e]=lerp(lerp(lerp(STEIN[e],STEIN2[e],v),lerp(MOOS[e],MOOS2[e],w),m),LAUB[e],lb*.75)*un}
     f(x,z).dazu(p,N,C,U);if(fest&&R>.85)addSolid(x,z,sx*1.45,sz*1.45,a,sy*1.28);return[x,y+sy*1.25,z]};
-  // ---------- Moosalb: flache Becken, kleine Wehre aus Steinen und Holz ----------
+  // ---------- Moosalp: flache Becken, kleine Wehre aus Steinen und Holz ----------
   const wy=bach(world,KT,mitte,STUFE,1);
   {const e=P(KT.L-2,0),y=wy(KT.L-10)-.12;world.ponds.push([e[0],e[2],10,8,Math.max(e[1]+.18,y-.3),0,0,0x3f6a4a]);for(let i=0;i<15;i++){const a=i/15*6.283,R=.5+r()*.8,x=e[0]+Math.cos(a)*10.4,z=e[2]+Math.sin(a)*8.4;f(x,z).ball(x,H(x,z)+.1,z,R,i%3?0x5f7a26:0x8a7560,.7,1)}}
   for(let s=STUFE;s<KT.L-8;s+=STUFE){const o=mitte(s);for(let i=-3;i<=3;i++)fels(s+(r()-.5)*1.2,o+i*1.05+(r()-.5)*.4,.42+r()*.34,.75,0);if((s/STUFE|0)%2){const a=P(s-.8,o-4.6,.5),b=P(s+.9,o+4.4,.62);f(a[0],a[2]).beam(a.slice(0,3),b.slice(0,3),.3,HOLZ2,.22)}}

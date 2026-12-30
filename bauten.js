@@ -1,4 +1,4 @@
-// Kirchen, Pfalzgalerie, Uni, Klinikum, Justizzentrum und Volksbängl nach echten Fotos und dem Stadtplan, eigene vereinfachte Formen
+// Kirchen, Kronengalerie, Uni, Klinikum, Justizzentrum und Volksbängl nach echten Fotos und dem Stadtplan, eigene vereinfachte Formen
 import {Geo,XF} from './util.js';import {ware} from './ware.js';import {LM,H as HW,addSolid,anyDist,inSolid,roadDist,nodes} from './map.js';
 const SLATE=0x4d5563,GOLD=0xe2b84a,PT=Math.PI/2;
 let f,Q,D,K;
@@ -46,7 +46,7 @@ export function stift(k,x,z){K=k;const{solidBox,spitz,rose,uhr}=K,RS=0xb07a6c,ST
   Q.box(x-10.2,y,z-10.3,4.8,5.4,3.4,0,RS);addSolid(x-10.2,z-10.3,4.8,3.4,0,6);D.gable(x-10.2,y+5.4,z-10.3,3.6,3.4,5,PT,SLATE,RS,.1);spitz(f,x-10.2,y+.2,z-12.05,2,3,Math.PI,0x4a2c1e,ST);
 }
 
-// ===== St. Martin =====
+// ===== St. Marten =====
 export function martin(k,x,z){K=k;const{solidBox,spitz,H}=K,RS=0xb8806c,ST=0x9a6450,KU=0x6fae98,GR=0x4f8a72,HH=12;an(x,z);const y=solidBox('quader',x,z,30,HH,12,0,RS,{top:false});f.box(x,y,z,30.5,.9,12.5,0,0x8f5a4a);
   // Chor
   okt(Q,x+15,y,z,5.6,5.6,HH,RS,8,12,6);addSolid(x+16,z,8,9,0,12);
@@ -63,7 +63,7 @@ export function martin(k,x,z){K=k;const{solidBox,spitz,H}=K,RS=0xb8806c,ST=0x9a6
   f.cyl(x+8.3,y,z+7.6,.01,.01,.01,3,RS);Q.cyl(x+10.6,y,z+7.3,1.7,1.65,8.2,14,RS);haube(x+10.6,y+8.2,z+7.3,[[2,0],[1.85,.4],[1.4,1.1],[.9,1.9],[.3,2.5],[.03,3]],KU,14);addSolid(x+10.6,z+7.3,3,3,0,10);for(const h of[1.2,3.6,6])f.box(x+10.6,y+h,z+8.98,.35,.9,.14,0,0x2b2320);f.box(x+10.6,y,z+9,.9,2,.14,0,0x4a2c1e);
 }
 
-// ===== Museum Pfalzgalerie =====
+// ===== Museum Kronengalerie =====
 export function museum(k,x,z){K=k;const{solidBox,sign,rund,world,H}=K,RS=0xb27466,RD=0x8f5548,LI=0xc08878,W=0xf0e6d4,GL=0x33454f;an(x,z);const dt=K.B('det',x,z),y=solidBox('quader',x,z,54,12,14,0,RS)+.02;solidBox('quader',x,z+1.4,12.6,14.2,15.4,0,RS,{y});for(const q of[-1,1])solidBox('quader',x+q*23.6,z+.8,11.2,12.9,16,0,RS,{y});const F=z+7,FM=z+9.1,FE=z+8.8;
   // Sockel, Bossenfugen, Gurtgesimse, Kranzgesims mit Zahnschnitt
   for(const[X,w,c,d,h]of[[x,54.1,z,14.1,12],[x,12.7,z+1.4,15.5,14.2],[x-23.6,11.3,z+.8,16.1,12.9],[x+23.6,11.3,z+.8,16.1,12.9]]){f.box(X,y,c,w+.4,1.35,d+.4,0,RD);for(let i=0;i<6;i++)dt.box(X,y+1.95+i*.68,c,w+.05,.07,d+.05,0,0x6f4036);f.box(X,y+5.95,c,w+.45,.42,d+.45,0,LI);f.box(X,y+h-.75,c,w+.3,.35,d+.3,0,LI);f.box(X,y+h,c,w+1.3,.42,d+1.3,0,RD);f.box(X,y+h+.42,c,w+1,.22,d+1,0,LI);const n=Math.round(w/.95);for(let i=0;i<n;i++)dt.box(X-w/2+.4+i*(w-.8)/(n-1),y+h-.35,c+d/2+.3,.36,.34,.5,0,RD)}
@@ -80,7 +80,7 @@ export function museum(k,x,z){K=k;const{solidBox,sign,rund,world,H}=K,RS=0xb2746
   f.gable(x,y+11.4,FM+.35,.8,1,3.6,PT,LI,W,.12);f.box(x,y+.6,FM+.1,2.6,4.6,.2,0,0x241a17);f.box(x,y+.6,FM+.2,2.1,3.9,.14,0,GL);dt.beam([x,y+.6,FM+.3],[x,y+4.5,FM+.3],.05,0xc9a24a);
   for(const u of[-2.75,-1.75,1.75,2.75]){f.cyl(x+u,y+.6,z+11,.34,.28,4.5,14,LI);f.box(x+u,y+.4,z+11,.9,.5,.9,0,RD);f.box(x+u,y+5,z+11,.85,.35,.85,0,W)}f.box(x,y+5.35,z+10.4,7,.6,2.8,0,RD);f.box(x,y+5.95,z+10.4,7.4,.22,3.1,0,LI);for(let i=0;i<15;i++)dt.cyl(x-3.4+i*.486,y+6.17,z+11.7,.1,.07,.62,6,W);f.box(x,y+6.79,z+11.7,7.2,.16,.3,0,LI);
   for(let i=0;i<4;i++)f.box(x,y+.42-i*.16,z+12.2+i*.45,7.6+i*.5,.2,1.4,0,0xc9b9a4);
-  f.box(x,y+14.8,FM-.5,3.6,2,.7,0,LI);f.box(x,y+15.1,FM-.12,3,1.3,.14,0,W);for(const q of[-1,1]){for(let i=0;i<9;i++)dt.cyl(x+q*(2.1+i*.46),y+14.85,FM-.5,.12,.08,.95,6,LI);f.box(x+q*4,y+15.8,FM-.5,4.4,.22,.5,0,LI);f.box(x+q*6.1,y+14.8,FM-.5,.8,1.4,.8,0,LI);f.ball(x+q*6.1,y+16.5,FM-.5,.36,LI,1.1,1)}K.sign(x,y+15.76,FM+.02,2.9,.62,0,'PFALZGALERIE','#f0e6d4','#7f4437');
+  f.box(x,y+14.8,FM-.5,3.6,2,.7,0,LI);f.box(x,y+15.1,FM-.12,3,1.3,.14,0,W);for(const q of[-1,1]){for(let i=0;i<9;i++)dt.cyl(x+q*(2.1+i*.46),y+14.85,FM-.5,.12,.08,.95,6,LI);f.box(x+q*4,y+15.8,FM-.5,4.4,.22,.5,0,LI);f.box(x+q*6.1,y+14.8,FM-.5,.8,1.4,.8,0,LI);f.ball(x+q*6.1,y+16.5,FM-.5,.36,LI,1.1,1)}K.sign(x,y+15.76,FM+.02,2.9,.62,0,'KRONENGALERIE','#f0e6d4','#7f4437');
   {const g=K.B('glas',x,z);let r=5.4,h=0;for(const[a,b]of[[5,1],[3.9,1.9],[2.2,2.5],[.4,2.8]]){okt(g,x,y+14.6+h,z+.6,r,a,b-h,0xffffff,12);for(let i=0;i<12;i++){const q=i/12*6.28318+Math.PI/12;f.beam([x+Math.sin(q)*r,y+14.6+h,z+.6+Math.cos(q)*r],[x+Math.sin(q)*a,y+14.6+b,z+.6+Math.cos(q)*a],.06,0xdfe5e8)}r=a;h=b}}
   D.gable(x,y+12.6,z,46,1.9,14,0,0x5a656a,RS);for(let i=0;i<7;i++)for(const q of[-1,1])f.box(x+q*(8.5+i*1.6),y+13.4,z+3.2,1.2,.12,2.2,0,0x9fc4d4);
   // Rückseite und Schmalseiten
@@ -173,7 +173,7 @@ export function bank(k,X,Z,A,bew){K=k;const{solidBox,B,sign,world}=K,RS=0xb06a58
   Object.assign(XF,an0);
 }
 
-// ===== Alte Post von 1890, Rummelstraße 9: auf dem echten Grundriss, unten Bossen mit Rundbögen, oben gelber Putz mit Giebelfenstern =====
+// ===== Alte Post von 1890, Rumpelstraße 9: auf dem echten Grundriss, unten Bossen mit Rundbögen, oben gelber Putz mit Giebelfenstern =====
 export function altepost(k,p0){K=k;const{B,sign}=K,RS=0xa9685a,LI=0xc58a78,GE=0xf0d08a,GL=0x4a6472;let p=[];for(let i=0;i<p0.length;i+=2)p.push([p0[i],p0[i+1]]);
   // kleine Rücksprünge glätten, gegen den Uhrzeigersinn ordnen
   for(let q=1;q;){q=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];if(p.length>5&&Math.hypot(a[0]-b[0],a[1]-b[1])<4.4){p.splice(i,1);q=1;break}}}let S=0;const n=p.length;for(let i=0;i<n;i++){const j=(i+1)%n;S+=p[i][0]*p[j][1]-p[j][0]*p[i][1]}if(S>0)p.reverse();
@@ -191,7 +191,7 @@ export function altepost(k,p0){K=k;const{B,sign}=K,RS=0xa9685a,LI=0xc58a78,GE=0x
 }
 let addPolyK=()=>{};export const setPoly=fn=>addPolyK=fn;
 
-// ===== Hauptpost, Logenstraße 37: sechsgeschossiger Klinkerblock von 1932 mit Flachdach, gerundetem Vordach und niedrigen Flügeln =====
+// ===== Hauptpost, Lodenstraße 37: sechsgeschossiger Klinkerblock von 1932 mit Flachdach, gerundetem Vordach und niedrigen Flügeln =====
 export function hauptpost(k,x,z,a){K=k;const{B,sign,solidBox,world}=K,KL=0x7a4338,KD=0x5e332b,RA=0xcfc8ba,GL=0x7fa3b0;const an0={...XF};XF.set(0,0,x,z,a);f=B('flat',x,z);Q=B('quader',x,z);const W=36,T=10,h=20.4,y=solidBox('flat',0,0,W,h,T,0,KL),dt=B('det',x,z);
   // Klinkerlagen
   for(let i=0;i<20;i++)dt.box(0,y+.9+i,0,W+.03,.05,T+.03,0,KD);f.box(0,y+h,0,W+.25,.35,T+.25,0,0x6f6a62);f.box(-W/2+1.5,y+h,0,3,.9,T,0,KL);
@@ -212,7 +212,7 @@ export function zob(k,x,z,q0){K=k;const{sign,world,bench,tree}=K,{lampe}=q0;an(x
   for(const u of[-20,0,20]){const X=x+u,Z=z+8;if(!inSolid(X,Z,HW(X,Z)+1)&&anyDist(X,Z)>1.5)tree(X,Z,.9)}lampe(x,z-5);
 }
 
-// ===== Apostelkirche: Giebelfront mit großer Rose, Vierungsturm, kupfergrüne Helme =====
+// ===== Zwölferkirche: Giebelfront mit großer Rose, Vierungsturm, kupfergrüne Helme =====
 export function apostel(k,x,z){K=k;const{solidBox,B,uhr,rund,world,H}=K,RS=0xc58f7c,ST=0xdcb6a6,DR=0xa06a5c,KU=0x7cc4aa,KD=0x5fa58e,GL=0x4c6b7c;an(x,z);const y=solidBox('quader',x,z,30,11.4,12.4,0,RS,{top:false}),dt=B('det',x,z);solidBox('quader',x,z,12.4,11.4,30,0,RS,{y,top:false});D.gable(x,y+11.4,z,30,7.4,12.4,0,SLATE,RS);D.gable(x,y+11.4,z,30,7.4,12.4,PT,SLATE,RS);for(const[w,d]of[[30.5,12.9],[12.9,30.5]]){f.box(x,y,z,w,1.3,d,0,DR);f.box(x,y+6.2,z,w-.2,.3,d-.2,0,ST)}
   // Vierungsturm: Achteck mit Klangarkaden, Zahnfries, steilem gerippten Kupferhelm
   const A=5.75;okt(Q,x,y+11,z,6.4,6.25,13,RS,8,12,6);kranz(x,y+17.4,z,6.65,.4,ST);kranz(x,y+23.8,z,6.85,.55,ST);for(let i=0;i<8;i++){const a=i*.7854,s=Math.sin(a),c=Math.cos(a),b=a+.3927,P=(u,h,o)=>[x+s*o+c*u,y+h,z+c*o-s*u];for(const u of[-1.05,1.05]){rund(f,...P(u,18.2,A+.03),1.35,2.2,a,0x2c2523,ST);for(let e=0;e<4;e++)f.box(...P(u,18.45+e*.55,A+.12),1.25,.1,.12,a,0x7a625a)}f.cyl(...P(0,18.1,A+.2),.17,.15,2.3,8,ST);for(let j=0;j<7;j++)dt.box(...P(-1.95+j*.65,23.2,A+.12),.34,.5,.24,a,ST);f.beam([x+Math.sin(b)*6.35,y+17.6,z+Math.cos(b)*6.35],[x+Math.sin(b)*6.25,y+23.8,z+Math.cos(b)*6.25],.2,ST);if(!(i%2)){f.box(...P(0,20.95,A+.05),2.3,2.3,.16,a,DR);uhr(f,...P(0,22.1,A+.12),1.05,a,0x8f4a3e)}}

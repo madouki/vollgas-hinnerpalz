@@ -34,7 +34,7 @@ function facadeTex(kind){const S=world.schwach?1:2,[c,g]=canvas(1024*S,512*S),[e
 export const US={gewand:26,nach:26,plain:26,stone:26,modern:26,fach:26,shop:56,quader:12,dach:8,glas:28},VS={gewand:13.2,nach:12.6,plain:12.8,stone:13.6,modern:13,fach:12,shop:4,quader:6,dach:4,glas:14};
 const chunks=new Map();let WAHR=false;const CS=220;
 // zwischendurch Luft holen: Ladebalken bewegt sich, Browser darf aufräumen und hält die Seite nicht für tot
-let atemZ=0,atemS=null;const atem=async(t,v)=>{const n=performance.now();if(n-atemZ<70)return;if(atemS)await atemS(t,v);atemZ=performance.now()},LEER=new Geo();
+let atemZ=0,atemS=null;const atem=async(t,v)=>{const n=performance.now();if(n-atemZ<180)return;if(atemS)await atemS(t,v);atemZ=performance.now()},LEER=new Geo();
 function B(mat,x,z){if(karg.stufe>1&&mat==='det'){LEER.v=0;return LEER}if(XF.on)[x,z]=XF.p(x,z);const k=mat+'|'+Math.floor(x/CS)+'|'+Math.floor(z/CS)+(WAHR&&mat!=='det'?'|w':'');let g=chunks.get(k);if(!g)chunks.set(k,g=new Geo());else if(g.v>6000)g.sichern();return g}
 const boxes=new Hash(32);
 function hits(x,z,w,d,ang){const c=Math.cos(ang),s=Math.sin(ang),q=hyp(w,d)/2,ax=[[c,-s],[s,c]];const seen=new Set();

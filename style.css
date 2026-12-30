@@ -283,3 +283,20 @@ body.schwach #title::before,body.schwach #menu #go,body.schwach .d3{animation:no
 body.pad #touch{display:none!important}
 
 #zahl{position:fixed;right:max(8px,env(safe-area-inset-right));bottom:max(4px,env(safe-area-inset-bottom));z-index:9;pointer-events:none;font:600 13px/1.4 "Barlow Condensed",sans-serif;background:#0009;padding:1px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+
+/* Handy: alles Gesprochene steht als flache Leiste ganz oben, die Fahrbahn bleibt frei */
+.finger #hud #funk,.finger #hud #toast,.finger #hud:not(.kino) #sub{left:10px;right:10px;bottom:auto;top:var(--ft,130px);width:fit-content;max-width:none;margin:0 auto;transform:none;box-sizing:border-box;font-size:14.5px;line-height:1.22;border-radius:12px;pointer-events:none}
+.finger #hud #funk{display:block;min-height:0;text-align:left;padding:5px 12px 6px 38px!important;opacity:0}.finger #hud #funk.an{opacity:.92}
+.finger #hud #funk b{display:inline;font-size:inherit;line-height:inherit}.finger #hud #funk::before{width:22px;height:22px;left:8px;font-size:13px}
+.finger #hud #toast{padding:5px 14px;opacity:0}.finger #hud #toast.an{opacity:.92}.finger #hud:has(#funk.an) #toast,.finger #hud:has(#sub.an) :is(#toast,#funk){display:none}
+.finger #hud:not(.kino) #sub{background:#14181ad9;padding:5px 12px 6px;text-align:left;pointer-events:auto}.finger #hud:not(.kino) #sub b{display:inline;font-size:inherit;margin-right:6px}
+.finger #hud:has(#funk.an) #ort,.finger #hud:has(#toast.an) #ort,.finger #hud:has(#sub.an) #ort{opacity:0!important}
+.finger #hud.gp #funk,.finger #hud.gp #toast{top:calc(102px + env(safe-area-inset-top));left:10px;right:10px;max-width:none;font-size:14px}.finger #hud.gp #funk{padding-left:38px!important}
+@media(orientation:portrait){.finger #hud.gp:has(#funk.an) #big{top:20%}}
+@media(orientation:landscape){
+.finger #hud #funk,.finger #hud #toast,.finger #hud:not(.kino) #sub{top:calc(8px + env(safe-area-inset-top));left:calc(min(270px,32vw) + 24px);right:calc(clamp(120px,17vw,178px) + 24px)}
+.finger #hud.gp #funk,.finger #hud.gp #toast{top:calc(46px + env(safe-area-inset-top));left:70px;right:104px;max-width:560px}
+.finger #hud:not(.gp) [data-k=KeyP]{left:calc(178px + env(safe-area-inset-left));margin:0;top:calc(6px + env(safe-area-inset-top));width:44px;height:38px}
+.finger #hud.gp:has(#funk.an) #big{top:27%}
+.finger #hud.kino #sub{width:86vw;max-width:86vw;bottom:6px;font-size:17px;line-height:1.2}.finger #hud.kino #sub b{font-size:17px}.finger #hud.kino::after{height:19vh}
+}

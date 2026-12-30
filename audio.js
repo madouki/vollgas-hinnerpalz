@@ -52,7 +52,7 @@ let cur0='swing',M1=1;export const naechstes=()=>M1++;export const tempo=q=>{con
 let SI,SB,vo,akt=[],vAn=true;export const setStimme=v=>{vAn=v;if(!v)still()};
 const VP=MP+'stimmen-v9.mp3',merk=new Map();let ganz=false;
 // Verzeichnis zuerst, dann auf starken Geräten das ganze Paket. Klappt der Abruf nicht, später noch einmal
-export async function ladeStimmen(n=0){try{SI??=await fetch('stimmen.json?v=leise8').then(r=>{if(!r.ok)throw 0;return r.json()});if(!karg.an&&!ganz){ganz=true;SB=await fetch(VP).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})}}catch{ganz=false;if(n<6)setTimeout(()=>ladeStimmen(n+1),4000*(n+1))}}
+export async function ladeStimmen(n=0){try{SI??=await fetch('stimmen.json?v=leise9').then(r=>{if(!r.ok)throw 0;return r.json()});if(!karg.an&&!ganz){ganz=true;SB=await fetch(VP).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})}}catch{ganz=false;if(n<6)setTimeout(()=>ladeStimmen(n+1),4000*(n+1))}}
 // Bytes eines Satzes: aus dem Paket, sonst nur dieses Stück vom Server (auch für Xbox: kostet keinen Speicher)
 async function stueck(e){if(SB)return SB.slice(e[0],e[0]+e[1]);const m=merk.get(e[0]);if(m)return m.slice(0);const r=await fetch(VP,{headers:{Range:`bytes=${e[0]}-${e[0]+e[1]-1}`}});if(!r.ok)throw 0;let b=await r.arrayBuffer();if(r.status===200){if(!karg.an){SB=b;ganz=true}b=b.slice(e[0],e[0]+e[1])}merk.set(e[0],b);if(merk.size>24)merk.delete(merk.keys().next().value);return b.slice(0)}
 export function still(){for(const s of akt)try{s.stop()}catch{}akt=[]}

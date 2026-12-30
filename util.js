@@ -46,18 +46,18 @@ export class Geo{
     this.quad(P(a,lo,b),P(-a,lo,b),P(-a,Y,0),P(a,Y,0),0x9a8268);this.quad(P(-a,lo,-b),P(a,lo,-b),P(a,Y,0),P(-a,Y,0),0x9a8268);
     const e=w/2;this.tri(P(e,y,d/2),P(e,y,-d/2),P(e,Y,0),wall);this.tri(P(-e,y,-d/2),P(-e,y,d/2),P(-e,Y,0),wall)}
   // Zylinder/Kegel
-  cyl(x,y,z,r0,r1,h,seg,col,cap=true){for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(q,r,yy)=>[x+Math.sin(q)*r,yy,z+Math.cos(q)*r];
+  cyl(x,y,z,r0,r1,h,seg,col,cap=true){if(grob.an)seg=Math.min(seg,8);for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(q,r,yy)=>[x+Math.sin(q)*r,yy,z+Math.cos(q)*r];
     if(r1>0)this.quad(p(a,r0,y),p(b,r0,y),p(b,r1,y+h),p(a,r1,y+h),col,1/seg*Math.max(1,Math.round(r0*6.28/12)),h/14,i/seg*Math.max(1,Math.round(r0*6.28/12)));else this.tri(p(a,r0,y),p(b,r0,y),[x,y+h,z],col);
     if(cap&&r1>0)this.tri(p(a,r1,y+h),p(b,r1,y+h),[x,y+h,z],col)}}
   // Balken zwischen zwei Punkten
-  beam(a,b,r,col,r2=r){let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];const L=Math.sqrt(dx*dx+dy*dy+dz*dz);if(!(L>0))return;dx/=L;dy/=L;dz/=L;
+  beam(a,b,r,col,r2=r){if(grob.an){if(Math.max(r,r2)<.0082)return;let d=[0,1,2].map(i=>b[i]-a[i]),l=Math.hypot(...d);if(!(l>0))return;d=d.map(x=>x/l);const e=Math.abs(d[1])<.9?[d[2],0,-d[0]]:[0,-d[2],d[1]],m=Math.hypot(...e),f=e.map(x=>x/m),g=[f[1]*d[2]-f[2]*d[1],f[2]*d[0]-f[0]*d[2],f[0]*d[1]-f[1]*d[0]],p=(o,R,i)=>{const w=i*2.0944;return[0,1,2].map(k=>o[k]+(f[k]*Math.cos(w)+g[k]*Math.sin(w))*R)};for(let i=0;i<3;i++)this.quad(p(a,r,i+1),p(a,r,i),p(b,r2,i),p(b,r2,i+1),col);return}let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];const L=Math.sqrt(dx*dx+dy*dy+dz*dz);if(!(L>0))return;dx/=L;dy/=L;dz/=L;
     let ux,uy,uz;if(Math.abs(dy)<.9){ux=dz;uy=0;uz=-dx}else{ux=0;uy=-dz;uz=dy}const m=Math.sqrt(ux*ux+uy*uy+uz*uz);ux/=m;uy/=m;uz/=m;const vx=uy*dz-uz*dy,vy=uz*dx-ux*dz,vz=ux*dy-uy*dx,k=(r-r2)/L,w=1/Math.sqrt(1+k*k),P=[],N=[],K=RING.map(([c,s])=>{const x=ux*c+vx*s,y=uy*c+vy*s,z=uz*c+vz*s;return[a[0]+x*r,a[1]+y*r,a[2]+z*r,b[0]+x*r2,b[1]+y*r2,b[2]+z*r2,(x+dx*k)*w,(y+dy*k)*w,(z+dz*k)*w]});
     for(let i=0;i<7;i++){const A=K[i],B=K[i+1];
       P.push(A[0],A[1],A[2],B[3],B[4],B[5],B[0],B[1],B[2],A[0],A[1],A[2],A[3],A[4],A[5],B[3],B[4],B[5]);N.push(A[6],A[7],A[8],B[6],B[7],B[8],B[6],B[7],B[8],A[6],A[7],A[8],A[6],A[7],A[8],B[6],B[7],B[8]);
       if(r2>0){P.push(b[0],b[1],b[2],B[3],B[4],B[5],A[3],A[4],A[5]);N.push(dx,dy,dz,dx,dy,dz,dx,dy,dz)}
       if(r>0){P.push(a[0],a[1],a[2],A[0],A[1],A[2],B[0],B[1],B[2]);N.push(-dx,-dy,-dz,-dx,-dy,-dz,-dx,-dy,-dz)}}
     this.roh(P,N,col)}
-  ball(x,y,z,r,col,sy=1,det=1){const k=det+'|'+sy;let t=KUGEL.get(k);if(!t){let g=new THREE.IcosahedronGeometry(1,det);g.scale(1,sy,1);if(g.index)g=g.toNonIndexed();t=[g.attributes.position.array,g.attributes.normal.array];if(KUGEL.size<400)KUGEL.set(k,t)}const q=t[0],P=new Array(q.length);for(let i=0;i<q.length;i+=3){P[i]=q[i]*r+x;P[i+1]=q[i+1]*r+y;P[i+2]=q[i+2]*r+z}this.roh(P,t[1],col)}
+  ball(x,y,z,r,col,sy=1,det=1){if(grob.an)det=0;const k=det+'|'+sy;let t=KUGEL.get(k);if(!t){let g=new THREE.IcosahedronGeometry(1,det);g.scale(1,sy,1);if(g.index)g=g.toNonIndexed();t=[g.attributes.position.array,g.attributes.normal.array];if(KUGEL.size<400)KUGEL.set(k,t)}const q=t[0],P=new Array(q.length);for(let i=0;i<q.length;i+=3){P[i]=q[i]*r+x;P[i+1]=q[i+1]*r+y;P[i+2]=q[i+2]*r+z}this.roh(P,t[1],col)}
   add(g,col){if(g.index)g=g.toNonIndexed();return this.roh(g.attributes.position.array,g.attributes.normal.array,col)}
   roh(p,n,col){const k=p.length/3;if(!k)return this;this.platz(k);const q=farbe(col),r=q[0],g=q[1],b=q[2],A=this.P,B=this.N,F=this.F,c=XF.c,s=XF.s,o=this.v*3;
     if(XF.on)for(let i=0;i<p.length;i+=3){const u=(p[i]-XF.dx)*XF.sx,v=(p[i+2]-XF.dz)*XF.sz,j=o+i;A[j]=XF.x+u*c+v*s;A[j+1]=p[i+1]*XF.sy;A[j+2]=XF.z-u*s+v*c;B[j]=n[i]*c+n[i+2]*s;B[j+1]=n[i+1];B[j+2]=-n[i]*s+n[i+2]*c}else{A.set(p,o);B.set(n,o)}
@@ -75,8 +75,8 @@ export class Hash{constructor(s){this.s=s;this.m=new Map()}
   at(x,z){return this.m.get(this.k(Math.floor(x/this.s),Math.floor(z/this.s)))||[]}}
 
 // Sparmodus für schwache Grafikchips: dieselben Formen mit weniger Ecken
-export const spar={an:false};const sq=(n,m=5)=>spar.an?Math.max(m,Math.ceil(n*.74)):n;
-export const formen=T=>({...T,SphereGeometry:class extends T.SphereGeometry{constructor(r,a=32,b=16,...k){super(r,sq(a,12),sq(b,8),...k)}},CapsuleGeometry:class extends T.CapsuleGeometry{constructor(r,l,a=4,b=8){super(r,l,spar.an?Math.min(3,a):a,sq(b,9))}},TorusGeometry:class extends T.TorusGeometry{constructor(r,t,a=12,b=48,k){super(r,t,sq(a,5),sq(b,18),k)}},LatheGeometry:class extends T.LatheGeometry{constructor(p,a=12,...k){super(p,sq(a,16),...k)}},CylinderGeometry:class extends T.CylinderGeometry{constructor(a,b,h,n=32,...k){super(a,b,h,sq(n,12),...k)}},ExtrudeGeometry:class extends T.ExtrudeGeometry{constructor(s,o){super(s,spar.an?{...o,bevelSegments:2,curveSegments:8}:o)}}});
+export const spar={an:false},grob={an:false};const sq=(n,m=5)=>grob.an?Math.max(n>9?6:4,Math.ceil(n*.36)):spar.an?Math.max(m,Math.ceil(n*.74)):n;
+export const formen=T=>({...T,SphereGeometry:class extends T.SphereGeometry{constructor(r,a=32,b=16,...k){super(r,sq(a,12),sq(b,8),...k)}},CapsuleGeometry:class extends T.CapsuleGeometry{constructor(r,l,a=4,b=8){super(r,l,grob.an?2:spar.an?Math.min(3,a):a,sq(b,9))}},TorusGeometry:class extends T.TorusGeometry{constructor(r,t,a=12,b=48,k){super(r,t,sq(a,5),sq(b,18),k)}},LatheGeometry:class extends T.LatheGeometry{constructor(p,a=12,...k){super(p,sq(a,16),...k)}},CylinderGeometry:class extends T.CylinderGeometry{constructor(a,b,h,n=32,...k){super(a,b,h,sq(n,12),...k)}},ExtrudeGeometry:class extends T.ExtrudeGeometry{constructor(s,o){super(s,spar.an?{...o,bevelSegments:2,curveSegments:8}:o)}}});
 // nur den benutzten Teil der Instanzdaten hochladen
 export const hoch=m=>{for(const a of[m.instanceMatrix,m.instanceColor])if(a&&m.count){a.clearUpdateRanges();a.addUpdateRange(0,m.count*a.itemSize);a.needsUpdate=true}};
 // Chrom, Glas und Gummi aus der Farbe ableiten: hellgrau glänzt metallisch, schwarz wird Glas

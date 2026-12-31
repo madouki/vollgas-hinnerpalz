@@ -1,6 +1,6 @@
 // Justizzentrum, Polizei, Schulen, Elwe-Werk mit Ampelkreisel, Weltkugel-Markthalle, Hainklinik, Kerwe-Zugabe, Einkaufsstraßen
 import * as T3 from 'three';import {formen} from './util.js';const THREE=formen(T3);
-import {Geo,rng} from './util.js';
+import {Geo,rng,spar} from './util.js';
 import {LM,H,addSolid,edges,along,inSolid,anyDist,BASE} from './map.js';
 const COL=[0xe0452a,0xf7c21a,0x2f8fd0,0x3f9a5a,0xd9609a,0xf08a1e];
 export function noch(q0){const{solidBox,B,sign,world,tree,bench,an,bew,tafel,weg,ring,lampe,beet,schirm,bude}=q0;let f,x,z;const A=k=>{[x,z]=LM[k];f=an(x,z)},GL=(X,Y,Z,w,h,d,a=0)=>B('glas',X,Z).box(X,Y,Z,w,h,d,a,0xffffff,14,14);
@@ -72,9 +72,9 @@ export function noch(q0){const{solidBox,B,sign,world,tree,bench,an,bew,tafel,weg
   {let n=0;const frei=(X,Z)=>!inSolid(X,Z,H(X,Z)+1);for(const e of edges){if(!/^(Funzelstraße|Marktfraastraße|Kerschtstraße|Rieslingstraße)$/.test(e.n||'')||e.len<9)continue;const w=e.w;f=an(e.pts[0].x,e.pts[0].z);for(let s=4;s<e.len-3;s+=7){const q=n%2?1:-1,p=along(e,s,q*(w/2+.1),0),c=along(e,s,0,0),X=p.x,Z=p.z;n++;if(frei(X,Z)){const y=H(X,Z)+.1,k=n%4;f=an(X,Z);if(k===0||k===2){f.box(X,y,Z,1,.75,2.1,p.yaw,/Markt/.test(e.n)?0x7a5a44:0x4a5358);const C=Math.cos(p.yaw),S=Math.sin(p.yaw),W=(u,h,v)=>[X+C*u+S*v,y+h,Z-S*u+C*v];
         // Umlaufender Rand, Erde, buschiges Grün mit hängenden Trieben, Blüten auf Stielen
         for(const q of[-1,1]){f.box(...W(q*.5,.68,0),.12,.12,2.24,p.yaw,0x9c7a5c);f.box(...W(0,.68,q*1.05),1.12,.12,.12,p.yaw,0x9c7a5c)}f.box(...W(0,.02,0),1.06,.1,2.16,p.yaw,0x3a3330);
-        for(let i=0;i<10;i++)f.ball(...W((i%2?.2:-.2)+((i*3)%4-1.5)*.04,.84+(i*3%4)*.03,-.86+(i>>1)*.43),.29,i%3?0x4f8f3a:0x3c7631,.8,0);
-        for(let i=0;i<8;i++){const q=i%2?1:-1,v=-.8+(i>>1)*.53;f.beam(W(q*.42,.86,v),W(q*.6,.42-(i%3)*.08,v+.06),.06,0x5a9a42,.02)}
-        for(let i=0;i<18;i++){const u=((i*7)%5-2)*.17,v=-.92+i*.108,h=1.1+((i*5)%4)*.06,c=COL[(n+(i%3))%6];f.beam(W(u*.9,.85,v),W(u,h,v),.016,0x5a9a42);f.ball(...W(u,h,v),.095,c,.7,0);f.ball(...W(u,h+.065,v),.036,0xf7d046,1,0)}}else if(k===1)bench(X,Z,p.yaw+(q>0?-1:1)*1.571);else{f.beam([X,y,Z],[X,y+3.7,Z],.07,0x2f363b);f.ball(X,y+3.9,Z,.3,0xfff2cc,1,1);world.lamps.push([X,y+3.8,Z,4])}}
+        for(let i=0;i<10;i+=spar.an?2:1)f.ball(...W((i%2||spar.an&&i%4?.2:-.2)+((i*3)%4-1.5)*.04,.84+(i*3%4)*.03,-.86+(i>>1)*.43),spar.an?.4:.29,i%3?0x4f8f3a:0x3c7631,.8,0);
+        if(!spar.an)for(let i=0;i<8;i++){const q=i%2?1:-1,v=-.8+(i>>1)*.53;f.beam(W(q*.42,.86,v),W(q*.6,.42-(i%3)*.08,v+.06),.06,0x5a9a42,.02)}
+        for(let i=0;i<18;i+=spar.an?3:1){const u=((i*7)%5-2)*.17,v=-.92+i*.108,h=1.1+((i*5)%4)*.06,c=COL[(n+(i%3))%6];f.ball(...W(u,h,v),spar.an?.13:.095,c,.7,0);if(spar.an)continue;f.beam(W(u*.9,.85,v),W(u,h,v),.016,0x5a9a42);f.ball(...W(u,h+.065,v),.036,0xf7d046,1,0)}}else if(k===1)bench(X,Z,p.yaw+(q>0?-1:1)*1.571);else{f.beam([X,y,Z],[X,y+3.7,Z],.07,0x2f363b);f.ball(X,y+3.9,Z,.3,0xfff2cc,1,1);world.lamps.push([X,y+3.8,Z,4])}}
       if(n%3===0){const a=along(e,s,w/2+1.6,0),b=along(e,s,-w/2-1.6,0),ya=H(a.x,a.z)+6.4,yb=H(b.x,b.z)+6.4;let v=null;for(let j=0;j<=10;j++){const t=j/10,P=[a.x+(b.x-a.x)*t,ya+(yb-ya)*t-Math.sin(t*Math.PI)*.8,a.z+(b.z-a.z)*t];if(v){f.beam(v,P,.02,0x2a2f33);const m=[(v[0]+P[0])/2,(v[1]+P[1])/2-.62,(v[2]+P[2])/2],o=/Markt/.test(e.n)?[0xe0452a,0xfff6e2][j%2]:COL[(j+n)%6];f.tri(v,P,m,o);f.tri(P,v,m,o)}v=P}}}}
     // Trinkbrunnen und Solarbank an der Ecke Fackel-/Kerst-/Riesen-/Marktfraastraße
     const[X0,Z0]=[-134,206];f=an(X0,Z0);for(let i=0;i<24;i++){const a=i*.262,X=X0+Math.cos(a)*4.4,Z=Z0+Math.sin(a)*4.4;if(!frei(X,Z))continue;const y=H(X,Z)+.1;f.cyl(X,y,Z,.34,.26,1,12,0x8d989e);f.cyl(X,y+1,Z,.5,.55,.14,16,0x3a7ab0);f.beam([X,y+1.1,Z],[X,y+1.5,Z],.05,0xdfe5e8);f.beam([X,y+1.5,Z],[X+.2,y+1.2,Z],.04,0xbfe9ff);const u=X0-Math.cos(a)*4.4,v=Z0-Math.sin(a)*4.4;if(frei(u,v)){const k=H(u,v)+.1;f.box(u,k+.42,v,2,.1,.6,a,0x1d2f52);f.box(u,k,v,1.6,.42,.4,a,0x4a5358);f.beam([u,k,v],[u,k+2.6,v],.05,0x4a5358);f.box(u,k+2.6,v,1.5,.07,.9,a,0x1d2f52)}break}}

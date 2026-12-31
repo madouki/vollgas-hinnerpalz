@@ -12,7 +12,7 @@ const BUNT=[0xff3b30,0xffc02e,0x38e07a,0x3fa9ff,0xd45cff,0xff6fb0,0xfff0c8,0xff8
 // Zwischen den Jahren wird jede Nacht geschossen, sonst nur um Mitternacht
 const heut=new Date(),mo=heut.getMonth(),tg=heut.getDate(),q=new URLSearchParams(location.search);
 export const saison=q.has('silvester')||mo===11&&tg>=28||mo===0&&tg<=6;const jahr=heut.getFullYear()+(mo===11?1:0);
-export function initFeuer(x){X=x;G=x.G;cam=x.cam;N=(karg.an?1500:7000)*(saison?karg.an?1.6:2:1)|0;const g=new THREE.BufferGeometry();
+export function initFeuer(x){X=x;G=x.G;cam=x.cam;N=(karg.an?1500:7000)*(karg.an?1.6:2)|0;const g=new THREE.BufferGeometry();
   for(const[k,n]of[['position',3],['v0',3],['col',3],['zt',4],['art',2]]){const a=A[k]=new THREE.BufferAttribute(new Float32Array(N*n),n);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(k,a)}for(let i=0;i<N;i++)A.zt.array[i*4]=-99;
   pts=new THREE.Points(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},h:{value:800},k:{value:1}},
     vertexShader:`uniform float t,h;attribute vec3 v0,col;attribute vec4 zt;attribute vec2 art;varying vec4 c;
@@ -47,10 +47,10 @@ Object.defineProperty(A,'ende',{enumerable:false,writable:true,value:0});
 function fontaene(x,y,z){for(let i=0,n=karg.an?26:90;i<n;i++){const a=Math.random()*TAU,w=1.5+Math.random()*3;stern(x+Math.cos(a)*1.6,y+.3,z+Math.sin(a)*1.6,Math.cos(a)*w,9+Math.random()*9,Math.sin(a)*w,C.set(pick([0xffd27a,0xfff2c8,0xff8a3a])),T+Math.random()*.5,.7+Math.random()*.5,.28,1.4,9,1,karg.an?0:1)}los();pts.visible=true;A.ende=Math.max(A.ende,T+3)}
 // Bild: läuft auch in der Pause weiter, Himmel flackert mit
 function bild(dt){if(!pts)return;T+=dt;blitz*=Math.exp(-dt*4.5);if(!pts.visible)return;const U=pts.material.uniforms;U.t.value=T;U.h.value=X.hoehe()*.85;U.k.value=G.q<2?2.1:1.25;if(T>A.ende){pts.visible=false;return}
-  for(let i=warte.length-1;i>=0;i--){const w=warte[i];if(T<w[0])continue;warte.splice(i,1);const dx=w[2]-cam.position.x,dz=w[4]-cam.position.z,d=hyp(dx,dz),e=cam.matrixWorld.elements,pan=clamp((dx*e[0]+dz*e[2])/(d+30),-.8,.8);if(G.state==='play'&&G.started)X.sfx.feuer(w[1],d,pan);if(w[1]){const s=clamp(1.25-d/420,.1,1)*(world.night||0);if(s>blitz){blitz=s;FL.copy(w[5])}}}
+  for(let i=warte.length-1;i>=0;i--){const w=warte[i];if(T<w[0])continue;warte.splice(i,1);const dx=w[2]-cam.position.x,dz=w[4]-cam.position.z,d=hyp(dx,dz),e=cam.matrixWorld.elements,pan=clamp((dx*e[0]+dz*e[2])/(d+30),-.8,.8);if(loge||G.state==='play'&&G.started)X.sfx.feuer(w[1],d,pan);if(w[1]){const s=clamp(1.25-d/420,.1,1)*(world.night||0);if(s>blitz){blitz=s;FL.copy(w[5])}}}
   if(blitz>.02){world.hemi.intensity+=blitz*.6;world.hemi.color.lerp(FL,blitz*.38)}}
 // Startplatz im Blickfeld, weit genug weg
-function platz(P,weit=1){const b=X.blick(),a=b+(Math.random()-.5)*1.5,d=(120+Math.random()*210)*weit,x=clamp(P.x+Math.sin(a)*d,M.X0+40,M.X0+M.WW-40),z=clamp(P.z+Math.cos(a)*d,M.Z0+40,M.Z0+M.WH-40);return[x,Math.max(H(x,z),0),z]}
+function platz(P,weit=1){const b=blick(),a=b+(Math.random()-.5)*1.5,d=(120+Math.random()*210)*weit,x=clamp(P.x+Math.sin(a)*d,M.X0+40,M.X0+M.WW-40),z=clamp(P.z+Math.cos(a)*d,M.Z0+40,M.Z0+M.WH-40);return[x,Math.max(H(x,z),0),z]}
 // Zwölf Abschussrampen am Straßenrand, Restposten
 function rampen(){const S=['stift','rathaus','stadtpark','volkspark','hbf','messe','uni','garten','klinik','schutz','mall','stadion','vogel','pfaff','castle','woog','hum','casimir'];
   for(const k of S){if(RN.length>=12||!LM[k])continue;const[lx,lz]=LM[k];let b=null,bd=1e9;for(const e of M.edges){if(e.type==='bab'||e.type==='fuzo'||e.len<34)continue;const of=(e.T||e.w)/2-(e.osm?2.3:1.8);for(let s=14;s<e.len-12;s+=7){for(const dir of[1,-1]){const p=M.along(e,s,of,dir),d=hyp(p.x-lx,p.z-lz);if(d<bd&&d<230&&!RN.some(r=>hyp(r.x-p.x,r.z-p.z)<130)&&!X.rampen().some(r=>hyp(r.x-p.x,r.z-p.z)<16)&&![0,1,2,3,4,5].some(i=>M.inSolid(p.x+Math.cos(i*1.05)*2.4,p.z+Math.sin(i*1.05)*2.4,H(p.x,p.z)+1))){bd=d;b=p}}}}if(b)RN.push({x:b.x,z:b.z,yaw:b.yaw,y:H(b.x,b.z),k,i:RN.length,t:0})}
@@ -65,19 +65,31 @@ export const liste=()=>RN;export const dbg=()=>({T,warte,schau,nxt,blitz,ende:A.
 function zuend(r,P){const c=P.car;r.t=22;stell(r,0);fontaene(r.x,r.y,r.z);const L=['kugel','ring','doppel','palme','herz','kugel'];for(let i=0;i<(karg.an?3:6);i++){const a=i/6*TAU+r.yaw;rakete(r.x+Math.cos(a)*1.8,r.y+.6,r.z+Math.sin(a)*1.8,{art:L[i],in:i*.17,h:38+i*7,R:15+i*1.6})}
   if(c){c.vy=Math.max(c.vy||0,16.5);c.air=1;c.y+=.2;const v=hyp(c.vx,c.vz)||1,k=Math.min(1.35,(v+6)/v);c.vx*=k;c.vz*=k}else{P.vy=18;P.y+=.15;P.gr=false;P.auf=null;P.dj=1;P.gl=1.3;P.hf=0;P.flip=6.283}
   X.sfx.rocket();X.wackel(.35);if(!(G.fs>G.t)){G.fs=G.t+45;setTimeout(()=>sag(pick(FEUER)),900)}G.joy=G.t+4;X.trick(pick(['Rakeeeete!','Nit drufffahre, hot’s ghääße!','Himmelwärts!','Uffgeht’s!']),60);G.boeller??=[];if(!G.boeller.includes(r.k)){G.boeller.push(r.k);const n=G.boeller.length,m=RN.length;if(n>=m){X.pay(1200);X.big('Restposte verballert!','Alle '+m+' Rampe gfunne · +1200 € · Kopp hoch!',4200);X.sfx.good();schau=26;gross=1}else{X.pay(60);X.toast(`Silvester-Restposte: ${n} von ${m} · +60 €`)}X.save()}}
+// Vorführung uff Knopfdruck: es Spiel ruht, die Kamera fliegt, hinterher is alles wie vorher
+let loge=null;const geld=mo===0&&tg<=6,blick=()=>loge?Math.PI:X.blick();
+const lk=(a,b,u)=>lerp(a,b,u*u*(3-2*u));
+export function schauAn(fertig){if(!pts||loge)return false;loge={x:-60,y:0,z:440,h:G.hour,r:G.rain,zeig,rest:11.2,fertig,ta:tagAlt};zeig=-1;G.rain=0;G.hour=23.8;warte=[];const e=document.getElementById('schau');e.hidden=false;document.body.classList.add('schau');e.querySelector('button').focus();return true}
+export function schauAus(){if(!loge)return;const L=loge;loge=null;zeig=L.zeig;G.hour=L.h;G.rain=L.r;tagAlt=L.ta;G.himmel=false;G.joy=0;dick=1;warte=[];A.zt.array.fill(-99);A.zt.needsUpdate=true;pts.visible=false;document.getElementById('schau').hidden=true;document.body.classList.remove('schau');L.fertig()}
+export function schauStep(dt){const L=loge;if(!L)return;if(zeig>=0){ablauf(dt,L);G.himmel=false;if(zeig>168)schauAus();return}
+  const alt=L.rest,r=L.rest=alt-dt,n=Math.ceil(r);dick=3;G.hour=(24-Math.max(.01,r)/60)%24;if(r<=0)los0();else if(n<=10&&n<Math.ceil(alt)){schrift(L,String(n),n>3?44:58,n>3?0xffc02e:0xff5a4a,{sofort:1,l:1.05,still:1});X.sfx.glocke(.25)}}
+export function schauKam(c){const s=Math.max(0,zeig),hoch=c.aspect<1,w=loge.w=(loge.w||0)+1;if(s>46&&s<72){const R=LM.rathaus,g=H(R[0],R[1]),a=.1+(s-46)*.022,d=hoch?100:118;c.position.set(R[0]+Math.sin(a)*d,g+26+(s-46)*.5,R[1]+Math.cos(a)*d);c.lookAt(R[0],g+(hoch?52:56),R[1]);c.fov=hoch?58:46}
+  else{const u=s<=46?s/46:clamp((s-72)/96,0,1),b=s>72,n=hoch?0:-95;c.position.set(b?lk(10,-60,u)+Math.sin(u*3.14)*-50:-60+Math.sin(s*.05)*14,b?lk(46,72,u):lk(50,64,u),(b?lk(600,655,u):lk(655,615,u))+n);c.lookAt(-60,hoch?104:112,130);c.fov=hoch?63:42}
+  c.updateProjectionMatrix();c.updateMatrixWorld()}
 // Silvesternacht nach der echten Uhr: Ansagen, Countdown am Himmel, um Punkt null Uhr die große Schau. ?silvester=probe spielt sie sofort vor
 const probe=q.get('silvester')==='probe';let ziel=probe?0:+new Date(jahr,0,1),rest=1e9,zeig=-1,takt=0,nr=0,gl=0,regen=0,bei=0;
-const vorn=(P,d,u=0)=>{const b=X.blick(),x=clamp(P.x+Math.sin(b)*d+Math.cos(b)*u,M.X0+40,M.X0+M.WW-40),z=clamp(P.z+Math.cos(b)*d-Math.sin(b)*u,M.Z0+40,M.Z0+M.WH-40);return[x,Math.max(H(x,z),0),z]};
-const schrift=(P,s,S,c,o)=>rakete(...vorn(P,310),{art:'text',s,h:112,S:S*1.45,c,...o}),frei_=()=>!G.gp&&!G.mis&&!G.race;
+const vorn=(P,d,u=0)=>{const b=blick(),x=clamp(P.x+Math.sin(b)*d+Math.cos(b)*u,M.X0+40,M.X0+M.WW-40),z=clamp(P.z+Math.cos(b)*d-Math.sin(b)*u,M.Z0+40,M.Z0+M.WH-40);return[x,Math.max(H(x,z),0),z]};
+const schrift=(P,s,S,c,o)=>rakete(...vorn(P,310),{art:'text',s,h:112,S:S*1.45,c,...o}),frei_=()=>!loge&&!G.gp&&!G.mis&&!G.race;
 function faecher(P,n,c,o={}){for(let i=0;i<n;i++){const u=i-(n-1)/2;rakete(...vorn(P,300+Math.abs(u)*8,u*54),{art:'kugel',c,h:128-Math.abs(u)*13,R:36,in:Math.abs(u)*.16,...o})}}
 function goldregen(){const[x,z]=LM.rathaus,y=H(x,z)+67;for(let i=0,n=karg.an?4:16;i<n;i++){const s=i%2?1:-1,u=(Math.random()-.5)*27;stern(x+u,y,z+s*9.6,(Math.random()-.5)*1.5,1,s*(2+Math.random()*2.5),C.set(i%5?0xffc45a:0xfff2c8),T+Math.random()*.1,3+Math.random(),.95,.35,5,1,karg.an?0:2)}los();pts.visible=true;A.ende=Math.max(A.ende,T+5)}
-function neujahr(dt,P){G.himmel=false;dick=1;if(!ziel){if(!probe)return false;ziel=Date.now()+45e3}if(zeig>170)return false;const r=(ziel-Date.now())/1000,alt=rest;rest=r;if(r>64800||zeig<0&&r<-600)return false;
-  if(zeig<0){const t=r>5400?`${Math.round(r/3600)} Stunde`:r>90?`${Math.round(r/60)} Minute`:'';if(alt>9e8&&t)setTimeout(()=>X.toast(`Heit is Silvester! Noch ${t} bis zum große Feierwerk um Mitternacht`,6500),5000);for(const m of[3600,1800,600,300,120])if(alt<9e8&&alt>m&&r<=m)X.toast(`Noch ${m/60} Minute bis Neijohr!`,5000);
+function neujahr(dt,P){G.himmel=false;dick=1;if(!ziel){if(!probe)return false;ziel=Date.now()+45e3}if(zeig>170)return false;const r=(ziel-Date.now())/1000,alt=rest;rest=r;if(alt>9e8&&r<-600&&geld&&G.neuj!==jahr)setTimeout(()=>X.toast('Silvester verpasst? Im Pausemenü uff „Feierwerk“, do waart ach dei Neijohrsgeld!',8000),5000);if(r>64800||zeig<0&&r<-600)return false;
+  if(zeig<0){const t=r>5400?`${Math.round(r/3600)} Stunde`:r>90?`${Math.round(r/60)} Minute`:'';if(alt>9e8&&t)setTimeout(()=>X.toast(`Heit is Silvester! Noch ${t} bis zum große Feierwerk. Kannsch net warte? Im Pausemenü laaft’s jetz schun.`,8000),5000);for(const m of[3600,1800,600,300,120])if(alt<9e8&&alt>m&&r<=m)X.toast(`Noch ${m/60} Minute bis Neijohr!`,5000);
     if(r>90)return false;G.himmel=r<13;dick=2;tagAlt=0;G.rw=0;G.rainT=Math.max(G.rainT||0,240);let d=(((r>60?23:24-r/60)-G.hour)%24+24)%24;if(d>12)d-=24;G.hour=(G.hour+d*Math.min(1,r>60?dt/Math.max(.1,r-60):dt*3)+24)%24;
     if(alt>60&&r<=60&&alt<9e8)X.toast('Noch ä Minut! Such dir ä freies Plätzel un bleib stehe!',5000);const n=Math.ceil(r);if(r>0){if(n<=10&&n<Math.ceil(alt)){schrift(P,String(n),n>3?44:58,n>3?0xffc02e:0xff5a4a,{sofort:1,l:1.05,still:1});X.sfx.glocke(.25);if(frei_())X.big(String(n),n===10?'Alle mitzähle!':'',850)}return r<14}
-    zeig=0;takt=0;nr=0;gl=0;schau=gross=0;G.joy=G.t+165;if(frei_())X.big('Proscht Neijohr!',`E gudes neies ${jahr}, liewes Kaisersleise!`,5200);X.sfx.jubel?.();setTimeout(()=>sag(NEUJAHR),6500);
-    for(const r of RN)rakete(r.x,r.y+.6,r.z,{h:70+r.i*3,R:26,in:r.i*.12});if(!probe&&G.neuj!==jahr){G.neuj=jahr;setTimeout(()=>{X.pay(jahr,'Neijohrsgeld');X.save()},9000)}}
-  G.himmel=true;dick=1.9;const s=zeig+=dt,sp=karg.an?2.1:1;tagAlt=0;G.rw=0;let d=((s/60-G.hour)%24+24)%24;if(d>12)d-=24;G.hour=(G.hour+d*Math.min(1,dt*3)+24)%24;if(gl<12&&s>gl*2.2){gl++;X.sfx.glocke(.45)}
+    los0()}
+  return ablauf(dt,P)}
+function los0(){zeig=0;takt=0;nr=0;gl=0;schau=gross=0;G.joy=G.t+165;if(frei_())X.big('Proscht Neijohr!',`E gudes neies ${jahr}, liewes Kaisersleise!`,5200);X.sfx.jubel?.();if(!loge)setTimeout(()=>sag(NEUJAHR),6500);
+    for(const r of RN)rakete(r.x,r.y+.6,r.z,{h:70+r.i*3,R:26,in:r.i*.12});if(!probe&&(!loge||geld)&&G.neuj!==jahr){G.neuj=jahr;setTimeout(()=>{X.pay(jahr,'Neijohrsgeld');X.save()},loge?195e3:9000)}}
+function ablauf(dt,P){G.himmel=true;dick=loge?2.7:1.9;const s=zeig+=dt,sp=karg.an?2.1:1;tagAlt=0;G.rw=0;let d=((s/60-G.hour)%24+24)%24;if(d>12)d-=24;G.hour=(G.hour+d*Math.min(1,dt*3)+24)%24;if(gl<12&&s>gl*2.2){gl++;X.sfx.glocke(.45)}
   if(s>45&&s<78&&(regen-=dt)<0&&LM.rathaus){regen=.1;goldregen()}
   if(s>15&&s<140&&(bei-=dt)<0){bei=.75*sp;rakete(...platz(P,1.45),{h:lerp(75,150,Math.random()),R:lerp(28,46,Math.random())})}
   const TX=[[5.3,String(jahr),46,0xffc02e],[31,'KAISERSLEISE',25,0x5ad0ff],[72,'PROSCHT!',26,0xff6fb0],[96,'HINNERPALZ',25,0x38e07a],[157,'E GUDES!',28,0xffd23a]];if(TX[nr]&&s>TX[nr][0]){const[,t,S,c]=TX[nr++];schrift(P,t,S,c,{l:4.6});takt=Math.max(takt,1.4);return true}
@@ -89,7 +101,7 @@ function neujahr(dt,P){G.himmel=false;dick=1;if(!ziel){if(!probe)return false;zi
   else if(s<128){takt=1.5*sp;faecher(P,karg.an?3:7,F,{in:0,art:(s/5|0)%2?'doppel':'kugel',R:31})}
   else if(s<152){takt=.16*sp;rakete(...platz(P,1.3),{art:s>140?'palme':undefined,R:lerp(34,56,Math.random()),h:lerp(80,155,Math.random())})}
   else if(s<156){takt=9;faecher(P,3,0xffb85a,{art:'palme',R:74,h:135})}else takt=1;
-  if(s>170){nxt=4;X.toast('Des war’s! Rutscht gut nei ins neie Johr!',4500)}return true}
+  if(s>170){nxt=4;if(!loge)X.toast('Des war’s! Nochmol gucke? Im Pausemenü uff „Feierwerk“.',6500)}return true}
 export function feuerStep(dt){if(!pts)return;const P=X.P(),c=P.car;
   for(const r of RN){if(r.t>0){const d=hyp(r.x-P.x,r.z-P.z);r.t-=dt;if(r.t<=0){if(d<14)r.t=2;else stell(r,1)}continue}if(G.gp||G.mis?.care>0||G.fp||G.kan||c?.s.fly)continue;const d=hyp(r.x-P.x,r.z-P.z);if(d<(c?2.7:1.7)&&Math.abs(P.y-r.y)<1.6)zuend(r,P)}
   if(neujahr(dt,P))return;

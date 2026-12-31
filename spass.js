@@ -7,7 +7,8 @@ import {SPASS} from './missions.js';import * as sp from './spiele.js';
 const {H}=M,$=i=>document.getElementById(i);let turboAt=0;const streifen=[],sH=new Hash(24);export const turbos=()=>streifen;let X,G,coins=[],cm,rampen=[],T={p:0,n:0,t:0,l:''},O=new THREE.Object3D(),dr=0,air=0,cHash=new Hash(24),rH=new Hash(24);
 const farbe=new THREE.Color();
 export function initSpass(x){X=x;G=x.G;G.turbo=.5;G.fische??=[];const r=rng(909),g=new Geo(); // goldenes Dubbeglas
-  g.cyl(0,0,0,.24,.32,.72,10,0xffc62e,false);g.cyl(0,.0,0,.24,.24,.03,14,0xd99a12);g.cyl(0,.56,0,.3,.31,.12,14,0xfff6dc);for(let j=0;j<3;j++)for(let i=0;i<8;i++){const a=i/8*6.283+j*.39,q=.265+j*.026;g.ball(Math.sin(a)*q,.14+j*.17,Math.cos(a)*q,.05,0xfff0a8,1,0)}
+  g.cyl(0,0,0,.235,.25,.07,14,0xe8f6f0);g.cyl(0,.07,0,.25,.31,.5,14,0xffcf38,false);g.cyl(0,.555,0,.3,.3,.02,14,0xfff6d2);g.cyl(0,.57,0,.31,.33,.15,14,0xe8f6f0,false);for(let i=0;i<14;i++){const a=i/14*6.283,b=(i+1)/14*6.283,p=(w,q,y)=>[Math.sin(w)*q,y,Math.cos(w)*q];g.quad(p(b,.3,.575),p(a,.3,.575),p(a,.315,.72),p(b,.315,.72),0xcfe6de);g.quad(p(a,.33,.72),p(b,.33,.72),p(b,.315,.72),p(a,.315,.72),0xffffff)}
+  for(let j=0;j<3;j++)for(let i=0;i<7;i++){const a=i/7*6.283+j*.449,y=.155+j*.155,q=.25+.06*(y-.07)/.5,D=(k,d,c)=>{for(let e=0;e<6;e++){const P=w=>{const u=Math.cos(w)*k,v=Math.sin(w)*k;return[Math.sin(a)*(q+d+v*.12)+Math.cos(a)*u,y+v,Math.cos(a)*(q+d+v*.12)-Math.sin(a)*u]};g.tri([Math.sin(a)*(q+d),y,Math.cos(a)*(q+d)],P(e*1.0472),P((e+1)*1.0472),c)}};D(.072,.012,0xfff7cf);D(.05,.018,0xe8a51c)}
   const C=(x,z,h=.55,y)=>{if(!y&&M.inSolid(x,z,H(x,z)+1))return;const c={x,z,y:(y??H(x,z))+h,i:coins.length,t:0};coins.push(c);cHash.add(c,x,z,1)};
   const E=M.edges.filter(e=>e.osm&&e.len>42&&e.type!=='fuzo');E.forEach((e,k)=>{if(k%3)return;const o=(M.lanes(e)||[0])[0];for(let i=0;i<5;i++){const p=M.along(e,e.len*.5-8+i*4,o,1);C(p.x,p.z)}});
   // Rampen am Straßenrand, dahinter ein Bogen aus Gläsern

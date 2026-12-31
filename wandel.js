@@ -71,4 +71,6 @@ export function wandelStep(dt){if(!K)return teilStep(dt);const c=K.c,S=ST,P=X.P(
     if(q.a==='wandel'){wandle(c,q.f,true);if(q.f==='luft'){c.y+=.6;c.vy=12;c.spin=1;c.vx=Math.sin(c.yaw)*Math.max(24,Math.abs(c.vf));c.vz=Math.cos(c.yaw)*Math.max(24,Math.abs(c.vf))}else if(q.f==='land'){c.air=1;c.vy=Math.min(c.vy||0,-1)}else if(q.f==='wasser')X.sfx.platsch()}
     K.i++;if(K.i>=S.q.length){K.i=0;K.r++;K.p=0;if(K.r>=RU)return fertig();X.big('Letschti Rund!',`Platz ${platz()} von 4`,1700)}weiter();return}K.l=l}
 function fertig(){const p=platz(),t=Math.round((K.t+K.st)*10)/10,b=G.best[N],neu=!b||t<b;if(neu)G.best[N]=t;const lohn=[350,200,110,60][p-1];ende();G.joy=G.t+4;p===1?(X.sfx.fanfare(),X.sfx.jubel()):X.sfx.good();X.pay(lohn);X.big(p===1?'Gewonne!':`Platz ${p}`,`${String(t).replace('.',',')} s${neu?' · neie Bestzeit':` · Bestzeit ${String(b).replace('.',',')} s`} · +${lohn} €`,5200);X.save()}
+// Bojentor auch für andere Wasserstrecken
+export const boje=()=>{tore();return[BG,gmL,gmF]};
 export const dbg=()=>({K,ST:strecke()});

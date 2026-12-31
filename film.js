@@ -90,11 +90,11 @@ export function nass(m){m.userData.nass=1;const v=m.onBeforeCompile,k=m.customPr
   const A=`float nf=0.,np=0.,ng=.5;if(nW>.01){float na=nn(nP.xz*.13)*.62+nn(nP.xz*.55+9.)*.38;ng=nn(nP.xz*vec2(5.3,4.7));nf=nW*(.45+.55*smoothstep(.26,.5,na+ng*.08));np=smoothstep(.60,.66,na+(ng-.5)*.03+(nW-1.)*.16)*min(1.,nW*1.6);diffuseColor.rgb*=1.-.5*nf-.12*np;}`;
   s.fragmentShader=NG+s.fragmentShader;
   if(fein)s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',A+'\nroughnessFactor=mix(mix(roughnessFactor,.46+.3*ng,nf),.05,np);\n#include <metalnessmap_fragment>');
-  else s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+A);
+  else s.fragmentShader=s.fragmentShader.replace('#include <specularmap_fragment>','#include <specularmap_fragment>\n'+A); // map_fragment ist bei Zebrastreifen schon ersetzt
   s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`if(nW>.01){vec3 nv=cameraPosition-nP;float nd=length(nv);nv/=nd;vec2 rg=vec2(0.);${fein?'if(np>.05&&nR>.05&&nd<26.)rg=(nRing(nP.xz*1.5)+nRing(nP.xz*2.3+4.))*nR*(1.-nd/26.)*.5;':''}
 vec3 nk=normalize(vec3((ng-.5)*.05*(1.-np)+rg.x*.12,1.,(nn(nP.xz*4.1+3.)-.5)*.05*(1.-np)+rg.y*.12));float fr=.03+.97*pow(1.-clamp(dot(nk,nv),0.,1.),4.);
 outgoingLight=mix(outgoingLight,nH,fr*(np*.8+nf*(1.-np)*.16*(.4+ng)));vec3 nr=reflect(-nv,nk);vec2 n2=normalize(nr.xz);float ns=nr.y/max(length(nr.xz),.02),nb=mix(.10+.5*ng*ng,1.,np)*nf;
-for(int i=0;i<${NL};i++){vec4 l=nL[i];if(l.w<=0.)continue;vec2 d=l.xz-nP.xz;float t=dot(d,n2);if(t<=0.)continue;float q=abs(d.x*n2.y-d.y*n2.x),w=mix(.42,.16,np)+t*.012,h=abs(ns*t-(l.y-nP.y));outgoingLight+=nC[i]*l.w*nb*exp(-q*q/(w*w))*exp(-h*mix(.42,1.5,np))/(1.+t*t*.0012);}}
+for(int i=0;i<${fein?NL:4};i++){vec4 l=nL[i];if(l.w<=0.)continue;vec2 d=l.xz-nP.xz;float t=dot(d,n2);if(t<=0.)continue;float q=abs(d.x*n2.y-d.y*n2.x),w=mix(.42,.16,np)+t*.012,h=abs(ns*t-(l.y-nP.y));outgoingLight+=nC[i]*l.w*nb*exp(-q*q/(w*w))*exp(-h*mix(.42,1.5,np))/(1.+t*t*.0012);}}
 #include <opaque_fragment>`)};m.customProgramCacheKey=()=>'nass'+k;return m}
 // Pro Bild: Himmelsfarbe für die Pfützen und die nächsten Laternen und Autolichter vor der Kamera, damit ihr Spiegelbild genau unter ihnen liegt
 let nt=0;const NK=[];const WA=new THREE.Color(0xffb060),RO=new THREE.Color(0xff1a10),HE=new THREE.Color(0xfff0d0);

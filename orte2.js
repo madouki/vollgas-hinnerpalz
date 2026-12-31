@@ -1,6 +1,6 @@
 // Parks, Naddelgelände, Strickgarn, FH und Geltermoor: verdichtet und frei nachempfunden
 import {ware,steher} from './ware.js';import * as THREE from 'three';
-import {Geo,rng,kx,kz} from './util.js';
+import {karg} from './speicher.js';import {Geo,rng,kx,kz} from './util.js';
 import {noch} from './orte3.js';import {lage} from './orte4.js';import {schoen} from './orte5.js';
 import * as M from "./map.js";import * as BT from './bauten.js';import {XF} from "./util.js";
 import {LM,H,addSolid,reserved,LAKE,edges,along,inSolid,anyDist} from './map.js';
@@ -16,7 +16,7 @@ export function mehr({solidBox,B,sign,world,tree,bench,cafe,KK}){BT.setPoly(M.ad
   lampe=(X,Z)=>{const y=H(X,Z);f.beam([X,y,Z],[X,y+4.4,Z],.08,0x3a4146);f.ball(X,y+4.6,Z,.24,0xfff2cc,1,1);world.lamps.push([X,y+4.4,Z,5])},
   teich=(X,Z,a,b)=>{const y=H(X,Z);world.ponds.push([X,Z,a,b,y+.16]);for(let i=0;i<26;i++){const q=i/26*6.283;f.ball(X+Math.cos(q)*a,y+.05,Z+Math.sin(q)*b,.5+(i%3)*.18,[0xb9b2a6,0x9f988c][i%2],.55,0)}return y+.16},
   ente=(X,Z,y,a,c=0xffffff,k=1)=>{const s=Math.sin(a),q=Math.cos(a);f.ball(X,y+.3*k,Z,.34*k,c,.72,1);f.beam([X+s*.25*k,y+.35*k,Z+q*.25*k],[X+s*.4*k,y+(k>1.4?1.15:.7)*k,Z+q*.4*k],.08*k,c);f.ball(X+s*.42*k,y+(k>1.4?1.2:.76)*k,Z+q*.42*k,.15*k,k<1.4&&c!==0xffffff?0x1f6b45:c,1,1);f.beam([X+s*.52*k,y+(k>1.4?1.18:.74)*k,Z+q*.52*k],[X+s*.74*k,y+(k>1.4?1.12:.7)*k,Z+q*.74*k],.05*k,0xf08a1e)},
-  beet=(X,Z,R,n=22)=>{const y=H(X,Z);f.cyl(X,y,Z,R,R,.25,18,0x6b4a34);for(let i=0;i<n;i++){const a=i*2.4,q=R*.92*Math.sqrt((i+.5)/n);f.ball(X+Math.cos(a)*q,y+.42,Z+Math.sin(a)*q,.26,COL[(q/R*4|0)%6],.85,0)}},
+  beet=(X,Z,R,n=22)=>{const y=H(X,Z);f.cyl(X,y,Z,R,R,.25,18,0x6b4a34);for(let i=0;i<n;i++){const a=i*2.4,q=R*.92*Math.sqrt((i+.5)/n);const x=X+Math.cos(a)*q,z=Z+Math.sin(a)*q,F=COL[(q/R*4|0)%6];f.ball(x,y+.32,z,.27,i%2?0x4f8f3a:0x3c7631,.75,0);if(!karg.an)for(let k=0;k<4;k++){const b=a+k*1.571,h=.5+((i+k*3)%3)*.05;f.ball(x+Math.cos(b)*.16,y+h,z+Math.sin(b)*.16,.085,F,.8,0)}else f.ball(x,y+.47,z,.2,F,.6,0)}},
   schirm=(X,Z,c,y=H(X,Z))=>{f.beam([X,y,Z],[X,y+2.5,Z],.05,0xf4f1ea);for(let i=0;i<8;i++){const a=i/8*6.2832,b=(i+1)/8*6.2832;f.tri([X+Math.cos(b)*1.6,y+2,Z+Math.sin(b)*1.6],[X+Math.cos(a)*1.6,y+2,Z+Math.sin(a)*1.6],[X,y+2.7,Z],i%2?c:0xfff8ea);f.tri([X+Math.cos(a)*1.6,y+2,Z+Math.sin(a)*1.6],[X+Math.cos(b)*1.6,y+2,Z+Math.sin(b)*1.6],[X,y+2.66,Z],i%2?c:0xfff8ea)}},
   bude=(X,Z,a,t,c,dach)=>{const y=solidBox('flat',X,Z,5,2.9,3.6,a,c),s=Math.sin(a),k=Math.cos(a);f.box(X+s*1.82,y+1.1,Z+k*1.82,3.6,1.3,.1,a,0x2a3238);f.box(X+s*2.2,y+1,Z+k*2.2,4,.12,.8,a,0xb98a5a);for(let i=0;i<7;i++){const u=-2.1+i*.7;f.box(X+k*u+s*2.4,y+2.5,Z-s*u+k*2.4,.68,.1,1.4,a,i%2?dach:0xfff8ea)}f.box(X,y+2.9,Z,5.5,.25,4.1,a,dach);sign(X+s*1.95,y+3.5,Z+k*1.95,4.6,.85,a,t,'#fff3dc','#8a2a2a')},
   schaukel=(X,Z,a)=>{const y=H(X,Z),s=Math.sin(a),k=Math.cos(a);for(const q of[-1,1])for(const e of[-1,1])f.beam([X+k*q*2.6+s*e*1.1,y,Z-s*q*2.6+k*e*1.1],[X+k*q*2.4,y+3.4,Z-s*q*2.4],.1,0xd8432f);f.beam([X-k*2.5,y+3.4,Z+s*2.5],[X+k*2.5,y+3.4,Z-s*2.5],.1,0xd8432f);for(const q of[-1.1,1.1]){const g=new Geo();for(const e of[-.35,.35])g.beam([e,0,0],[e,-2.6,0],.03,0x59636a);g.box(0,-2.68,0,.9,.1,.4,0,0xf7c21a);const m=bew(g,X+k*q,y+3.4,Z-s*q,(m,t)=>{m.rotation.x=Math.sin(t*1.9+q)*.55});m.rotation.order='YXZ';m.rotation.y=a}},

@@ -77,3 +77,33 @@ gl_FragColor=vec4(c,1.);}`});this.f=new FullScreenQuad(this.a)}
   dispose(){this.r.dispose();this.a.dispose();this.b.dispose();this.f.dispose()}}
 // Sonnenstand aufs Bild legen; je tiefer die Sonne, desto kräftiger die Strahlen
 export function strahlen(cam,world,G){const u=world.skyU;film.strahl=0;if(!u||G.q>1||world.night>.7)return;const s=u.sun.value;if(s.y<0||D.copy(cam.getWorldDirection(A)).dot(s)<.12)return;B.copy(cam.position).addScaledVector(s,1000).project(cam);film.sonne.set(B.x*.5+.5,B.y*.5+.5);const r=Math.max(Math.abs(B.x),Math.abs(B.y));if(r>1.7)return;film.farbe.copy(u.sc.value);film.strahl=(1-clamp((r-1)/.7,0,1))*(1-G.rain*.8)*(1-world.night)*(.45+.6*(1-clamp(s.y/.75,0,1)))}
+
+/* ---------- Nässe: dunkler Asphalt, Pfützen in Senken, dazwischen raue trockene Stellen. Ein gleichmäßiger Glanz sähe aus wie Glas ---------- */
+const NL=8;export const nU={nW:{value:0},nR:{value:0},nT:{value:0},nH:{value:new THREE.Color()},nL:{value:Array.from({length:NL},()=>new THREE.Vector4(0,-99,0,0))},nC:{value:Array.from({length:NL},()=>new THREE.Color(0))}};
+const NG=`uniform float nW,nR,nT;uniform vec3 nH;uniform vec4 nL[${NL}];uniform vec3 nC[${NL}];varying vec3 nP;
+float nh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.);}
+float nn(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(nh(i),nh(i+vec2(1,0)),f.x),mix(nh(i+vec2(0,1)),nh(i+vec2(1)),f.x),f.y);}
+vec2 nRing(vec2 p){vec2 i=floor(p),f=fract(p)-.5,o=vec2(nh(i),nh(i+7.3))*.5-.25;f-=o;float k=fract(nT*1.3+nh(i+3.1)),r=length(f),w=(r-k*.34)*38.;return f/max(r,.001)*sin(w)*exp(-w*w*.12)*(1.-k);}
+`;
+export function nass(m){m.userData.nass=1;const v=m.onBeforeCompile,k=m.customProgramCacheKey();m.onBeforeCompile=(s,r)=>{v.call(m,s,r);Object.assign(s.uniforms,nU);const fein=s.fragmentShader.includes('#include <metalnessmap_fragment>');
+  s.vertexShader='varying vec3 nP;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nnP=(modelMatrix*vec4(transformed,1.)).xyz;');
+  const A=`float nf=0.,np=0.,ng=.5;if(nW>.01){float na=nn(nP.xz*.13)*.62+nn(nP.xz*.55+9.)*.38;ng=nn(nP.xz*vec2(5.3,4.7));nf=nW*(.45+.55*smoothstep(.26,.5,na+ng*.08));np=smoothstep(.60,.66,na+(ng-.5)*.03+(nW-1.)*.16)*min(1.,nW*1.6);diffuseColor.rgb*=1.-.5*nf-.12*np;}`;
+  s.fragmentShader=NG+s.fragmentShader;
+  if(fein)s.fragmentShader=s.fragmentShader.replace('#include <metalnessmap_fragment>',A+'\nroughnessFactor=mix(mix(roughnessFactor,.46+.3*ng,nf),.05,np);\n#include <metalnessmap_fragment>');
+  else s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+A);
+  s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`if(nW>.01){vec3 nv=cameraPosition-nP;float nd=length(nv);nv/=nd;vec2 rg=vec2(0.);${fein?'if(np>.05&&nR>.05&&nd<26.)rg=(nRing(nP.xz*1.5)+nRing(nP.xz*2.3+4.))*nR*(1.-nd/26.)*.5;':''}
+vec3 nk=normalize(vec3((ng-.5)*.05*(1.-np)+rg.x*.12,1.,(nn(nP.xz*4.1+3.)-.5)*.05*(1.-np)+rg.y*.12));float fr=.03+.97*pow(1.-clamp(dot(nk,nv),0.,1.),4.);
+outgoingLight=mix(outgoingLight,nH,fr*(np*.8+nf*(1.-np)*.16*(.4+ng)));vec3 nr=reflect(-nv,nk);vec2 n2=normalize(nr.xz);float ns=nr.y/max(length(nr.xz),.02),nb=mix(.10+.5*ng*ng,1.,np)*nf;
+for(int i=0;i<${NL};i++){vec4 l=nL[i];if(l.w<=0.)continue;vec2 d=l.xz-nP.xz;float t=dot(d,n2);if(t<=0.)continue;float q=abs(d.x*n2.y-d.y*n2.x),w=mix(.42,.16,np)+t*.012,h=abs(ns*t-(l.y-nP.y));outgoingLight+=nC[i]*l.w*nb*exp(-q*q/(w*w))*exp(-h*mix(.42,1.5,np))/(1.+t*t*.0012);}}
+#include <opaque_fragment>`)};m.customProgramCacheKey=()=>'nass'+k;return m}
+// Pro Bild: Himmelsfarbe für die Pfützen und die nächsten Laternen und Autolichter vor der Kamera, damit ihr Spiegelbild genau unter ihnen liegt
+let nt=0;const NK=[];const WA=new THREE.Color(0xffb060),RO=new THREE.Color(0xff1a10),HE=new THREE.Color(0xfff0d0);
+export function naesse(cam,world,G,dt=.016){const w=world.wet||0,n=world.night||0,u=world.skyU;nU.nW.value=w;nU.nR.value=G.rain;nU.nT.value=(nU.nT.value+dt)%600;if(!u||w<.01)return;nU.nH.value.copy(u.hor.value).lerp(BL,.25*(1-n));
+  if(nt++%4)return;const L=nU.nL.value,C=nU.nC.value;NK.length=0;if(n>.05){cam.getWorldDirection(D);const c=cam.position,nimm=(x,y,z,f,s)=>{const dx=x-c.x,dz=z-c.z,d=Math.hypot(dx,dz);if(d>85||dx*D.x+dz*D.z<-2)return;NK.push([d,x,y,z,f,s*clamp((85-d)/25,0,1)])};
+    for(const l of world.lamps)nimm(l[0],l[1],l[2],WA,1.1);for(const a of G.cars){if(a.s?.fly||!a.g?.visible)continue;const s=Math.sin(a.yaw),k=Math.cos(a.yaw),weg=(a.x-c.x)*s+(a.z-c.z)*k>0,y=a.g.position.y+.75;nimm(a.x+s*(weg?-2.1:2.1),y,a.z+k*(weg?-2.1:2.1),weg?RO:HE,weg?1:1.3)}NK.sort((a,b)=>a[0]-b[0])}
+  for(let i=0;i<NL;i++){const q=NK[i];if(q){L[i].set(q[1],q[2],q[3],q[5]*n);C[i].copy(q[4])}else L[i].w=0}}
+
+/* ---------- Böen: eine Welle läuft sichtbar über Wiese und Bäume, schwere Kronen folgen später als leichte Halme ---------- */
+export const BOE=`float boe(vec2 p,float t){float s=dot(p,vec2(.8,.6)),c=dot(p,vec2(-.6,.8)),q=.5+.5*sin(s*.062-t*1.05+sin(c*.037+t*.05)*1.5);return q*q*q*(.65+.35*sin(s*.011-t*.17));}
+vec3 boeL(mat4 m,vec2 p,float t){vec3 d=vec3(.8,0.,.6)*boe(p,t);return vec3(dot(normalize(m[0].xyz),d),0.,dot(normalize(m[2].xyz),d));}
+`;

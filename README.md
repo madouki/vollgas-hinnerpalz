@@ -32,6 +32,7 @@ Dann `http://localhost:8000` öffnen.
 
 - **Stadtplan:** © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), Lizenz ODbL 1.0. `stadt.json` ist daraus abgeleitet, stark verändert (Straßen verbogen, gestrichen, ergänzt und umbenannt) und steht ebenfalls unter der ODbL.
 - **3D-Bibliothek:** [three.js](https://threejs.org), MIT-Lizenz, wird über jsDelivr geladen.
+- **Schriften:** Barlow und Barlow Condensed (The Barlow Project Authors), SIL Open Font License 1.1, siehe `schrift/OFL.txt`.
 - **Musik:** eigene Kompositionen. Klänge aus MuseScore General (MIT) sowie Swirly Drums, Meatbass und Black And Green Guitars von Karoryfer Samples (CC0), außerdem Growlybass und Weresax (Karoryfer, CC0), Virtuosity Drums (Versilian Studios, CC0) und VSCO 2 Community Edition (CC0).
 - **Straßenrequisiten:** City Kit Roads von Kenney und City Builder Bits von Kay Lousberg (beide CC0).
 - **Stimmen:** künstlich erzeugt mit Supertonic 3 (Supertone Inc.; Code MIT, Modell OpenRAIL-M).

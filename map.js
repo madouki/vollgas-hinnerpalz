@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {clamp,lerp,sstep,hyp,noise,rng,Hash} from './util.js';
 // Stadtplan: frei umgebaut (Straßen verlegt, gestrichen, ergänzt, umbenannt), Grundlage Kartendaten © OpenStreetMap-Mitwirkende (ODbL 1.0), aufbereitet in stadt.json
 import {XF,KC,KO,kx,kz,ikx,ikz,kp} from './util.js';
-export const CITY=await(await fetch('stadt.json?v=leise27')).json();
+export const CITY=await(await fetch('stadt.json?v=leise28')).json();
 {const fl=m=>{for(let i=0;i<m.length;i+=2){m[i]=kx(m[i]);m[i+1]=kz(m[i+1])}return m};CITY.nodes=CITY.nodes.map(kp);for(const q of CITY.roads)fl(q[6]);for(const k in CITY.spec){const q=CITY.spec[k];CITY.spec[k]=[kx(q[0]),kz(q[1]),q[2]*.88,q[3]*.88,q[4]]}CITY.trees=CITY.trees.map(kp);CITY.brunnen=CITY.brunnen.map(kp);for(const q of CITY.areas)fl(q[1]);CITY.wege.forEach(fl);CITY.gassen.forEach(fl);for(const k in CITY.mob)CITY.mob[k]=CITY.mob[k].map(kp);
  for(const b of CITY.b){fl(b[0]);const p=b[0],n=p.length/2;let x=0,z=0;for(let i=0;i<p.length;i+=2){x+=p[i]/n;z+=p[i+1]/n}const u=.955;for(let i=0;i<p.length;i+=2){p[i]=x+(p[i]-x)*u;p[i+1]=z+(p[i+1]-z)*u}const o=b[4];b[4]=[kx(o[0]),kz(o[1]),o[2]*KC*u,o[3]*KC*u,o[4]];if(b[7]?.s)b[7].s=b[7].s.map(q=>[q[0],kx(q[1]),kz(q[2])])}}
 export const X0=Math.floor(kx(-1840)),Z0=Math.floor(kz(-840)),WW=Math.ceil((kx(1340)-X0)/8)*8,WH=Math.ceil((kz(1680)-Z0)/8)*8;
@@ -144,6 +144,8 @@ export function collide(x,z,rad,y,cb){for(const o of solids.at(x,z)){if(y>o.y1-.
   for(const t of treeHash.at(x,z)){const dx=x-t.x,dz=z-t.z,d=hyp(dx,dz),R=rad+t.r;if(d<R&&d>1e-4&&y<H(t.x,t.z)+t.r*16)cb(dx/d,dz/d,R-d,t)}}
 // Begehbare Treppen und Türme: hoehe(x,z,y) liefert die höchste erreichbare Stufe, halt(P) hält am Geländer
 export const treppen=[];
+// Gepflasterte Plätze ohne Gras: Mitte, Richtung, halbe Breite und Tiefe
+export const kahl=[];
 export const flach=[],drin=(o,x,z)=>{if(o.p)return inP(o.p,x,z);const dx=x-o.x,dz=z-o.z;return Math.abs(dx*o.c-dz*o.s)<o.a&&Math.abs(dx*o.s+dz*o.c)<o.b};
 // Oberkante von allem, was an dieser Stelle steht
 export const dachY=(x,z)=>{let h=H(x,z);for(const o of solids.at(x,z))if(o.y1>h&&o.y1<h+140&&inSolid(x,z,o.y1-.05))h=Math.max(h,o.y1);return h};

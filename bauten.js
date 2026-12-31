@@ -200,7 +200,12 @@ export function hauptpost(k,x,z,a){K=k;const{B,sign,solidBox,world}=K,KL=0x7a433
   for(const q of[-1,1])for(let e=0;e<6;e++)for(let i=0;i<17;i++){const X=-W/2+(i?3+i*1.95:1.5);fe(X,y+(e?1.6+e*3.1:1.3),q*(T/2+.03),1.02,e?1.85:.95,q>0?0:Math.PI)}for(const q of[-1,1])for(let e=0;e<5;e++)for(const v of[-3.4,-2,-.6,.8,3.4])fe(q*(W/2+.03),y+4.7+e*3.1,v,1.02,1.85,q*PT);
   // Buchstaben, helles Portal, Freitreppe mit Rampe zur Straße, Vordach mit runder Ecke
   sign(6,y+7.18,-T/2-.14,8,.8,Math.PI,'POSTAMT','#6d3c32','#e8dcc6');sign(6,y+7.18,T/2+.14,8,.8,0,'POSTAMT','#6d3c32','#e8dcc6');for(const q of[-1,1]){f.box(6,y,q*(T/2+.5),7,3.5,1,0,0xf0e8d4);for(let i=0;i<4;i++)f.box(3.4+i*1.75,y+.2,q*(T/2+1.05),1.15,2.7,.1,0,0x3a4a52);f.box(6,y-.1,q*(T/2+1.8),8.4,.35,1.8,0,0xc3bcae)}
-  {const X=-W/2+1,q=1;f.box(X+1,y+3.6,q*(T/2+.4),5.4,.3,3.4,0,RA);f.cyl(X-1.7,y+3.6,q*(T/2+.4),1.7,1.7,.3,20,RA);f.box(X-1.2,y+3.6,0,2.4,.3,T+.8,0,RA);f.box(X-.96,y+.2,2.6,.2,2.9,2.4,0,0x23282b);f.box(X-1.3,y+4.2,1,.14,1.4,1.5,0,0xf7c21a);f.box(X-2.1,y+.05,T/2+2.4,1.1,2.5,1.1,0,0xe6e0e4);f.box(X-2.1,y+.4,T/2+2.98,.9,1.9,.06,0,0x8fb0ba);f.box(X-2.1,y+2.2,T/2+2.4,1.16,.4,1.16,0,0xd8208a)}
+  {const X=-W/2+1,q=1;f.box(X+1,y+3.6,q*(T/2+.4),5.4,.3,3.4,0,RA);f.cyl(X-1.7,y+3.6,q*(T/2+.4),1.7,1.7,.3,20,RA);f.box(X-1.2,y+3.6,0,2.4,.3,T+.8,0,RA);{const w=-W/2,F=(v,h,b,hh,c,t=.12)=>f.box(w-t/2,y+h,v,t,hh,b,0,c);F(0,0,T+.02,.75,0x6f6a62,.1);
+    F(2.6,.1,2.9,3.2,0xf0e8d4,.1);for(const q of[-1,1]){F(2.6+q*.6,.25,1.1,2.35,0x33525e,.16);F(2.6+q*.6,.25,1.1,.4,0x8a6a42,.2);dt.cyl(w-.26,y+1.1,2.6+q*.16,.035,.035,.7,8,0xe6c25a)}F(2.6,2.7,2.3,.5,0x7fa3b0,.16);
+    f.box(w-.7,y-.1,2.6,1.4,.3,3.2,0,0xc3bcae);
+    for(const v of[-.6,-1.7]){F(v,1,.9,1.15,0xf7c21a,.42);F(v,1.75,.66,.07,0x23282b,.45);F(v,1.2,.5,.32,0xfff3dc,.45);F(v,2.15,.98,.09,0xc99a10,.48)}
+    F(1,4.05,5,.95,0xc99a10,.16);sign(w-.2,y+4.52,1,4.8,.78,-PT/1,'KNEPP-POSCHT','#f7c21a','#23282b');
+    for(const v of[-1.5,3.5]){F(v,5.15,.1,.1,0x33383c,.5);f.ball(w-.5,y+5.05,v,.13,0xfff0c0,1)}}f.box(X-2.1,y+.05,T/2+2.4,1.1,2.5,1.1,0,0xe6e0e4);f.box(X-2.1,y+.4,T/2+2.98,.9,1.9,.06,0,0x8fb0ba);f.box(X-2.1,y+2.2,T/2+2.4,1.16,.4,1.16,0,0xd8208a)}
   // zweigeschossiger Flügel
   const Y=solidBox('flat',W/2+4.2,1,8.4,7.4,8.6,0,KD,{y});f.box(W/2+4.2,Y+7.4,1,8.7,.25,8.9,0,0x6f6a62);for(let i=0;i<4;i++)for(const q of[-1,1])for(const e of[1.2,4.6])fe(W/2+1.3+i*1.95,Y+e,1+q*4.33,1.2,1.8,q>0?0:Math.PI);for(let i=0;i<6;i++)f.beam([W/2+i*1.68,Y+7.6,-3.2],[W/2+i*1.68,Y+8.5,-3.2],.03,0xd0d4d6);f.beam([W/2,Y+8.5,-3.2],[W/2+8.4,Y+8.5,-3.2],.03,0xd0d4d6);
   f.beam([12,y+h,1],[12,y+h+4.6,1],.07,0xdfe5e8);f.box(3,y+h+.35,0,7,1.7,4.6,0,0x8a8f90);Object.assign(XF,an0);world.lamps.push([x+6,y+3.6,z+T/2+2,5]);

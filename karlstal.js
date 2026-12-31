@@ -17,7 +17,7 @@ export const imBach=(x,z)=>{const k=ktD(x,z);if(!k||k[0]>8)return imEsel(x,z);co
 export function karlstal({B,sign,world}){const r=rng(1787),f=(x,z)=>B('flat',x,z),P=(s,o,h=0)=>{const p=KT.a(s,o);return[p.x,H(p.x,p.z)+h,p.z,p.yaw]};
   {const p=KT.a(122,0);LM.karlstal=[p.x,p.z]}
   // Felsblock: kantig zugeschnittene Kugel, oben Moos und Laub, unten nackter Sandstein
-  const fels=(s,o,R,hoch=.8,fest=1)=>{const[x,y,z]=P(s,o),g=new THREE.IcosahedronGeometry(1,R>1.4?(karg.an?3:5):R>.7?2:1),q=g.attributes.position,a=r()*6.283,sx=R*(1.05+r()*.5),sz=R*(.75+r()*.3),sy=R*hoch,E=[];
+  const KU={},fels=(s,o,R,hoch=.8,fest=1)=>{const[x,y,z]=P(s,o),de=R>1.4?(karg.an?3:5):R>.7?2:1,g=KU[de]??=new THREE.IcosahedronGeometry(1,de),q=g.attributes.position,a=r()*6.283,sx=R*(1.05+r()*.5),sz=R*(.75+r()*.3),sy=R*hoch,E=[];
     for(let i=0;i<7;i++){const t=i*.9+r()*.8,u=i===6?3:(r()-.4)*.9,w=Math.sqrt(1/(1+u*u));E.push([Math.cos(t)*w,u*w,Math.sin(t)*w,.5+r()*.26])}
     const n=q.count,p=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3),U=new Float32Array(n*2),c=Math.cos(a),k=Math.sin(a),kipp=(r()-.5)*.5;
     for(let i=0;i<n;i++){let X=q.getX(i),Y=q.getY(i),Z=q.getZ(i);for(const e of E){const d=X*e[0]+Y*e[1]+Z*e[2]-e[3];if(d>0){X-=e[0]*d*.93;Y-=e[1]*d*.93;Z-=e[2]*d*.93}}const w=1+.05*Math.sin(X*9+R)*Math.sin(Z*8+Y*7);X*=sx*w;Y=Y*sy*w+X*kipp*.35;Z*=sz*w;p[i*3]=x+X*c+Z*k;p[i*3+1]=y+sy*.42+Y;p[i*3+2]=z-X*k+Z*c}
